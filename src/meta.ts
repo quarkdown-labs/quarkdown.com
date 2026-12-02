@@ -10,3 +10,9 @@ export const meta = {
   appOS: 'Cross-platform',
   license: 'https://opensource.org/licenses/GPL-3.0',
 } as const;
+
+/** Social preview images, as paths of files in `public`. */
+export const ogImages = {
+  quarkdown: '/og-image.jpg',
+  studio: '/og-image-studio.jpg',
+} as const;

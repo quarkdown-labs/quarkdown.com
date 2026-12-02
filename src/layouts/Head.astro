@@ -1,17 +1,20 @@
 ---
 import { links } from '../links';
-import { meta } from '../meta';
+import { meta, ogImages } from '../meta';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Social preview image, as the path of a file in `public`. */
+  image?: string;
 }
 
 const {
   title = `${meta.name} | Markdown with superpowers`,
   description = meta.description,
+  image = ogImages.quarkdown,
 } = Astro.props;
-const ogImage = `${links.base}/og-image.jpg`;
+const ogImage = `${links.base}${image}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? links.base).href;
 
 const jsonLd = {

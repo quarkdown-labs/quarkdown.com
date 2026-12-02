@@ -7,14 +7,16 @@ import Navbar from '../components/Navbar.astro';
 interface Props {
   title?: string;
   description?: string;
+  /** Social preview image, as the path of a file in `public`. */
+  image?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, image } = Astro.props;
 ---
 
 <html lang="en">
   <head>
-    <Head title={title} description={description}>
+    <Head title={title} description={description} image={image}>
       <Font cssVariable="--font-body" preload />
       <Font cssVariable="--font-heading" preload />
       <Font cssVariable="--font-sans" />

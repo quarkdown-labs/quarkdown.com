@@ -12,7 +12,7 @@ import { billingIntervals, plans, refundWindowDays } from '../plans';
 import { currencies } from '../currencies';
 import { educationDiscount } from '../education';
 import { contactEmail, links, mailto } from '../links';
-import { meta } from '../meta';
+import { meta, ogImages } from '../meta';
 
 const title = `Pricing | ${meta.name}`;
 const description = `Compare ${meta.name} plans: Free, Pro and Enterprise.`;
@@ -21,7 +21,7 @@ const moneyBack =
   `within ${refundWindowDays} days of your first payment for a full refund, no questions asked.`;
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} image={ogImages.studio}>
   <BackgroundEffects without={[3]} />
 
   <main class="pricing" data-billing={billingIntervals[0].id} data-currency={currencies[0].id}>
