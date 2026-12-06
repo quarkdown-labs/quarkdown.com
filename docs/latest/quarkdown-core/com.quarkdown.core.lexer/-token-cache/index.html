@@ -97,26 +97,26 @@
     <h1 class="cover"><span>Token</span><wbr><span><span>Cache</span></span></h1>
     <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
       <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-core/commonMain" data-filterable-set=":quarkdown-core/commonMain" data-active="" data-toggle=":quarkdown-core/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">TokenCache</a></div><p class="paragraph">Memoizes tokens by source, so that a source tokenized repeatedly, such as the body of a lambda invoked in a loop, is lexed only once.</p><p class="paragraph">Lexing is a pure function of the source, hence tokens are safe to share between parses. Since tokens are memoized by source alone, a cache must always be used with the same kind of lexer.</p><p class="paragraph">Thread-safe.</p></div>    </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">TokenCache</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">newLexer<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../com.quarkdown.core.source/-source-input/index.html">SourceInput</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-lexer/index.html">Lexer</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">Memoizes tokens by input, so that an input tokenized repeatedly, such as the body of a lambda invoked in a loop, is lexed only once.</p><p class="paragraph">Lexing is a pure function of the input, hence tokens are safe to share between parses. Tokens hold positions in the input's source, and the cache key is the input itself (its source and ranges), so cached tokens always carry the right positions: equal text at two places of a file is two entries, while equal generated text is one, since <a href="../../com.quarkdown.core.source/-source/-generated/index.html">Source.Generated</a> sources are compared by text.</p><p class="paragraph">Thread-safe.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":quarkdown-core/commonMain" data-filterable-set=":quarkdown-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>new</span><wbr><span><span>Lexer</span></span></u></div></span></div><div><div class="title"><p class="paragraph">creates the lexer of an input that was not lexed before</p></div></div></div></div></div></div>    </div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
     <div class="tabs-section-body">
       <div data-togglable="CONSTRUCTOR">
         <h2 class="tableheader">Constructors</h2>
-        <div class="table"><a data-name="518584349%2FConstructors%2F-1573300633" anchor-label="TokenCache" id="518584349%2FConstructors%2F-1573300633" data-filterable-set=":quarkdown-core/commonMain"></a>
+        <div class="table"><a data-name="75120465%2FConstructors%2F-1573300633" anchor-label="TokenCache" id="75120465%2FConstructors%2F-1573300633" data-filterable-set=":quarkdown-core/commonMain"></a>
           <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":quarkdown-core/commonMain" data-filterable-set=":quarkdown-core/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="-token-cache.html"><span>Token</span><wbr><span><span>Cache</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="518584349%2FConstructors%2F-1573300633"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="75120465%2FConstructors%2F-1573300633"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
                     <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-core/commonMain" data-filterable-set=":quarkdown-core/commonMain" data-active="" data-toggle=":quarkdown-core/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-core/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div>                  </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-core/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">newLexer<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../com.quarkdown.core.source/-source-input/index.html">SourceInput</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-lexer/index.html">Lexer</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
                 </div>
               </div>
             </div>
@@ -125,19 +125,19 @@
       </div>
       <div data-togglable="FUNCTION">
         <h2 class="tableheader">Functions</h2>
-        <div class="table"><a data-name="-149856839%2FFunctions%2F-1573300633" anchor-label="getOrLex" id="-149856839%2FFunctions%2F-1573300633" data-filterable-set=":quarkdown-core/commonMain"></a>
+        <div class="table"><a data-name="-886400518%2FFunctions%2F-1573300633" anchor-label="getOrLex" id="-886400518%2FFunctions%2F-1573300633" data-filterable-set=":quarkdown-core/commonMain"></a>
           <div class="table-row table-row_content" data-filterable-current=":quarkdown-core/commonMain" data-filterable-set=":quarkdown-core/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="get-or-lex.html"><span>get</span><wbr><span>Or</span><wbr><span><span>Lex</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-149856839%2FFunctions%2F-1573300633"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-886400518%2FFunctions%2F-1573300633"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
                     <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-core/commonMain" data-filterable-set=":quarkdown-core/commonMain" data-active="" data-toggle=":quarkdown-core/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-or-lex.html"><span class="token function">getOrLex</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">source<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">newLexer<span class="token operator">: </span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-lexer/index.html">Lexer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.sequences/-sequence/index.html">Sequence</a><span class="token operator">&lt;</span><a href="../-token/index.html">Token</a><span class="token operator">&gt;</span></div></div>                  </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-or-lex.html"><span class="token function">getOrLex</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../../com.quarkdown.core.source/-source-input/index.html">SourceInput</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.sequences/-sequence/index.html">Sequence</a><span class="token operator">&lt;</span><a href="../-token/index.html">Token</a><span class="token operator">&gt;</span></div></div>                  </div>
                 </div>
               </div>
             </div>

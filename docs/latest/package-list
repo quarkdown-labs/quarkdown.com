@@ -308,6 +308,7 @@ com.quarkdown.core.rendering
 com.quarkdown.core.rendering.representable
 com.quarkdown.core.rendering.tag
 com.quarkdown.core.rendering.textual
+com.quarkdown.core.source
 com.quarkdown.core.util
 com.quarkdown.core.util.node
 com.quarkdown.core.util.node.conversion.list
