@@ -97,7 +97,7 @@
     <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
   </div>
   <div class="tabbedcontent">
-    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
     <div class="tabs-section-body">
       <div data-togglable="TYPE">
         <h2 class="tableheader">Types</h2>
@@ -165,6 +165,27 @@
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
                     <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-core/commonMain" data-filterable-set=":quarkdown-core/commonMain" data-active="" data-toggle=":quarkdown-core/commonMain">common</button></div>
 <div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-core/commonMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-unchecked-function-call/index.html">UncheckedFunctionCall</a><span class="token operator">&lt;</span><a href="-unchecked-function-call/index.html">T</a><span class="token operator"> : </span><a href="../com.quarkdown.core.function.value/-output-value/index.html">OutputValue</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>resolve<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="-function-call/index.html">FunctionCall</a><span class="token operator">&lt;</span><a href="-unchecked-function-call/index.html">T</a><span class="token operator">&gt;</span><span class="token operator">?</span></span></span><span class="token punctuation">)</span> : <a href="../com.quarkdown.core.function.expression/-expression/index.html">Expression</a></div><div class="brief "><p class="paragraph">Wrapper/delegate for a <a href="-function-call/index.html">FunctionCall</a> whose referenced function may or may not have been resolved. If the result of <a href="../../quarkdown-core/com.quarkdown.core.function.call/-unchecked-function-call/--root--.html">resolve</a> is <code class="lang-kotlin">null</code>, the function wasn't resolved, and the delegate methods throw <a href="../com.quarkdown.core.function.error/-unresolved-reference-exception/index.html">UnresolvedReferenceException</a>, which is then caught by upper layers.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-874421761%2FProperties%2F-1573300633" anchor-label="sourceInput" id="-874421761%2FProperties%2F-1573300633" data-filterable-set=":quarkdown-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":quarkdown-core/commonMain" data-filterable-set=":quarkdown-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="source-input.html"><span>source</span><wbr><span><span>Input</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-874421761%2FProperties%2F-1573300633"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-core/commonMain" data-filterable-set=":quarkdown-core/commonMain" data-active="" data-toggle=":quarkdown-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-function-call-argument/index.html">FunctionCallArgument</a><span class="token punctuation">.</span><a href="source-input.html">sourceInput</a><span class="token operator">: </span><a href="../com.quarkdown.core.source/-source-input/index.html">SourceInput</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The source input this argument was read from, if it was read from a source rather than built, such as the text between braces of an inline argument or the lines of a body argument.</p></div></div>                  </div>
                 </div>
               </div>
             </div>

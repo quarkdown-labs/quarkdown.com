@@ -296,7 +296,9 @@ com.quarkdown.core.parser.walker.funcall
 com.quarkdown.core.parser.walker.lambda
 com.quarkdown.core.permissions
 com.quarkdown.core.pipeline
+com.quarkdown.core.pipeline.analysis
 com.quarkdown.core.pipeline.error
+com.quarkdown.core.pipeline.guard
 com.quarkdown.core.pipeline.output
 com.quarkdown.core.pipeline.output.visitor
 com.quarkdown.core.pipeline.session
@@ -339,12 +341,15 @@ module:quarkdown-locale-table-processor
 com.quarkdown.processor.locale
 module:quarkdown-lsp
 com.quarkdown.lsp
+com.quarkdown.lsp.analysis
 com.quarkdown.lsp.cache
+com.quarkdown.lsp.catalogue
 com.quarkdown.lsp.completion
 com.quarkdown.lsp.completion.function
 com.quarkdown.lsp.completion.function.name
 com.quarkdown.lsp.completion.function.parameter
 com.quarkdown.lsp.diagnostics
+com.quarkdown.lsp.diagnostics.analysis
 com.quarkdown.lsp.diagnostics.cause
 com.quarkdown.lsp.diagnostics.function
 com.quarkdown.lsp.documentation
