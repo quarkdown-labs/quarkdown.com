@@ -1,12 +1,12 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Quarkdown Wiki
+
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
 ![Quarkdown](./banner-light.svg)
 
 ## Welcome to the Quarkdown Wiki
 
-Use the sidebar to explore how-to guides and all the features of Quarkdown has to offer, and learn about the inner workings of the compiler.
+Use the sidebar to explore how-to guides for every feature Quarkdown has to offer, and to learn about the inner workings of the compiler.
 
 This wiki is written in Quarkdown itself, and built on the latest stable release. You can find the source files in the [docs](https://github.com/iamgio/quarkdown/tree/main/docs) directory.
 

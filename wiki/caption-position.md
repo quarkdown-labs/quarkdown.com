@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Caption position
 
-The **`.captionposition`**  function sets the global position of captions relative to the elements they describe.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+The **`.captionposition`**  function sets whether captions are placed above or below the elements they describe.
 
 This applies to:
 
@@ -22,9 +22,9 @@ This applies to:
 
 ---
 
-The primary parameter, called `default`, sets the global style for all captioned elements. Additional parameters `figures`, `tables`, and `code` override the default position for those specific element types.
+The first parameter, `default`, sets the position of all captions. The `figures`, `tables`, and `code` parameters override it for those kinds of elements.
 
-Each parameter is optional and accepts `top` or `bottom` values. Documents use `.captionposition {bottom}` by default.
+Each parameter is optional and accepts `top` or `bottom`. Captions are at the bottom by default.
 
 > **Example 1**
 > 
@@ -41,7 +41,7 @@ Each parameter is optional and accepts `top` or `bottom` values. Documents use `
 > "Survey results."
 > ```
 > 
-> ![Default: bottom](media/bottom@1798121876.png)
+> ![Default: bottom](media/bottom@-2025363364.png)
 
 > **Example 2**
 > 
@@ -49,14 +49,14 @@ Each parameter is optional and accepts `top` or `bottom` values. Documents use `
 > .captionposition {top}
 > ```
 > 
-> ![Default: top](media/top@358564382.png)
+> ![Default: top](media/top@830046438.png)
 
 > **Example 3**
 > 
 > ```markdown
-> .captionposition {bottom} tables:{bottom}
+> .captionposition {bottom} tables:{top}
 > ```
 > 
-> ![Default: bottom, tables: top](media/bottom-tables-top@137328484.png)
+> ![Default: bottom, tables: top](media/bottom-tables-top@608810540.png)
 
 > Photo credits: [Pixabay](https://www.pexels.com/photo/blue-skies-53594/)

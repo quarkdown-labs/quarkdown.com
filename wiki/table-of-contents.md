@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Table of contents
 
-A table of contents provides a quick overview of your document by displaying links to headings in a visual hierarchy. Readers can click on any entry to jump directly to that section. You can see a table of contents right now in the right sidebar, or at the end of the page if you’re on a mobile device.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+A table of contents lists the headings of your document as a nested list. Readers can click on any entry to jump directly to that section. You can see one right now in the right sidebar, or at the end of the page on mobile devices.
 
 You can display a table of contents through the **`.tableofcontents`**  function.
 
@@ -12,7 +12,7 @@ The function accepts the following optional parameters:
 
 | Parameter | Description | Accepts | Default |
 | --- | --- | --- | --- |
-| `title` | Title that precedes the table of contents. If unset, it is automatically localized. | Inline content | Automatically localized if [`.doclang`](document-metadata.md)’s locale is supported (e.g., `Table of Contents` for English) |
+| `title` | Text of the heading above the table of contents. If empty, no heading is displayed. | Inline content | *Table of Contents*, in the language set via [`.doclang`](document-metadata.md), if supported |
 | `maxdepth` | Maximum heading level to display. For example, `maxdepth:{2}` collects `#` and `##` headings, but not `###` or deeper. | Integer | `3` |
 
 > **Example 1**
@@ -20,36 +20,36 @@ The function accepts the following optional parameters:
 > ```markdown
 > .tableofcontents maxdepth:{2}
 > 
-> ## A
+> # A
 > 
 > ...
 > 
-> ### A.A
+> ## A.A
 > 
 > ...
 > 
-> ### A.B
+> ## A.B
 > 
 > ...
 > 
-> ## B
+> # B
 > 
 > ...
 > 
-> ## C
+> # C
 > 
-> ### C.A
+> ## C.A
 > 
-> #### C.A.A
+> ### C.A.A
 > 
 > ...
 > ```
 > 
-> <img src="media/basic@1063352782.png" alt="Table of contents" width="550.0px" />
+> <img src="media/basic@1534834838.png" alt="Table of contents" width="550.0px" />
 
 ## Behavior by document type
 
-The table of contents adapts to different document types:
+The table of contents can be placed anywhere, and lists all headings, including those that come after it. It also adapts to the document type:
 
 - In **`paged`** and **`slides`** documents, each entry also displays the corresponding page number.
 - In **`slides`** documents, the table of contents has a constrained height and becomes vertically scrollable when content overflows.
@@ -60,7 +60,7 @@ The table of contents adapts to different document types:
 
 > **Example 2**
 > 
-> <img src="media/minimal-theme@852110783.png" alt="Table of contents with minimal theme" width="550.0px" />
+> <img src="media/minimal-theme@1323592839.png" alt="Table of contents with minimal theme" width="550.0px" />
 > ‘minimal’ theme
 
 ## Ignoring specific headings
@@ -75,7 +75,7 @@ To mark a heading as decorative, append `!` to the last `#` sign:
 
 ## Custom numbering
 
-You can customize how headings are numbered in the table of contents via the `.numbering` function. See [Numbering](numbering.md) for more information.
+Entries are numbered like the headings they refer to. To change the format, see [Numbering](numbering.md).
 
 ## Heading options
 
@@ -84,13 +84,13 @@ The heading that precedes the table of contents can be customized with the follo
 | Parameter | Description | Accepts | Default |
 | --- | --- | --- | --- |
 | `headingdepth` | Depth of the heading that precedes the table of contents. | Integer | Depends on document type (1 for most, 3 for `docs`) |
-| `breakpage` | Whether the heading triggers an automatic [page break](page-break.md#automatic-break). | Boolean | `yes` |
-| `numberheading` | Whether the heading should be [numbered](numbering.md) and have its position tracked in the document hierarchy. | Boolean | `no` |
-| `indexheading` | Whether the heading should be included in the table of contents itself. Implicitly enables `numberheading`. | Boolean | `no` |
+| `breakpage` | Whether the heading can start a new page, following the [automatic page break](page-break.md#automatic-break) rules. | Boolean | `yes` |
+| `numberheading` | Whether the heading is [numbered](numbering.md) like other headings. | Boolean | `no` |
+| `indexheading` | Whether the heading appears in the table of contents itself. It is numbered only if `numberheading` is set. | Boolean | `no` |
 
 ## Focusing entries
 
-The `focus` parameter highlights a specific entry in the table of contents, drawing attention to the current section.
+The `focus` parameter highlights the entry with the given text, and de-emphasizes the others, drawing attention to the current section.
 
 > **Example 3**
 > 
@@ -100,13 +100,13 @@ The `focus` parameter highlights a specific entry in the table of contents, draw
 > .tableofcontents maxdepth:{2} focus:{A.B}
 > ```
 > 
-> <img src="media/focused@-733916315.png" alt="Table of contents with focus" width="550.0px" />
+> <img src="media/focused@-262434259.png" alt="Table of contents with focus" width="550.0px" />
 
 This feature is particularly useful in presentations, where you might want to show a mini table of contents at the beginning of each chapter to orient your audience.
 
 ### Using markers for chapter navigation
 
-For slide presentations, you can combine `focus` with **markers** to create elegant chapter navigation. The `.marker` function creates an invisible level-0 heading, which is not normally possible with the standard `#`-based syntax.
+For slide presentations, you can combine `focus` with **markers** to create chapter navigation. The `.marker` function creates an invisible heading of depth 0, a level above `#`, which only appears in the table of contents.
 
 Here is a practical pattern for chapter slides:
 

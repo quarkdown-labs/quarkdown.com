@@ -1,10 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Persistent headings
 
-The **`.lastheading {depth}`**  function allows you to reference the last heading of a given depth across pages or slides.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-When used in combination with [page margin content](page-margin-content.md), this function enables persistent headings, such as chapter titles or section names, to appear in the page margins.
+The **`.lastheading depth:{depth}`**  function displays the text of the last heading of a given depth, up to the current page or slide.
+
+Combined with [page margin content](page-margin-content.md), it displays the current chapter or section name on each page, as is common in books.
 
 > `depth` refers to the heading level: `1` for `#`, `2` for `##`, and so on.
 
@@ -14,15 +14,15 @@ When used in combination with [page margin content](page-margin-content.md), thi
 > .pagemargin {topcenter}
 >     *.lastheading depth:{1}*
 > 
-> ## Chapter 1
+> # Chapter 1
 > 
 > .repeat {10}
 >     .loremipsum
 > ```
 > 
-> ![Persistent heading](media/result@-716050129.png)
+> ![Persistent heading](media/result@-244568073.png)
 
-Note that headings of lesser depth reset the last reference.
+A heading of a lower depth clears the last heading of a higher depth, so that a section name of a previous chapter does not carry over to the next chapter.
 
 > **Example 2**
 > 
@@ -35,19 +35,19 @@ Note that headings of lesser depth reset the last reference.
 > .pagemargin {topright}
 >     *.lastheading depth:{2}*
 > 
-> ## Chapter 1
+> # Chapter 1
 > 
 > .repeat {6}
 >     .loremipsum
 > 
-> ### Subsection
+> ## Subsection
 > 
 > .loremipsum
 > 
-> ## Chapter 2
+> # Chapter 2
 > 
 > .repeat {2}
 >     .loremipsum
 > ```
 > 
-> ![Reset](media/reset@-99006473.png)
+> ![Reset](media/reset@372475583.png)

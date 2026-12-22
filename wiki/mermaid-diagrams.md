@@ -1,10 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Mermaid diagrams
 
-Quarkdown offers full Mermaid interoperability via the **`.mermaid`** block function, bringing Mermaid diagrams and charts into your documents.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-The block parameter accepts the Mermaid code content. Refer to [Mermaid’s documentation](https://mermaid.js.org/intro/) for information about its powerful syntax to create flowcharts, pie charts, class and sequence diagrams, and much more.
+The **`.mermaid`** function displays diagrams written in [Mermaid](https://mermaid.js.org/intro/), a text-based syntax for flowcharts, pie charts, class and sequence diagrams, and much more.
+
+Its body is the Mermaid code. See [Mermaid’s documentation](https://mermaid.js.org/intro/) for its syntax.
 
 > **Example 1**
 > 
@@ -29,7 +29,7 @@ The block parameter accepts the Mermaid code content. Refer to [Mermaid’s docu
 >     E --> F
 > ```
 
-The Mermaid code accepts Quarkdown function calls.
+Function calls within the Mermaid code are evaluated, so diagrams can include computed values:
 
 > **Example 2**
 > 
@@ -51,7 +51,7 @@ The Mermaid code accepts Quarkdown function calls.
 
 ## Diagram from file
 
-Since function calls can be used inside the block argument, you can leverage the [**`.read`**](file-text-content.md) function to load text from a file.
+To keep a diagram in a separate file, load it via [**`.read`**](file-text-content.md):
 
 ```markdown
 .mermaid
@@ -60,7 +60,7 @@ Since function calls can be used inside the block argument, you can leverage the
 
 ## Diagram caption and numbering
 
-An optional `caption` argument assigns a caption to the diagram and lets the block be numbered according to the document’s *figure* [numbering](numbering.md).
+The optional `caption` argument adds a caption to the diagram, which is then [numbered](numbering.md) as a figure.
 
 > **Example 3**
 > 
@@ -75,11 +75,11 @@ An optional `caption` argument assigns a caption to the diagram and lets the blo
 >         E --> F
 > ```
 > 
-> ![Diagram with caption](media/with-caption@-785760652.png)
+> ![Diagram with caption](media/with-caption@-314278596.png)
 
 > **Example 4**
 > 
-> To number the diagram without a caption, pass an empty string as the caption value.
+> To number the diagram without a caption, pass an empty caption.
 > 
 > ```markdown
 > .mermaid caption:{}
@@ -92,4 +92,4 @@ An optional `caption` argument assigns a caption to the diagram and lets the blo
 >         E --> F
 > ```
 > 
-> ![Diagram with empty caption](media/numbered@-1827475637.png)
+> ![Diagram with empty caption](media/numbered@-1355993581.png)

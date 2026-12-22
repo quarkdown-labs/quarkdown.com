@@ -1,8 +1,9 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # HTML options
 
-The **`.htmloptions`**  function configures HTML-specific generation settings.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+The **`.htmloptions`**  function configures options specific to HTML output, typically for publishing the document as a website.
+Calling it again only changes the options it sets.
 
 ```markdown
 .htmloptions baseurl:{https://example.com}
@@ -10,10 +11,10 @@ The **`.htmloptions`**  function configures HTML-specific generation settings.
 
 ## Base URL
 
-The `baseurl` parameter sets the base URL of the generated website for SEO purposes. When specified:
+The `baseurl` parameter is the URL where the website is published. When set:
 
-- A `<link rel="canonical">` tag is added to each page, helping search engines identify the preferred URL for each [subdocument](subdocuments.md).
-- A `sitemap.xml` is generated if there’s at least one subdocument.
+- Each page tells search engines its preferred URL, which avoids duplicates in search results.
+- A `sitemap.xml` file, which lists all pages for search engines, is generated if there is at least one [subdocument](subdocuments.md).
 
 ```markdown
 .htmloptions baseurl:{https://example.com}
@@ -23,7 +24,7 @@ The `baseurl` parameter sets the base URL of the generated website for SEO purpo
 
 ## Custom title
 
-The `title` parameter overrides the text shown in the browser tab and in search engine results, independently of the document name set via `.docname`.
+The `title` parameter sets the text displayed in the browser tab and in search engine results, instead of the document name set via `.docname`.
 
 ```markdown
 .docname {Quarkdown}

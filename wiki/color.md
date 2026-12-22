@@ -1,6 +1,6 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Color
+
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
 You can define a `Color` value in any of the following ways:
 

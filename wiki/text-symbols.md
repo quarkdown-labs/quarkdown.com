@@ -1,10 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Text symbols
 
-Quarkdown features automatic text replacement for commonly used UTF-8 symbols.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-Text is automatically replaced wherever inline content is accepted (for example, paragraphs, blockquotes, and boxes, but NOT code blocks/spans, math, URLs, etc.).
+Quarkdown automatically replaces some character sequences with typographic symbols, such as `->` with an arrow, and straight quotes with curly ones.
+
+Replacements apply to text, such as in paragraphs, quotes, and boxes, but not to code, math, and URLs.
 
 | Syntax | Rendered | Conditions |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Text is automatically replaced wherever inline content is accepted (for example,
 
 ## Escaping
 
-Escaping a sequence with a backslash `\` prevents the text from being replaced:
+To keep a sequence as written, escape it with a backslash `\`:
 
 > **Example 2**
 > 

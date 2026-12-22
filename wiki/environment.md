@@ -1,12 +1,12 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Environment
 
-Quarkdown can read environment variables from the host system at compile time, allowing documents to adapt their content based on the environment they are compiled in.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+Quarkdown can read the environment variables of the system that compiles the document, so that the document can adapt to it. For instance, a variable set by your build pipeline can include a version number in the document.
 
 ## Reading an environment variable
 
-**`.env {name}`**  returns the value of the environment variable with the given name, or `none` if it is not set.
+**`.env {name}`**  returns the value of the environment variable with the given name, or [`none`](none.md) if it is not set.
 
 > **Example 1**
 > 
@@ -29,7 +29,7 @@ Quarkdown can read environment variables from the host system at compile time, a
 
 ## Permissions
 
-Reading environment variables requires the `process` [permission](cli-compiler.md#permissions).
+Reading environment variables requires the `process` [permission](cli-compiler.md#permissions), which is not granted by default, since variables may contain sensitive information:
 
 ```shell
 quarkdown c main.qd --allow process

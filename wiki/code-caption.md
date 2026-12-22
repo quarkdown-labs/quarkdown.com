@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Code caption
 
-Quarkdown introduces code captions, which you can set by adding a caption directly in the code block declaration. Place the caption after the language identifier, wrapped in double quotes, single quotes, or parentheses. This syntax is the same as the image *title* attribute and [table captions](table-caption.md).
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+To add a caption to a code block, write it on the opening fence, after the language, wrapped in double quotes, single quotes, or parentheses, like the caption of [figures](figure.md) and [tables](table-caption.md).
 
 > **Example 1**
 > 
@@ -58,4 +58,4 @@ Equivalently, via the [`.code`](code.md) function:
 
 ## Numbering
 
-You can also **number** code blocks, to display a sequential number alongside the caption. See [Numbering](numbering.md) for more information.
+Code blocks can also be **numbered**, displaying a number alongside the caption. See [*Numbering*](numbering.md).

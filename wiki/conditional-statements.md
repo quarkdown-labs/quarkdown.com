@@ -1,11 +1,11 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Conditional statements
 
-The **`.if`** function creates a conditional statement:
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-1. The first parameter is the [`boolean`](boolean.md) condition to evaluate.
-2. The second parameter is a parameter-less [lambda](lambda.md) that runs only if the condition is true.
+The **`.if`** function displays content only if a condition is met:
+
+1. The first argument is the condition, a [boolean](boolean.md), such as `yes`, `no`, or a function call that returns one.
+2. The body is the content to display if the condition is met. Otherwise, it is skipped entirely, and any function call within it has no effect.
 
 > **Example 1**
 > 
@@ -18,13 +18,11 @@ The **`.if`** function creates a conditional statement:
 
 ## Nesting
 
-The function returns the lambda’s result if the condition is satisfied, or nothing otherwise. This means the function *propagates* its content up the call stack.
+The result of `.if` is its body if the condition is met, and nothing otherwise. Conditions can be nested: the innermost content is displayed only if all conditions are met.
 
 > **Example 2**
 > 
 > ```markdown
-> <!-- Read this from bottom to top -->
-> 
 > .if {yes}
 >     .if {no}
 >         .if {yes}
@@ -32,7 +30,7 @@ The function returns the lambda’s result if the condition is satisfied, or not
 >                 Hello!
 > ```
 
-This behavior lets you use the function as part of any expression. For example, you can use it to conditionally include content inside layout functions, such as [stacks](stacks.md).
+This lets you use `.if` anywhere, for instance to conditionally include an element in a [stack](stacks.md):
 
 > **Example 3**
 > 
@@ -52,9 +50,9 @@ This behavior lets you use the function as part of any expression. For example, 
 
 ## Negation
 
-The **`.ifnot`** function is a shorthand that inverts `.if`’s behavior, returning a value only if the condition is *not* satisfied.
+The **`.ifnot`** function is the opposite of `.if`: it displays content only if the condition is *not* met.
 
-Quarkdown does not yet have an *else* statement, but you can emulate one using the [`.let`](let.md) function:
+Quarkdown does not have an *else* statement, but you can combine `.if` and `.ifnot`. To avoid computing the condition twice, store it via [`.let`](let.md):
 
 > **Example 4**
 > 

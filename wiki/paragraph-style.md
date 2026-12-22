@@ -1,17 +1,18 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Paragraph style
 
-The **`.paragraphstyle`**  function allows you to override the global style of paragraphs.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-All parameters are optional, and if left unset, they delegate their value to the active theme.
+The **`.paragraphstyle`**  function changes the style of all paragraphs in the document.
+
+All parameters are optional: the ones you leave unset keep their current value, which is the [theme](themes.md)’s default unless set by a previous call.
+Values are relative to the font size: `1.5` means one and a half times the font size.
 
 | Parameter | Description | Accepts |
 | --- | --- | --- |
-| `lineheight` | Whitespace between lines, multiplied by the font size. | Number |
-| `letterspacing` | Whitespace between letters, multiplied by the font size. | Number |
-| `spacing` | Whitespace between subsequent paragraphs, multiplied by the font size. | Number |
-| `indent` | Whitespace at the start of each non-first paragraph, multiplied by the font size. | Number |
+| `lineheight` | Height of each line. | Number |
+| `letterspacing` | Extra space between letters. | Number |
+| `spacing` | Vertical space between paragraphs. | Number |
+| `indent` | Indentation of the first line of each paragraph, except aligned ones and, in most locales, those right after a heading, figure or table. In Chinese, those are indented too. | Number |
 
 Using `spacing:{0} indent:{2}` produces the classic LaTeX look.
 
@@ -21,4 +22,4 @@ Using `spacing:{0} indent:{2}` produces the classic LaTeX look.
 > .paragraphstyle lineheight:{2.5} spacing:{0} indent:{2}
 > ```
 > 
-> ![Customized](media/customized@-1852155722.png)
+> ![Customized](media/customized@-1380673666.png)

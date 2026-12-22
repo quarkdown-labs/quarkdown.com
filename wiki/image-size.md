@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Image size
 
-While base Markdown requires HTML code to constrain the size of an image, Quarkdown introduces a syntax extension that achieves the same result more elegantly: `!(WIDTHxHEIGHT)[ALT](URL)`.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+Base Markdown has no way to set the size of an image without resorting to HTML. Quarkdown extends the image syntax with an optional size: `!(WIDTHxHEIGHT)[ALT](URL)`.
 
 > **Example 1**
 > 
@@ -20,9 +20,9 @@ While base Markdown requires HTML code to constrain the size of an image, Quarkd
 > !(300 100)[Alt](image.png)
 > ```
 > 
-> <img src="media/sky@-1157986329.jpg" alt="Icon" width="300.0px" height="100.0px" />
+> <img src="media/sky@-686504273.jpg" alt="Icon" width="300.0px" height="100.0px" />
 
-In addition to pixels (whose unit can be omitted), any other [size](sizes.md) unit is supported. When using other units, you must use either `*` or a space as the delimiter instead of `x`.
+In addition to pixels, whose unit can be omitted, any other [size](sizes.md) unit is supported. When using units, separate width and height with `*` or a space instead of `x`, which would be ambiguous.
 
 ```markdown
 !(5cm*35mm)[Alt](image.png)
@@ -42,7 +42,7 @@ In addition to pixels (whose unit can be omitted), any other [size](sizes.md) un
 
 ## Automatic dimension
 
-When you set either component (width or height) to `_` (underscore), it becomes automatic, meaning that component is calculated to preserve the original aspect ratio.
+When width or height is set to `_` (underscore), it is calculated automatically to preserve the image’s aspect ratio.
 
 ### Auto height
 

@@ -1,6 +1,6 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Pipeline - Parsing
+
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
 > Main packages: [`core.parser`](https://github.com/iamgio/quarkdown/tree/main/quarkdown-core/src/commonMain/kotlin/com/quarkdown/core/parser), [`core.ast`](https://github.com/iamgio/quarkdown/tree/main/quarkdown-core/src/commonMain/kotlin/com/quarkdown/core/ast)
 
@@ -25,7 +25,7 @@ Output AST:
 
 - `AstRoot`
 
-  - `Heading(depth=1)`
+  - `Heading(depth=2)`
 
     - `Text("Title")`
   - `Paragraph`
@@ -58,4 +58,4 @@ To gain nested information, the parser analyzes each token and starts searching 
 - Once the inner tokens are extracted, they undergo the parsing stage again
 - This process continues until no more nested tokens remain. This is called **recursive parsing**, visualized in the following figure:
 
-<img src="media/recursive-parsing@1788990510.svg" alt="Recursive parsing" width="200.0px" />
+<img src="media/recursive-parsing@-2034494730.svg" alt="Recursive parsing" width="200.0px" />

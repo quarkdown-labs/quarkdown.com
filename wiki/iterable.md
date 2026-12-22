@@ -1,14 +1,14 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Iterable
 
-Iterable values are ordered lists or unordered sets that you can iterate through with a [loop](loops.md).
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+An iterable is a group of values, such as a list, that you can go through one by one with a [loop](loops.md).
 
 Iterables can also be destructured. See [*Destructuring*](destructuring.md) for more information.
 
 ## Collection
 
-An ordered or unordered Markdown list is automatically converted to an ordered collection.
+A Markdown list, bulleted or numbered, is a collection. Its items keep their order.
 
 > **Example 1**
 > 
@@ -55,23 +55,24 @@ An empty collection can be created via **`.emptycollection`**.
 
 ## Pair
 
-A pair is an iterable of two values.
+A pair is an iterable of exactly two values, accessed via `.first` and `.second`.
 
-You can create a pair via **`.pair {first} {second}`** or retrieve one as a [Dictionary](dictionary.md) entry.
+You can create a pair via **`.pair {first} {second}`**. Each entry of a [dictionary](dictionary.md) is also a pair of a key and a value.
 
 ## Dictionary
 
-When used in a function that requires an iterable, a [Dictionary](dictionary.md) value is treated as a list of key-value pairs.
+When passed to a function that expects an iterable, a [dictionary](dictionary.md) is treated as a list of key-value pairs.
 
 ## Range
 
-An integer [`Range`](range.md) is a valid ordered iterable value.
+A [range](range.md) of integers, such as `1..5`, is an iterable of those integers, in order.
 
 ## Operations
 
-Assuming `myiterable` is an iterable, you can access useful operations such as `getat`, `sorted`, `average`, and many more via [function call chaining](syntax-of-a-function-call.md#chaining-calls) as `.myiterable::operation`.
+Many functions operate on iterables, such as `getat`, `sorted`, and `average`. They read best with [function call chaining](syntax-of-a-function-call.md#chaining-calls), such as `.myiterable::sorted`.
 
-Operations are immutable and never modify the original iterable. For instance, `prepended` and `appended` produce a new collection with an extra element at the beginning or end, respectively.
+These functions never modify the original iterable. Those that return an iterable produce a new one: for instance, `prepended` and `appended` produce a new collection with an extra element at the beginning or end, respectively.
+Positions, as in `getat`, start from 1.
 
 > **Example 3**
 > 

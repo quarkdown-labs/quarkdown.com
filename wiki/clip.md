@@ -1,12 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Clip
 
-The **`.clip {shape}`** block function clips its content to a defined shape.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-Supported shapes:
+The **`.clip {shape}`** function clips content to a shape, hiding the parts outside of it. A common use is displaying a profile picture as a circle.
 
-- `circle`
+The only supported shape is `circle`.
 
 > **Example 1**
 > 
@@ -17,9 +15,9 @@ Supported shapes:
 >     ![Sky](assets/sky.jpg)
 > ```
 > 
-> ![Sky](media/sky@-1157986329.jpg)
+> ![Sky](media/sky@-686504273.jpg)
 > 
-> ![Sky](media/sky@-1157986329.jpg)
+> ![Sky](media/sky@-686504273.jpg)
 
 ## Figures
 
@@ -34,10 +32,10 @@ When clipping a [figure](figure.md), only the content is affected, leaving the c
 >     ![Sky](assets/sky.jpg "A blue sky.")
 > ```
 > 
-> ![Sky](media/sky@-1157986329.jpg "A blue sky.")
+> ![Sky](media/sky@-686504273.jpg "A blue sky.")
 > A blue sky.
 > 
-> ![Sky](media/sky@-1157986329.jpg "A blue sky.")
+> ![Sky](media/sky@-686504273.jpg "A blue sky.")
 > A blue sky.
 
 ## General content

@@ -1,14 +1,15 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Container
 
-The **`.container`**  function creates a highly customizable block of content, and resets the current layout rules back to normal.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+The **`.container`**  function groups content into a single block, which can be sized and styled.
+Inside it, the layout rules of its parent, such as those of a [row](stacks.md), no longer apply: content flows normally, as in the rest of the document.
 
 ## Layout reset
 
 > **Example 1**
 > 
-> Imagine you want to create a row with two columns, each containing a heading and some text. A beginner might try the following *wrong* approach. As explained in the [Stacks](stacks.md) page, stack functions rely on the strict Markdown concept of a block, an isolated chunk of the document, to determine which elements they handle.
+> Imagine you want to create a row with two columns, each containing a heading and some text. The following approach does not work: as explained in [*Stacks*](stacks.md), each Markdown block is a separate element of the row, so the headings and texts are all placed side by side.
 > 
 > ```markdown
 > <!-- WRONG! -->
@@ -30,7 +31,7 @@ The **`.container`**  function creates a highly customizable block of content, a
 
 > **Example 2**
 > 
-> You might then try using columns. This works, but the concept is not quite right. You do not want a *layout rule*; you just want to reset the document flow back to normal. This is exactly what the container does: it groups elements together according to the natural flow of the document.
+> You might then try using columns. This works, but it applies a layout you do not need: you only want to group the heading and the text together, in the normal flow of the document. This is exactly what a container does.
 > 
 > ```markdown
 > <!-- Could be improved -->
@@ -54,7 +55,7 @@ The **`.container`**  function creates a highly customizable block of content, a
 
 > **Example 3**
 > 
-> The correct way to achieve the desired layout is to use containers. Each container resets the layout rules, allowing the row to treat them as separate blocks of content.
+> The right way is to use containers. Each container is a single element of the row, and its content flows normally.
 > 
 > ```markdown
 > <!-- Correct! -->
@@ -80,14 +81,16 @@ The **`.container`**  function creates a highly customizable block of content, a
 
 | Parameter | Description | Accepts | Default |
 | --- | --- | --- | --- |
-| `width` | Box width constraint. | [`Size`](sizes.md) | No constraint |
-| `height` | Box height constraint. | [`Size`](sizes.md) | No constraint |
-| `fullwidth` | Whether to take up the parent’s full width. Overridden by `width`. | [`Boolean`](boolean.md) | False |
-| `classname` | Custom CSS class name. | String | None |
+| `width` | Width of the container. | [`Size`](sizes.md) | Fits content |
+| `height` | Height of the container. | [`Size`](sizes.md) | Fits content |
+| `fullwidth` | Whether to take up the parent’s full width. Ignored if `width` is set. | [`Boolean`](boolean.md) | `no` |
+| `float` | Side to [float](float.md) on, letting the following content wrap around it. | `start`, `end` | None |
+| `fullspan` | Whether to span across all columns of a [multi-column layout](multi-column-layout.md). | [`Boolean`](boolean.md) | `no` |
+| `classname` | CSS class, for custom styling via [CSS](css.md). | String | None |
 
 ## Styling
 
-`.container` accepts every option described on [*Element styling*](element-styling.md), for customizing colors, spacing, borders, and text appearance.
+`.container` accepts all [element styling properties](element-styling-properties.md), for customizing colors, spacing, borders, and text appearance.
 
 > **Example 4**
 > 

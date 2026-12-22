@@ -1,13 +1,13 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Loops
+
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
 ## For-each
 
-The main type of loop is provided by the **`.foreach`** function, which accepts:
+The **`.foreach`** function repeats content for each element of a collection. It accepts:
 
-1. An [`Iterable`](iterable.md) value
-2. A single-parameter [lambda](lambda.md) block, where the argument is the current item being iterated
+1. An [iterable](iterable.md) value, such as a list or a range like `1..5`.
+2. A body, which is repeated for each element. Name the current element in its first line, followed by a colon, as in the following example.
 
 > **Example 1**
 > 
@@ -23,7 +23,7 @@ The main type of loop is provided by the **`.foreach`** function, which accepts:
 > 
 > The number is: **4**
 
-The function returns an ordered iterable **collection** of the same size as the input, containing the evaluation of the lambda for each iterated value. This means the function can be used as an expression, similarly to the `map` function in many programming languages.
+The result of `.foreach` is a **collection** with the output of each repetition, in order. This means it can also be used as a value, like the `map` function in many programming languages.
 
 > **Example 2**
 > 
@@ -69,7 +69,7 @@ Any iterable value is accepted, including Markdown lists. See [*Iterable*](itera
 > 
 > The letter is **C**.
 
-The type of iterated elements is preserved. See [*Typing*](typing.md) for more information.
+Elements keep their type: numbers stay numbers, and can be used in calculations. See [*Typing*](typing.md).
 
 > **Example 4**
 > 
@@ -194,8 +194,8 @@ Like `.foreach`, it accepts a [lambda](lambda.md) block that transforms each ele
 
 ## Find elements
 
-The **`.findfirst`** function loops over an iterable until an element satisfies a condition, and returns that element.
-Like `.foreach`, it accepts an [`Iterable`](iterable.md) value and a single-parameter [lambda](lambda.md) block, which must return a [boolean](boolean.md).
+The **`.findfirst`** function returns the first element of an iterable that satisfies a condition.
+The condition is a [lambda](lambda.md) that accepts an element and returns a [boolean](boolean.md).
 
 If no element satisfies the condition, the result is [`none`](none.md).
 

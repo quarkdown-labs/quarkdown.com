@@ -1,11 +1,12 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Custom figure
 
-The **`.figure {caption?} {body}`** function generalizes the [image figures](figure.md) syntax extension by allowing any content to be treated as a *figure* block. This means the content:
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-- Can have a caption
-- Can be numbered – see [Numbering](numbering.md)
+The **`.figure`** function displays any content as a [figure](figure.md), like standalone images. This means the content:
+
+- is displayed as a standalone, centered block;
+- can have a caption, via the `caption` parameter;
+- is [numbered](numbering.md) along with the other figures, if it has a caption.
 
 > **Example **
 > 

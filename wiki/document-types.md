@@ -1,8 +1,19 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Document types
 
-The [`.doctype`](document-metadata.md) function defines the type of document based on different use cases. Each document type offers its own set of features and behaviors tailored to specific output formats.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+The [`.doctype`](document-metadata.md) function sets the type of document. Each type is designed for a different use case, and affects the layout, the behavior of some elements, and the PDF output.
+
+```markdown
+.doctype {paged}
+```
+
+| Type | Best for |
+| --- | --- |
+| `plain` | Notes, articles, and websites (the default) |
+| `paged` | Books, papers, and reports, usually as PDF |
+| `slides` | Presentations |
+| `docs` | Technical documentation and wikis |
 
 ## Plain (`plain`)
 
@@ -13,7 +24,7 @@ The document consists of three main elements:
 - A central content area
 - Two side margin areas
 
-<img src="media/plain@-1036449134.png" alt="Plain" width="1000.0px" />
+<img src="media/plain@-564967078.png" alt="Plain" width="1000.0px" />
 
 ### Margin content
 
@@ -29,9 +40,9 @@ When you export to PDF, the output artifact contains a single page that fits the
 
 ## Paged (`paged`)
 
-A paged document follows a traditional layout with content divided into separate pages. Page breaks occur either [explicitly](page-break.md) through manual insertion or implicitly when content exceeds the available space.
+A paged document follows a traditional layout, with content divided into pages. A new page starts when the content overflows the current one, or where you insert a [page break](page-break.md).
 
-<img src="media/paged@-303698041.png" alt="Paged" width="1000.0px" />
+<img src="media/paged@167784015.png" alt="Paged" width="1000.0px" />
 
 ### Margin content
 
@@ -43,9 +54,9 @@ A paged document follows a traditional layout with content divided into separate
 
 ## Slides (`slides`)
 
-A slides document is designed for presentations, with a layout optimized for displaying content one slide at a time. Unless specified by the layout [theme](themes.md), slides center their content horizontally. Slide breaks occur only through [explicit insertion](page-break.md).
+A slides document is a presentation, displaying content one slide at a time. Unless the layout [theme](themes.md) says otherwise, slides center their content horizontally. A new slide starts only where you insert a [page break](page-break.md); content that does not fit is not moved to a new slide.
 
-<img src="media/slides@-1243066348.png" alt="Slides" width="1000.0px" />
+<img src="media/slides@-771584292.png" alt="Slides" width="1000.0px" />
 
 ### Margin content
 
@@ -64,9 +75,18 @@ When you export to PDF:
 
 ## Docs (`docs`)
 
-A docs document is designed for technical documentation, featuring a structured navigation-first layout with sidebars, a header with a search bar, and navigation buttons in the footer. This type is ideal for creating wikis, guides, and reference materials. The wiki you are currently reading is a docs document!
+A docs document is designed for technical documentation, with:
 
-Docs documents leverage [subdocuments](subdocuments.md), and include a lightweight, precise and client-side search functionality that allows finding content within the entire documentation set.
+- the navigation sidebar, loaded from `_nav.qd`;
+- the page’s table of contents sidebar;
+- a header with a search bar;
+- buttons to the previous and next pages in the footer.
+
+It is ideal for wikis, guides, and reference material. The wiki you are currently reading is a docs document.
+
+Each page is a [subdocument](subdocuments.md), and the search bar finds content across all pages. Shared configuration and layout elements can be placed in [`_setup.qd`](shared-setup.md).
+
+> Search requires the document to be served over HTTP, such as via [live preview](cli-options.md#preview-and-watch) or a website. It does not work when opening the HTML file directly from disk.
 
 ### Margin content
 

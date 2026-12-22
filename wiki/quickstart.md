@@ -1,6 +1,6 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Quickstart
+
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
 Welcome to Quarkdown! This guide walks you through the main features you need to create your first document.
 
@@ -18,7 +18,7 @@ To create a new document, run the project creator from your terminal:
 quarkdown create my-document
 ```
 
-This command creates a new folder named `my-document`. If you want to use the current working directory instead, you can omit the name.
+This command creates a new folder named `my-document`. To create the project in the current directory instead, omit the name.
 
 For this quickstart, we recommend the following options:
 
@@ -35,7 +35,7 @@ For this quickstart, we recommend the following options:
 > 
 > See [*Create from template*](cli-project-creator.md#create-from-template) for more information.
 
-Once the project is created, open `my-document.qd` in your favorite text editor. You can delete the existing content inside the first section if you want to start fresh.
+Once the project is created, open `main.qd` in your favorite text editor. This is the main source file of your document. You can delete the sample content of the first section to start fresh.
 
 ```diff
 ## Quickstart
@@ -86,7 +86,7 @@ cd my-document
 quarkdown c main.qd
 ```
 
-You should see the HTML output inside the `output` directory.
+The output is saved to the `quarkdown-output` directory, in a folder named after your document. To view it, use the live preview described below.
 
 To export to PDF, add the `--pdf` flag:
 
@@ -128,7 +128,7 @@ create [links](https://quarkdown.com), and much more.
 ![Logo](image/logo.png)
 ```
 
-<img src="media/markup@967131484.png" alt="Markup" width="650.0px" />
+<img src="media/markup@1438613540.png" alt="Markup" width="650.0px" />
 
 For a refresher on Markdown basics, see [markdownguide.org](https://www.markdownguide.org/basic-syntax).
 
@@ -144,7 +144,7 @@ You might have noticed that the image in the previous example appears too large.
 
 Now the image is sized appropriately.
 
-<img src="media/image-size@2119184305.png" alt="Image size" width="650.0px" />
+<img src="media/image-size@-1704300935.png" alt="Image size" width="650.0px" />
 
 This sets the image width to 50% of the available width while maintaining the aspect ratio. Supported units include `px`, `pt`, `cm`, `mm`, `in`, and `%`. If you omit the unit, Quarkdown assumes `px`.
 
@@ -178,13 +178,13 @@ You can add a caption by appending a title in quotes:
 !(50%)[Logo](image/logo.png "The Quarkdown logo")
 ```
 
-<img src="media/figure@-938286560.png" alt="Figure" width="650.0px" />
+<img src="media/figure@-466804504.png" alt="Figure" width="650.0px" />
 
 ### Equations and formulae
 
 > Reference: [TeX formulae](tex-formulae.md)
 
-You can include TeX equations using the `$ expression $` syntax. Note that whitespace matters.
+You can include TeX equations using the `$ expression $` syntax. Note that the `$` signs must be separated from the expression by a space: `$E = mc^2$` is not recognized as an equation.
 
 Add the following to the bottom of your document:
 
@@ -198,7 +198,7 @@ $ f(x, y) = \frac{x}{y} $
 
 Notice that the second equation appears centered on its own line, even though it uses the same syntax. Just like figures, isolated equations automatically become block equations.
 
-<img src="media/equations@-1425908537.png" alt="Equations" width="650.0px" />
+<img src="media/equations@-954426481.png" alt="Equations" width="650.0px" />
 
 ## Function call syntax
 
@@ -300,7 +300,7 @@ Update the call accordingly:
     This is my example!
 ```
 
-<img src="media/custom-element@-133588252.png" alt="Custom element" width="650.0px" />
+<img src="media/custom-element@337893804.png" alt="Custom element" width="650.0px" />
 
 Congratulations! You’ve created your first reusable element using [boxes](box.md). Many more layout tools are available, such as [containers](container.md) and [stacks](stacks.md).
 
@@ -382,7 +382,7 @@ Add a numbering scheme at the top of your document, right before the content beg
 
 > This YAML-like syntax represents a [dictionary](dictionary.md) data type.
 
-<img src="media/numbering@260777653.png" alt="Numbering" width="650.0px" />
+<img src="media/numbering@732259709.png" alt="Numbering" width="650.0px" />
 
 Valid symbols for numbering formats are:
 
@@ -458,7 +458,7 @@ Add the `logo` ID to it and reference it in the text:
 The Quarkdown logo is shown in .ref {logo}.
 ```
 
-<img src="media/cross-reference@-583962608.png" alt="Cross-reference" width="650.0px" />
+<img src="media/cross-reference@-112480552.png" alt="Cross-reference" width="650.0px" />
 
 See [Cross-references](cross-references.md) to learn how to add IDs to other elements, such as sections, tables, equations, and code blocks.
 
@@ -525,11 +525,11 @@ There are two main ways to split a large document into multiple source files: in
 
 > Reference: [Including other Quarkdown files](including-other-quarkdown-files.md)
 
-The `.include` function inserts the content of another Quarkdown file into the current one. This approach is common in LaTeX and other markup languages for splitting a large document into smaller, more manageable files, such as one per chapter or section.
+The `.include` function inserts the content of another Quarkdown file into the current one. As in LaTeX, this is the common way to split a large document into smaller, more manageable files, such as one per chapter.
 
 For our quickstart, we could split setup and content into two separate files:
 
-> my-document.qd
+> main.qd
 
 ```diff
 - .docname {Quickstart}
@@ -611,7 +611,7 @@ The second approach uses subdocuments, which are particularly common for knowled
 
 Subdocuments are independent units of content that share the same setup and configuration. You can reference them from other documents through links.
 
-> my-document.qd
+> main.qd
 
 ```markdown
 - [Introduction](introduction.qd)
@@ -626,7 +626,7 @@ You can also visualize the knowledge graph formed by subdocuments:
 .subdocumentgraph
 ```
 
-<img src="media/subdocuments@633235660.png" alt="Subdocuments" width="650.0px" />
+<img src="media/subdocuments@1104717716.png" alt="Subdocuments" width="650.0px" />
 
 ## Packages
 
@@ -669,7 +669,7 @@ When exporting to HTML, you might want to ship extra files alongside the generat
 
 To do so, create a `public/` directory next to your main source file and place the files inside it:
 
-- my-document.qd
+- main.qd
 - setup.qd
 - content.qd
 - public/

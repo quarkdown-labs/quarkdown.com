@@ -1,12 +1,12 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Sizes
 
-Many functions accept sizes as arguments. This page explains the correct format for defining them.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+Many functions accept sizes, such as widths and margins. This page explains how to write them.
 
 ## Single size (`Size`)
 
-When a **`Size`** value is required, strings with a **numeric value** (either integer or floating point) and a **unit** suffix are accepted.
+A **`Size`** is a number, which can have decimals, followed by a **unit**.
 
 Supported units:
 
@@ -15,8 +15,8 @@ Supported units:
 - `cm` centimeters
 - `mm` millimeters
 - `in` inches
-- `em` font-relative units
-- `%` percentage (relative to parent)
+- `em` multiples of the font size
+- `%` percentage of the containing element
 
 Examples of accepted values are: `12px`, `2cm`, `5.3in`, `0.7em`, `30%`.
 
@@ -30,13 +30,13 @@ You can omit the unit, in which case `px` is used by default.
 
 ## Size group (`Sizes`)
 
-Some parameters require a group of sizes, also known as **`Sizes`**. This is required, for example, by [`.pageformat`](page-format.md)’s `margin` parameter, and allows you to set up to four different values for each side of a rectangle.
+Some parameters, such as `margin` and `padding`, accept a group of sizes, called **`Sizes`**, to set a different value for each side of a rectangle.
 
-The format follows CSS conventions, with three different ways to express a size group:
+As in CSS, there are three ways to write it:
 
-- **Single value:** a single [`Size`](#single-size-size) value applied to all sides (e.g., `8px`)
-- **Vertical/horizontal:** two [`Size`](#single-size-size) values separated by a space, applied to top-bottom and left-right respectively (e.g., `2cm 15mm`)
-- **TRBL:** four [`Size`](#single-size-size) values separated by a space, assigned to top, right, bottom, and left sides respectively (e.g., `2.1in 4cm 2px 2cm`)
+- **One value:** applied to all sides, such as `8px`.
+- **Two values:** the first applies to top and bottom, the second to left and right, such as `2cm 15mm`.
+- **Four values:** applied to top, right, bottom, and left, in this order, such as `2.1in 4cm 2px 2cm`.
 
 > **Example 2**
 > 

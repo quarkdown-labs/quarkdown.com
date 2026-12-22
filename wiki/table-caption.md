@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Table caption
 
-The Quarkdown flavor introduces table captions, which you can set by adding a line immediately below the table. The content is wrapped between double quotes, single quotes, or parentheses, exactly like the image *title* attribute and [code captions](code-caption.md).
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+To add a caption to a table, write it on the line right below the table, wrapped in double quotes, single quotes, or parentheses, like the caption of [figures](figure.md) and [code blocks](code-caption.md).
 
 > **Example 1**
 > 
@@ -25,7 +25,7 @@ The Quarkdown flavor introduces table captions, which you can set by adding a li
 
 > **Example 2**
 > 
-> The caption must be located immediately next to the table, on a new line. The following example renders a paragraph instead of a caption:
+> The caption must be on the line right after the table, with no blank line in between. Otherwise, it is a regular paragraph:
 > 
 > ```markdown
 > | Country | Capital |
@@ -47,8 +47,8 @@ The Quarkdown flavor introduces table captions, which you can set by adding a li
 
 ## Changing position
 
-The relative position of captions can be customized. See [Caption position](caption-position.md) for further information.
+Captions can also be placed above tables. See [*Caption position*](caption-position.md).
 
 ## Numbering
 
-Tables can also be **numbered**. See [Numbering](numbering.md) for further information.
+Tables with a caption can be **numbered**. See [*Numbering*](numbering.md).

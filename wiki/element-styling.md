@@ -1,15 +1,15 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Element styling
 
-If you’ve used Typst, you may be familiar with the `#show` directive for styling elements.   
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-Quarkdown provides a similar, powerful mechanism that involves [function extensions](extending-functions.md), allowing you to customize not only their appearance, but also their behavior and content.
+You can change how every element of a kind looks, such as all headings or all links, from a single place.
+If you’ve used Typst, this is similar to its `#show` rules. It works through [function extensions](extending-functions.md), so you can customize not only the appearance of elements, but also their behavior and content.
 
-Several Markdown elements are associated to a special function called *primitive*. For example, headings (`#`, `##`, etc.) are backed by the `.heading` primitive function.
-Extending a primitive allows you to intercept and alter the call itself through `.super`, which invokes the original function with optional overrides.
+Several Markdown elements, such as headings, are produced by a function called their *primitive*: `#`, `##`, and so on are produced by the `.heading` primitive.
+By [extending](extending-functions.md) a primitive, you intercept every heading of the document, including those written with `#`.
+Within the extension, `.super` produces the original element, optionally with different arguments.
 
-> For a full list of supported primitives, see the [*Primitives*](https://quarkdown.com/docs/quarkdown-stdlib/com.quarkdown.stdlib.module.Primitives/index.html) module.
+> For a full list of primitives, see [*Primitive functions*](primitives.md).
 
 > **Example 1**
 > 
@@ -62,7 +62,7 @@ Any argument of the intercepted call can be used in the condition, for example [
 
 ## Content changes
 
-Intercepted parameters can also be modified on the go. A common use case would be transforming the Markdown content of an element.
+Intercepted arguments can also be modified before passing them to `.super`. A common use case is transforming the content of an element.
 
 > **Example 4**
 > 
@@ -82,7 +82,8 @@ Intercepted parameters can also be modified on the go. A common use case would b
 
 ## Pattern matching
 
-Quarkdown supports transforming arbitrary content according to RegEx patterns via the **`.match {content} {pattern} {replacement}`**  function, which replaces all occurrences of `pattern` within `content` with `replacement`.
+The **`.match {content} {pattern} {replacement}`**  function replaces each part of `content` that matches the regular expression `pattern` with `replacement`.
+Combined with an extension, it can highlight specific words throughout the document. See [*Regex-based styling*](regex-match.md) for more.
 
 > **Example 5**
 > 

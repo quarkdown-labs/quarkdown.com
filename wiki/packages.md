@@ -1,10 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Packages
 
-A **package**, called an *atom*, is a published, reusable bundle of Quarkdown sources and assets.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-You can find the official catalog on [`Quarkdown Atoms`](https://studio.quarkdown.com/atoms).
+A **package**, called an *atom*, is a reusable bundle of Quarkdown sources and assets published by the community, such as a set of functions, a theme, or a project template.
+
+You can browse the official catalog on [Quarkdown Atoms](https://studio.quarkdown.com/atoms).
 
 ## Using a package
 
@@ -22,9 +22,9 @@ Reference a package from `.include` with the `@scope/name:version` syntax.
 > 
 > 🐄
 
-- `@scope` refers to the repository or namespace identifier. `@atoms` is currently the only supported one.
+- `@scope` is the repository the package comes from. `@atoms` is currently the only one.
 - `cowsay` is the package name.
-- `1.0.0` is the package version. Note that versions in the `@atoms` scope are immutable.
+- `1.0.0` is the package version. A published version never changes, so your document always gets the same content.
 
 The first time a document references a package, Quarkdown downloads it into your project:
 
@@ -37,13 +37,13 @@ The first time a document references a package, Quarkdown downloads it into your
       - atom.toml
       - main.qd
       - ...
-- main.qd
+  - main.qd
 
 Installing packages is covered by the `package-install` [permission](cli-compiler.md#permissions), which is granted by default.
 
 ### Version control
 
-Whether to gitignore the `@atoms` directory or not is not enforced. Keep it tracked for offline builds, or ignore it for full reproducibility.
+You can either commit the `@atoms` directory to version control, so that the project compiles without an internet connection, or ignore it, so that packages are downloaded again when needed.
 
 ## Publishing a package
 

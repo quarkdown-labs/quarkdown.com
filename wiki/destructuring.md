@@ -1,21 +1,22 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Destructuring
 
-Destructuring splits a [lambda](lambda.md) parameter into its individual components. For instance, a [pair](iterable.md#pair) has two components, while a generic [iterable](iterable.md) can have many.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+Destructuring splits a value into its parts, giving a name to each one. For instance, a [pair](iterable.md#pair) has two parts, and an [iterable](iterable.md) can have many.
+It is most commonly used to iterate over the keys and values of a [dictionary](dictionary.md).
 
 The following types support destructuring:
 
 - [`Iterable`](iterable.md), including [`Pair`](iterable.md#pair)
 - [`Dictionary`](dictionary.md), as an iterable of pairs
 
-A value is destructured into `N` components when all of the following conditions are met:
+A value passed to a [lambda](lambda.md) is destructured when all of the following conditions are met:
 
-- The type supports destructuring
-- The lambda expects a single argument, such as with [`.foreach`](loops.md)
-- You supply `N > 1` lambda parameters
+- its type supports destructuring;
+- the lambda receives a single value, such as the current element in [`.foreach`](loops.md);
+- the lambda declares more than one parameter.
 
-When Quarkdown destructures the lambda argument, it operates on the individual components rather than the element itself.
+Each parameter then receives one part of the value, in order.
 
 ## Example: `.foreach`
 

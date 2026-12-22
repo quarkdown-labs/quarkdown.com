@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Document metadata
 
-You can set document information using the following functions. By convention, you should call these functions at the beginning of your Quarkdown source.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+The following functions set information about the document. Call them at the beginning of your main source file.
 
 | Name | Accepts | Default |
 | --- | --- | --- |
@@ -11,11 +11,11 @@ You can set document information using the following functions. By convention, y
 | `.docauthors` | The authors of the document. | (empty) |
 | `.dockeywords` | Keywords associated with the document, as an [iterable](iterable.md). | (empty) |
 | `.doctype` | Type of output document: `plain`, `slides`, `paged`, `docs`. See [Document types](document-types.md) for more information. | `plain` |
-| `.doclang` | The language of the document: either a case-insensitive English full name (such as `English`, `Italian`, `French (Canada)`) or an IETF BCP 47 language tag (such as `en`, `it`, `fr-CA`). This setting defines the target locale for content localization, locale-specific styles like Chinese fonts for Chinese locales, and the HTML `lang` attribute for hyphenation and accessibility. See [Localization](localization.md) for more. | (none) |
+| `.doclang` | The language of the document, as an English name, such as `Italian`, or a language tag, such as `it`. It affects the language of built-in labels, hyphenation, and language-specific styles. See [Localization](localization.md). | (none) |
 
-## Modify-or-echo
+## Reading the current value
 
-All these functions have a *modify or echo* behavior: if you call them without an argument, they return the previously set value:
+When called without an argument, each of these functions returns its current value instead of setting it:
 
 > **Example 1**
 > 
@@ -37,7 +37,7 @@ The `.docauthors` function sets the document’s authors.
     - Jane Doe
 ```
 
-The function takes a [Dictionary](dictionary.md) as its value, where each key is the author’s name and values are nested dictionaries containing author information. There are no constraints on the information entries you can use.
+Each author can have additional information, as a nested list of `key: value` items. Any key is allowed, and how the information is displayed depends on the theme.
 
 ```markdown
 .docauthors
@@ -46,10 +46,12 @@ The function takes a [Dictionary](dictionary.md) as its value, where each key is
         - website: example.com
     - Jane Doe
         - email: janedoe@example.com
-    - company: GitHub
+        - company: GitHub
 ```
 
-Calling the function without arguments returns the dictionary itself, which you can iterate over to display authors according to a custom layout.
+Calling `.docauthors` multiple times adds more authors, rather than replacing the previous ones.
+
+Calling the function without arguments returns the authors as a [dictionary](dictionary.md), which you can iterate over to display them with a custom layout:
 
 > **Example 2**
 > 
@@ -72,9 +74,9 @@ Calling the function without arguments returns the dictionary itself, which you 
 
 ### Single author
 
-If the document has just one author, and you don’t need additional information, use **`.docauthor {name}`** as a shorthand.
+If the document has just one author without additional information, use **`.docauthor {name}`** as a shorthand.
 
-Whether you define the author using `.docauthors` or `.docauthor`, calling `.docauthor` without arguments returns the author’s name.
+Calling `.docauthor` without arguments returns the name of the first author, regardless of whether it was set via `.docauthors` or `.docauthor`.
 
 ```markdown
 .docauthor {John Doe}
@@ -82,9 +84,9 @@ Whether you define the author using `.docauthors` or `.docauthor`, calling `.doc
 
 ## Keywords
 
-The `.dockeywords` function sets the document’s keywords as an [iterable](iterable.md).
+The `.dockeywords` function sets the document’s keywords, as a Markdown list.
 
-When exporting the document as HTML, these keywords are used for search engine optimization (SEO).
+In HTML output, the keywords are included in the page metadata, which search engines can use.
 
 ```yaml
 .dockeywords

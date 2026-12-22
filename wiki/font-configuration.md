@@ -1,8 +1,12 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Font configuration
 
-The **`.font`**  function overrides the global font configuration.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+The **`.font`**  function changes the fonts of the document, overriding those of the [theme](themes.md).
+
+```markdown
+.font {GoogleFonts:Inter} code:{GoogleFonts:JetBrains Mono} size:{11pt}
+```
 
 ## Font family parameters
 
@@ -13,7 +17,7 @@ You can load a font family from any of the following sources (case-sensitive):
 - **System fonts**: `Arial`, `Times New Roman`
 - **Google Fonts**: `GoogleFonts:Roboto`, `GoogleFonts:Noto Sans` (note: requires an internet connection *at view time*)
 
-The function provides the following optional parameters for setting custom font families:
+The function accepts the following optional parameters, each a font family from any of the sources above:
 
 - **`main`**: font family for all text content. This also applies to headings if the current theme does not specify a different font for them.
 - **`heading`**: font family for headings (titles). Overrides `main`.
@@ -25,19 +29,21 @@ Example:
 .font {fonts/Inter.ttf} heading:{GoogleFonts:Poppins} code:{Courier New}
 ```
 
-> Font resources are processed by the [media storage system](media-storage.md). This ensures that, for example, HTML output includes local fonts in the output directory for increased portability.
+> Font files are handled by the [media storage system](media-storage.md), so that HTML output carries local fonts along in the output directory.
 > 
-> Note that system fonts may not be installed on all devices. While this should not affect PDF output, it can be problematic when sharing HTML output.
+> System fonts are not carried along, and may be missing on other devices. This does not affect PDF output, but HTML output may look different when viewed elsewhere.
 
 ## Other parameters
 
-- **`size`**: base font [size](sizes.md). Other elements, such as headings, scale accordingly. For example, `12px`.
+- **`size`**: base font [size](sizes.md), such as `12px` or `11pt`. Other elements, such as headings, scale accordingly.
+  If `.font` is called multiple times, only the last `size` is used.
 
 ## Fallbacks for multi-language documents
 
-Multiple `.font` calls create overlapping font configurations. Each font configuration overrides the previous one as long as it contains glyphs for the characters being rendered. Otherwise, Quarkdown uses the previous font configuration as a fallback.
+Multiple `.font` calls stack on top of each other. For each character, the most recent font that supports it is used, falling back to earlier fonts otherwise.
 
-This is particularly useful for multi-language documents, such as documents containing both Latin and CJK (Chinese, Japanese, Korean) characters. For example, you can set a primary font for Latin characters and a fallback font for CJK characters, as shown in the following example.
+This is particularly useful for documents that mix scripts, such as Latin and CJK (Chinese, Japanese, Korean) characters.
+In the following example, Latin text uses *Corinthia*, which does not support Chinese, so Chinese text falls back to *Ma Shan Zheng*:
 
 > **Example 1**
 > 
@@ -46,4 +52,4 @@ This is particularly useful for multi-language documents, such as documents cont
 > .font {GoogleFonts:Corinthia}
 > ```
 > 
-> ![Multi-language fonts](media/multi-language@-228261253.png)
+> ![Multi-language fonts](media/multi-language@243220803.png)

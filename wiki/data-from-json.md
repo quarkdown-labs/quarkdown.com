@@ -1,12 +1,12 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Data from JSON
 
-The **`.json {path}`**  function loads a JSON file and returns its content ready to use in your document.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-> The `path` parameter can be either a path relative to the main source file’s location or an absolute path. Use a slash (`/`) as the path separator, regardless of the operating system.
+The **`.json {path}`**  function loads data from a JSON file, to display or process in your document.
 
-The shape of the returned value depends on the top-level JSON value:
+> The `path` parameter can be either absolute or relative to the location of the current file. Use a slash (`/`) as the path separator, regardless of the operating system.
+
+The result depends on the content of the file, and nested values are converted the same way:
 
 - A JSON *object* is loaded as a [dictionary](dictionary.md), which you can query with [`.get`](dictionary.md).
 - A JSON *array* is loaded as an [iterable](iterable.md), which you can iterate with [`.foreach`](loops.md) or manipulate with any iterable operation.

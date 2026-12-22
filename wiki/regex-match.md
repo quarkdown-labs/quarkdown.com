@@ -1,11 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Regex-based styling
 
-The **`.match {content} {pattern} {replacement}`**  function:
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-1. finds every substring of inline content that matches a regular expression,
-2. replaces each match with the inline content produced by a [lambda](lambda.md).
+The **`.match {content} {pattern} {replacement}`**  function finds each part of a text that matches a [regular expression](https://regexone.com), and replaces it with new content, such as a highlighted version of the match.
+
+The replacement is a [lambda](lambda.md), which receives the matched text. Existing formatting of the text, such as links and bold text, is preserved.
 
 ## Basic example
 
@@ -19,7 +18,7 @@ The **`.match {content} {pattern} {replacement}`**  function:
 > 
 > ***Quarkdown*** takes its name from ***quarks***
 
-The lambda runs once per matched substring, with its argument referring to the matched text.
+The replacement is evaluated once for each match.
 
 > **Example 2**
 > 
@@ -49,7 +48,7 @@ The lambda runs once per matched substring, with its argument referring to the m
 
 ## Inside a function extension
 
-A common use case is rewriting a function’s output through a regex transformation. For example, you can extend `.heading` so every occurrence of certain words is highlighted across all headings in the document:
+Combined with [element styling](element-styling.md), `.match` applies to the whole document. For example, the following extension highlights certain words in all headings:
 
 > **Example 4**
 > 

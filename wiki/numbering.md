@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Numbering
 
-The **`.numbering`** function sets the global numbering configuration of the document. The following elements can be numbered:
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+The **`.numbering`** function sets how elements of the document are numbered, such as `1.2` for a section, or `Figure 3` for an image. The following elements can be numbered:
 
 - Headings and [table of contents](table-of-contents.md) entries
 - [Figures](figure.md)
@@ -12,7 +12,7 @@ The **`.numbering`** function sets the global numbering configuration of the doc
 - [Footnotes](footnotes.md)
 - Custom elements (`.numbered`)
 
-The configuration is represented by a [Dictionary](dictionary.md). The following snippet shows the full configuration schema, where all entries are optional:
+The configuration is a [dictionary](dictionary.md): a list of `kind: format` items. The following snippet shows all built-in kinds, each of which is optional:
 
 ```yaml
 .numbering
@@ -24,7 +24,7 @@ The configuration is represented by a [Dictionary](dictionary.md). The following
   - footnotes: <format>
 ```
 
-Each format parameter accepts either `none` or a string where each character represents either a counter or a fixed symbol:
+Each format is either `none`, which disables numbering for that kind, or a sequence of characters, each being either a counter or a fixed symbol:
 
 - `1` for decimal (`1, 2, 3, ...`)
 - `a` for lowercase latin alphabet (`a, b, c, ...`)
@@ -34,9 +34,12 @@ Each format parameter accepts either `none` or a string where each character rep
 - A backslash (`\`) escapes the next character, treating it as a fixed symbol. For example, `\1` produces a literal `1` instead of a decimal counter.
 - Any other character is a fixed symbol.
 
+Each counter in a format refers to a level: in `1.A.a`, `1` counts `#` headings, `A` counts `##` headings, and `a` counts `###` headings.
+For figures, tables, and other elements, the last counter counts the element itself, while the preceding ones refer to the headings it is under: `1.1` reads as *chapter.figure*.
+
 ## Default formats
 
-The default numbering format, if unspecified, is:
+If `.numbering` is not called, the following formats are used, depending on the document type:
 
 - For `paged` documents:
 
@@ -58,13 +61,13 @@ The default numbering format, if unspecified, is:
 
   - `1` for footnotes
 
-You can turn off any active numbering configuration via the **`.nonumbering`** function.
+To turn off all numbering, including the defaults, call **`.nonumbering`**.
 
 ## Merging configurations
 
-By default, `.numbering` enhances the current numbering configuration by merging the new configuration with the existing one. This means only the specified entries are updated while the rest remain unchanged.
+By default, `.numbering` only changes the formats it specifies, and keeps the others, including the defaults of the document type.
 
-To avoid merging and turn off numbering rules for unspecified entries, set the `merge:{no}` argument:
+To turn off numbering for all kinds that are not specified, pass `merge:{no}`:
 
 ```yaml
 .numbering merge:{no}
@@ -89,16 +92,16 @@ To avoid merging and turn off numbering rules for unspecified entries, set the `
 > ## Title   <!--  2.A  -->
 > ```
 > 
-> <img src="media/headings-latex@1606367496.png" alt="Latex theme numbering" width="550.0px" />
+> <img src="media/headings-latex@2077849552.png" alt="Latex theme numbering" width="550.0px" />
 > 
-> <img src="media/toc-latex@1137855719.png" alt="Latex theme table of contents" width="550.0px" />
+> <img src="media/toc-latex@1609337775.png" alt="Latex theme table of contents" width="550.0px" />
 
 ### Excluding headings from numbering
 
 To prevent a heading from being numbered, you can either:
 
 - Use a [decorative heading](headings.md#decorative-headings) (`#!`, `##!`, etc.), which also excludes the heading from the [table of contents](table-of-contents.md).
-- Use the [`.heading`](headings.md) function with `numbered:{no}` for more granular control, allowing you to independently decide whether the heading appears in the table of contents.
+- Use the [`.heading`](headings.md) function with `numbered:{no}`, which lets you decide separately whether the heading appears in the table of contents.
 
 ## Figures
 
@@ -126,7 +129,7 @@ To prevent a heading from being numbered, you can either:
 > ```
 > ````
 > 
-> <img src="media/figures-nested-format@-1483500251.png" alt="Figure numbering with format 1.1" width="600.0px" />
+> <img src="media/figures-nested-format@-1012018195.png" alt="Figure numbering with format 1.1" width="600.0px" />
 
 ## Tables
 
@@ -163,7 +166,7 @@ To prevent a heading from being numbered, you can either:
 > | **Joe**   | 32  | Sushi         |
 > ```
 > 
-> <img src="media/tables@480099705.png" alt="Table numbering" width="600.0px" />
+> <img src="media/tables@951581761.png" alt="Table numbering" width="600.0px" />
 
 ## Equations
 
@@ -180,9 +183,9 @@ To prevent a heading from being numbered, you can either:
 > $ F = ma $ {#force}
 > ```
 > 
-> <img src="media/equations@-1100712883.png" alt="Equation numbering" width="600.0px" />
+> <img src="media/equations@-629230827.png" alt="Equation numbering" width="600.0px" />
 
-Conventionally, if the equation is not cross-referenced anywhere in the document, but you still want it to be numbered, you can use `_` as the ID.
+To number an equation without referencing it anywhere, use `_` as its ID:
 
 > **Example 5**
 > 
@@ -212,13 +215,13 @@ Conventionally, if the equation is not cross-referenced anywhere in the document
 > ```
 > ````
 > 
-> <img src="media/equations@-1100712883.png" alt="Code blocks" width="600.0px" />
+> <img src="media/equations@-629230827.png" alt="Code blocks" width="600.0px" />
 
 ## Footnotes
 
-The numbering format of [footnotes](footnotes.md) is flat, meaning it only considers the leftmost symbol and ignores the rest.
+[Footnotes](footnotes.md) are numbered with a single counter across the whole document: only the first symbol of the format is used, and the rest is ignored.
 
-If not specified, footnotes format defaults to `1` (decimal).
+If not specified, footnotes are numbered with `1` (decimal).
 
 > **Example 7**
 > 
@@ -229,16 +232,16 @@ If not specified, footnotes format defaults to `1` (decimal).
 > Here is a footnote reference[^: First], and another one[^: Second].
 > ```
 > 
-> ![Footnote numbering](media/footnotes-roman@-1102723727.png)
+> ![Footnote numbering](media/footnotes-roman@-631241671.png)
 
 ## Custom numbered elements
 
-Along with the built-in numerable elements discussed above, Quarkdown allows any element to be numbered if wrapped in a `.numbered` block.
+Besides the built-in kinds, any content can be numbered by wrapping it in a `.numbered` block, for instance to number theorems or exercises.
 
 The function accepts two arguments:
 
-1. A key string. The element’s number is counted across previous occurrences with the same key.
-2. A [lambda](lambda.md) block that takes the number as an argument, formatted according to the active numbering format.
+1. A key, which identifies the kind of element. Elements with the same key share the same counter.
+2. A [lambda](lambda.md) body, which receives the formatted number as its parameter.
 
 ```markdown
 .numbered {greetings}
@@ -246,7 +249,7 @@ The function accepts two arguments:
     **Hello!** This block has the number **.number**
 ```
 
-Executing the previous block renders an empty string in place of `number` because you need to specify the numbering format for `greetings` in the `.numbering` call:
+On its own, the previous block displays an empty number, because the numbering format for `greetings` must be set via `.numbering`:
 
 ```yaml
 .numbering
@@ -282,8 +285,8 @@ Full example:
 >     **Hi!** Here we have the number **.number**
 > ```
 > 
-> <img src="media/custom-numbered@-623617968.png" alt="Custom numbering" width="600.0px" />
+> <img src="media/custom-numbered@-152135912.png" alt="Custom numbering" width="600.0px" />
 
 ## Localization
 
-The localized name of the labeled element appears in captions if [`.doclang`](document-metadata.md) is set and the locale is supported. For instance, *Figure* and *Table* for the English locale, *Figura* and *Tabella* for Italian.
+If [`.doclang`](document-metadata.md) is set to a supported language, captions display the name of the element in that language: for instance, *Figure* and *Table* in English, *Figura* and *Tabella* in Italian.

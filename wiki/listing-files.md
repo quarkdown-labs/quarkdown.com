@@ -1,10 +1,12 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Listing files
 
-The **`.listfiles {path} {directories?} {recursive?} {pattern?} {fullpath?} {sortby?} {order?}`**  function returns an [iterable](iterable.md) of entries from a directory.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-By default, the result is an *unordered* collection of absolute paths to the immediate children of the directory at `path`. The path is interpreted relative to the main source file’s location, or as an absolute path. Use a slash (`/`) as the path separator, regardless of the operating system.
+The **`.listfiles {path}`**  function lists the files and directories inside a directory, as an [iterable](iterable.md).
+Combined with [loops](loops.md), it can display or include files automatically, such as all the images of a gallery or all the chapters of a book.
+
+By default, the result contains the absolute paths of the files and directories directly inside `path`, in no particular order.
+`path` can be either absolute or relative to the location of the current file. Use a slash (`/`) as the path separator, regardless of the operating system.
 
 > For the following examples, assume the following directory structure:
 > 
@@ -32,7 +34,7 @@ By default, the result is an *unordered* collection of absolute paths to the imm
 > - file3.md
 > - subfolder
 
-The result is an iterable value, that can be passed to [`.foreach`](loops.md).
+The result can be passed to [`.foreach`](loops.md):
 
 > **Example 2**
 > 
@@ -83,7 +85,7 @@ This can be used in combination with [`.read`](file-text-content.md) to load fil
 
 ## Recursive traversal
 
-Setting `recursive:{yes}` walks every nested subdirectory and returns all descendants, not just the immediate children.
+Setting `recursive:{yes}` also lists the content of subdirectories, at any depth.
 
 > **Example 5**
 > 
@@ -103,7 +105,7 @@ The root directory itself is never included in the result.
 
 ## Filtering by name
 
-Passing a `pattern` keeps only entries whose **bare file name** matches the given regular expression. The pattern always applies to the file name alone (never to a directory path), regardless of `fullpath` or `recursive`.
+The `pattern` parameter keeps only the entries whose **name** matches the given regular expression in full. It is always matched against the name alone, not the directory path, even when `fullpath` or `recursive` is enabled.
 
 > **Example 6**
 > 
@@ -132,12 +134,12 @@ Set `directories:{no}` to keep only files in the result, omitting subdirectories
 
 ## Sorting
 
-By default, the order of the result is unspecified, and the returned iterable is unordered. Picking a sort criterion via `sortby` switches the result to an ordered iterable:
+By default, the order of the result is unspecified, and may vary between systems. To sort it, set `sortby`:
 
 | Value | Effect |
 | --- | --- |
 | `none` | No sorting; the result is an unordered collection (default). |
-| `name` | Sort by file name, using a human-friendly alphanumeric comparator. |
+| `name` | Sort by name, ignoring case, with numbers in numeric order (`2` before `10`). |
 | `lastmodified` | Sort by the file’s last-modified timestamp. |
 
 The `order` parameter then chooses the direction:
@@ -158,7 +160,7 @@ The `order` parameter then chooses the direction:
 
 ## Bulk inclusion of sources
 
-Because the result is iterable, it composes naturally with [`.includeall`](including-other-quarkdown-files.md):
+The result can be passed to [`.includeall`](including-other-quarkdown-files.md) to include all files of a directory:
 
 > **Example 9**
 > 

@@ -1,12 +1,12 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Including other Quarkdown files
 
-The **`.include {file} {sandbox?}`**  function loads and evaluates an external Quarkdown source file.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-The parameter accepts a string that represents the **path to the target file**, which can be relative to the main source file’s location or absolute.
+The **`.include {file}`**  function inserts the content of another Quarkdown file, as if it were written in place of the function call.
+This is the common way to split a large document into smaller files, such as one per chapter.
 
-> To include external libraries, refer to [*Importing external libraries*](importing-external-libraries.md).
+The argument is the **path to the file**, with extension, either absolute or relative to the location of the file that calls `.include`.
+Paths within the included file, such as images, are resolved from its own location.
 
 > To include a package from the package repository, refer to [*Packages*](packages.md).
 
@@ -30,14 +30,14 @@ The parameter accepts a string that represents the **path to the target file**, 
 > 
 > This is external content.
 
-> Circular dependency results in an error.
+> A file cannot include itself, directly or through other files: this results in an error.
 
 > Do not confuse inclusion with [subdocuments](subdocuments.md).
 > See [*Inclusion vs. subdocuments*](inclusion-vs-subdocuments.md) for a comparison.
 
 ## Bulk include
 
-A clean approach with typesetting systems is having a main file that gathers all the different subfiles together. The `.includeall` function, which takes an [Iterable](iterable.md) of paths, serves as a convenient shorthand for repeated `.include` calls.
+A common structure is a main file that only gathers the other files together. The `.includeall` function, which takes a list of paths, is a shorthand for multiple `.include` calls, in order.
 
 The following snippet is from [Mock](https://github.com/iamgio/quarkdown/blob/main/mock)’s `main.qd` file:
 
@@ -78,7 +78,8 @@ You can also combine the function with [`.listfiles`](listing-files.md) to autom
 
 ## Context sharing
 
-The `.include` function’s `sandbox` parameter lets you control how much isolation the included file has from the main file. The included file always inherits the context of the main file, but you can optionally allow changes in the included file to propagate back.
+The included file can always access everything defined before the `.include` call, such as functions, variables, and metadata.
+The `sandbox` parameter controls what the included file can share back with the including file.
 
 For these examples, consider the following files:
 
@@ -106,7 +107,7 @@ Here are the available options, in ascending order of isolation:
 
 ### `share` (default)
 
-Both contexts are synchronized bidirectionally. Any customization, function, variable, and other information declared in the included file will also be available in the main file, and vice versa.
+Everything is shared both ways. Any function, variable, metadata, and other setting declared in the included file is also available in the main file afterwards.
 
 > Output:
 > 
@@ -115,7 +116,7 @@ Both contexts are synchronized bidirectionally. Any customization, function, var
 
 ### `scope`
 
-Similar to `share`, but function and variable declarations do not propagate back to the main file.
+Like `share`, but new functions and variables declared in the included file are not available in the main file. Changes to metadata and existing variables are still shared.
 
 This is the same behavior used in nested lambda scopes, such as in [`.function`](declaring-functions.md) and [`.foreach`](loops.md).
 
@@ -126,7 +127,7 @@ This is the same behavior used in nested lambda scopes, such as in [`.function`]
 
 ### `subdocument`
 
-The included file is completely isolated from the main file. Any changes, including metadata and layout options, do not propagate back.
+Nothing is shared back to the main file, including metadata and layout options.
 
 This is the same behavior as [subdocuments](subdocuments.md).
 
@@ -137,7 +138,7 @@ This is the same behavior as [subdocuments](subdocuments.md).
 
 ## Use case: setting up
 
-A common use case is putting all setup function calls in a separate file. See the *Document setup* section of this wiki for all available options.
+A common use case is putting all setup function calls, such as metadata and theme, in a separate file. See the *Document setup* section of this wiki for all available options.
 
 > `setup.qd`
 > 

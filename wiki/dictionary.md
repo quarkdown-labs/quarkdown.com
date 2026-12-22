@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Dictionary
 
-In Quarkdown, a dictionary is a collection of key-value pairs without duplicate keys. Keys are always strings, while values can be any type.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+A dictionary associates keys with values, such as names with phone numbers. Each key appears only once. Keys are always text, while values can be of any type.
 
 The dictionary syntax resembles YAML and uses Markdown lists:
 
@@ -12,7 +12,7 @@ The dictionary syntax resembles YAML and uses Markdown lists:
 - key3: value3
 ```
 
-Since this syntax overlaps with [Iterable](iterable.md) syntax, you can wrap the dictionary declaration in a **`.dictionary`** function to remove ambiguity when both types are accepted.
+Since the same list could also be read as a plain [iterable](iterable.md), wrap it in the **`.dictionary`** function to make it explicitly a dictionary, when a function accepts both.
 
 > **Example 1**
 > 
@@ -36,7 +36,7 @@ Since this syntax overlaps with [Iterable](iterable.md) syntax, you can wrap the
 > 
 > **key3**: value3
 
-You can nest dictionaries when the function supports it, such as [`.localization`](localization.md#creating-your-own-localized-strings):
+Dictionaries can be nested, as in [`.localization`](localization.md#creating-your-own-localized-strings):
 
 ```yaml
 - English:
@@ -47,7 +47,7 @@ You can nest dictionaries when the function supports it, such as [`.localization
   - food: Pasta
 ```
 
-Trailing colons before nested dictionaries are optional:
+The colon before a nested dictionary is optional:
 
 ```yaml
 - English
@@ -62,6 +62,14 @@ An empty dictionary can be created via **`.emptydictionary`**.
 
 ## Operations
 
-You can pass a dictionary to any function that accepts an [iterable](iterable.md#operations), where it is treated as an iterable of pairs.
+To retrieve the value of a key, use `.get`, which returns [`none`](none.md) if the key is not present, or a fallback set via `orelse`:
 
-For a complete list of dictionary operations, see the [Dictionary documentation](https://quarkdown.com/docs/quarkdown-stdlib/com.quarkdown.stdlib.module.Dictionary) in the standard library.
+```markdown
+.mydictionary::get {key1}
+
+.mydictionary::get {missing} orelse:{default}
+```
+
+A dictionary can also be passed to any function that accepts an [iterable](iterable.md#operations), where it is treated as an iterable of key-value pairs.
+
+For a complete list of dictionary functions, see the [Dictionary documentation](https://quarkdown.com/docs/quarkdown-stdlib/com.quarkdown.stdlib.module.Dictionary).

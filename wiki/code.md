@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Code
 
-You can create code blocks using the standard Markdown specification: either with 4-space or 1-tab indentation, or with triple backticks or tildes.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+You can create code blocks with the standard Markdown syntax: either fenced by three backticks or tildes, or indented by 4 spaces or 1 tab.
 
 > **Example 1**
 > 
@@ -20,7 +20,7 @@ You can create code blocks using the standard Markdown specification: either wit
 > }
 > ```
 
-Quarkdown also provides a more powerful **`.code`**  block function.
+Quarkdown also provides the **`.code`**  function, which offers more options, such as loading code from a file.
 
 > **Example 2**
 > 
@@ -41,7 +41,7 @@ Quarkdown also provides a more powerful **`.code`**  block function.
 
 ### Content processing
 
-Standard code blocks render their content as-is without any processing. The `.code` function, on the other hand, accepts any Quarkdown string as its body parameter, which means you can **evaluate functions** before displaying their output as code. This is particularly useful when combining `.code` with [`.read`](file-text-content.md) to load a code snippet from a file:
+Standard code blocks display their content as-is. Within `.code`, instead, **function calls are evaluated** before the result is displayed as code. This is particularly useful with [`.read`](file-text-content.md), to load code from a file:
 
 > **Example 3**
 > 
@@ -66,7 +66,7 @@ Standard code blocks render their content as-is without any processing. The `.co
 
 Standard fenced code blocks specify their language right after the opening delimiter, for example ````markdown`.
 
-The `.code` function specifies the language through the optional `lang` argument, for example `.code {markdown}` or `.code lang:{markdown}`. If unspecified, auto-detection is attempted.
+The `.code` function specifies the language through the optional `lang` argument, for example `.code {markdown}` or `.code lang:{markdown}`. If omitted, the language is detected automatically.
 
 > **Example 4**
 > 
@@ -89,7 +89,7 @@ The `.code` function specifies the language through the optional `lang` argument
 
 ### Callouts
 
-The `.code` function can attach numbered markers to specific lines through the optional `callouts` argument, a [`Dictionary`](dictionary.md) that pairs line numbers with a description.
+The optional `callouts` argument attaches numbered markers with explanations to specific lines. It is a [dictionary](dictionary.md) of `line: text` items, where lines are numbered from 1.
 
 > **Example 5**
 > 
@@ -116,7 +116,7 @@ The `.code` function can attach numbered markers to specific lines through the o
 
 ### Focused lines
 
-The `.code` function allows you to focus on a [`Range`](range.md) of lines, starting from `1`. Line numbers must be enabled for this feature to work.
+The optional `focus` argument highlights a [range](range.md) of lines, numbered from 1, and dims the others.
 
 > **Example 6**
 > 
@@ -139,7 +139,7 @@ The `.code` function allows you to focus on a [`Range`](range.md) of lines, star
 
 ### Line numbers
 
-Standard code blocks always show line numbers by default. The `.code` function lets you toggle line numbers using the optional `linenumbers` [`Boolean`](boolean.md) argument, which defaults to `yes` (equivalent to `true`).
+Code blocks show line numbers by default. The optional `linenumbers` argument of `.code` turns them off.
 
 > **Example 7**
 > 
@@ -160,7 +160,7 @@ Standard code blocks always show line numbers by default. The `.code` function l
 > }
 > ```
 
-Note that line numbers are required for callouts and focused lines to work.
+In HTML output, focused lines and the callout markers in the code require line numbers. When line numbers are off, the list of callout descriptions still appears below the code, without markers.
 
 ### Extending
 
@@ -181,4 +181,4 @@ Note that line numbers are required for callouts and focused lines to work.
 
 ## Inline code
 
-Just as `.code` is a dynamic alternative to triple backticks (`````), **`.codespan {text}`** is a dynamic alternative to inline backticks (``text``). This allows function calls within its content.
+Just as `.code` is an alternative to fenced code blocks, **`.codespan {text}`** is an alternative to inline backticks (``text``), which evaluates function calls within its content.

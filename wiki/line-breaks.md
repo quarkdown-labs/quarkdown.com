@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Line breaks
 
-Quarkdown follows the standard Markdown specification, so you can create soft line breaks by ending a line with two or more spaces:
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+In Markdown, a single line break within a paragraph is ignored: the two lines are joined. To actually break the line, end it with two or more spaces:
 
 > In the following snippet, a whitespace character is represented by `␣` for clarity.
 
@@ -11,11 +11,11 @@ First line␣␣
 Second line
 ```
 
-This syntax, however, is not always ideal. It can be ambiguous and lead to confusion. Additionally, some text editors may unexpectedly trim trailing spaces, which removes the intended line breaks.
+Trailing spaces, however, are invisible and easy to miss, and some text editors remove them automatically.
 
-> Some Markdown users suggest using explicit `<br>` HTML tags. Quarkdown, however, [discourages direct HTML injection](html.md).
+> Some Markdown users write `<br>` HTML tags instead. Quarkdown, however, [discourages raw HTML](html.md), which only works in HTML output.
 
-As an alternative, Quarkdown provides the **`.br`** function for explicit line breaks.
+Quarkdown provides the **`.br`** function as a visible alternative:
 
 > **Example 1**
 > 
@@ -39,4 +39,4 @@ As an alternative, Quarkdown provides the **`.br`** function for explicit line b
 > First line   
 >  Second line
 
-There are no special conventions regarding the preferred approach for breaking lines. You can choose any of these methods based on your personal preference.
+Both approaches produce the same result, so choose the one you prefer.

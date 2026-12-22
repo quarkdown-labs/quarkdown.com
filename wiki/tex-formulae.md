@@ -1,12 +1,14 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # TeX formulae
 
-Quarkdown natively supports TeX math equations and formulae. When rendering to HTML, this feature is powered by [KaTeX](https://www.katex.org).
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+Quarkdown supports math equations and formulae written in TeX, the notation used by LaTeX. In HTML and PDF output, they are displayed via [KaTeX](https://www.katex.org), which supports most LaTeX math commands.
 
 ## Inline
 
-Inline equations can be created by wrapping text between two `$` symbols. Both delimiters must be preceded and followed by a whitespace (or beginning/end of the line).
+Inline equations are written between two `$` symbols. Put a space between each `$` and the expression.
+Place each outer `$` next to a space, punctuation such as `($ x $)`, or the beginning or end of a line.
+This avoids mistaking prices, such as `$5`, for equations.
 
 > **Example 1**
 > 
@@ -18,7 +20,7 @@ Inline equations can be created by wrapping text between two `$` symbols. Both d
 
 ## One-line block
 
-Block equations are usually visually centered and share the same syntax as inline ones, but need to be isolated from other content:
+Block equations use the same syntax as inline ones. Put them on their own line, with blank lines around them. The output centers them:
 
 > **Example 2**
 > 
@@ -32,7 +34,7 @@ Block equations are usually visually centered and share the same syntax as inlin
 > 
 > $$F(u) = \int^{+\infty}_{-\infty} f(x) e^{-i 2\pi x} dx$$
 
-> This syntax does **not** interrupt paragraphs, so make sure to space blocks properly. If the paragraph is not interrupted, the formula is recognized as inline due to Markdown’s *lazy lines*.
+> The blank line before the equation is required. Without it, the equation is part of the preceding paragraph, and is displayed inline:
 > 
 > > **Example 3**
 > > 
@@ -46,7 +48,7 @@ Block equations are usually visually centered and share the same syntax as inlin
 
 ## Multiline block
 
-A block formula can span over multiple lines thanks to a syntax similar to fenced code blocks, using three `$` symbols as delimiters.
+A block equation can span multiple lines, with a syntax similar to fenced code blocks, using three `$` symbols as delimiters.
 
 > **Example 4**
 > 
@@ -68,7 +70,7 @@ A block formula can span over multiple lines thanks to a syntax similar to fence
 
 ## The `.math` function
 
-Equations can also be created via the **`.math`** [primitive function](primitives.md). This is useful when the equation content is computed from other functions, or when you want to apply styling to a specific formula.
+Equations can also be created via the **`.math`** [primitive function](primitives.md). This is useful when the equation is computed by other functions, or to style a specific equation.
 
 > **Example 5**
 > 
@@ -85,7 +87,7 @@ Equations can also be created via the **`.math`** [primitive function](primitive
 > 
 > $$E = mc^2$$
 
-By default, `.math` produces a block formula when produced by a [block function call](syntax-of-a-function-call.md#block-vs-inline-function-calls). You can force one or the other via the `block` parameter:
+`.math` produces a block equation when it is a [block function call](syntax-of-a-function-call.md#block-vs-inline-function-calls), on its own line, and an inline equation when it is within text. You can override this via the `block` parameter.
 
 > **Example 6**
 > 
@@ -95,7 +97,7 @@ By default, `.math` produces a block formula when produced by a [block function 
 > 
 > Inline: $2 + 2$
 
-The content is evaluated as Quarkdown, so nested function calls are evaluated, contrary to the `$`-based syntax.
+Unlike the `$` syntax, function calls within `.math` are evaluated:
 
 > **Example 7**
 > 
@@ -145,18 +147,16 @@ Both inline and block equations accept the same [styling properties](element-sty
 
 ## Macros
 
-Quarkdown supports the creation of TeX macros via the `.texmacro` function. See [*TeX macros*](tex-macros.md) for more information.
+You can define your own TeX commands via the `.texmacro` function. See [*TeX macros*](tex-macros.md).
 
 ## Extensions
 
-Quarkdown ships with built-in [libraries](importing-external-libraries.md) that port popular LaTeX packages as sets of macros. To enable one, include it by name:
+External [packages](packages.md) can port LaTeX packages as sets of TeX macros. For example, [`@atoms/siunitx`](https://studio.quarkdown.com/atoms/@atoms/siunitx) provides the commands of LaTeX’s [siunitx](https://ctan.org/pkg/siunitx) package:
 
 ```markdown
-.include {latex-siunitx}
+.include {@atoms/siunitx:1.0.0}
+
+$ \qty{9.81}{\meter\per\second\squared} $
 ```
 
-Its commands are then available in every formula of the document.
-
-| Name | Description | Example |
-| --- | --- | --- |
-| [`latex-siunitx`](https://github.com/iamgio/quarkdown/blob/main/quarkdown-libs/src/main/resources/latex-siunitx.qd) | Quantities and units from [siunitx](https://ctan.org/pkg/siunitx): `\qty`, `\unit`, `\num`, `\ang`, ranges, SI prefixes, units, and powers. | `\qty{9.81}{\meter\per\second\squared}` $\qty{9.81}{\meter\per\second\squared}$ |
+Renders as $9.81\,\mathrm{m/s^2}$.

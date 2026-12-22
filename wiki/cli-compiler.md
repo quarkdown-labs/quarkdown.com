@@ -1,23 +1,29 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # CLI - Compiler
 
-**`quarkdown c <file>`** is the command for compiling a main source file into a browser-renderable output.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-For all available options, refer to the [CLI options](cli-options.md) page.
+**`quarkdown c <file>`** compiles a Quarkdown source file. By default, it produces an HTML document in the `quarkdown-output` directory.
+
+```shell
+quarkdown c main.qd
+```
+
+If your project consists of multiple files, compile the main one: the file that [includes](including-other-quarkdown-files.md) the others.
+
+For all available options, such as PDF export and live preview, see [CLI options](cli-options.md).
 
 ## Permissions
 
 Quarkdown uses a permission system to control what can be accessed during compilation.
 If a document attempts an action that requires a permission it does not have, a compilation error is raised.
 
-By default, documents are granted a default set of permissions. You can grant or revoke permissions with the `--allow` and `--deny` options:
+Documents are granted a default set of permissions, marked below. You can grant or revoke permissions with the `--allow` and `--deny` options:
 
 ```shell
 quarkdown c main.qd --allow network --allow global-read
 ```
 
-The final permission set is computed as: *defaults + allowed – denied*.
+The resulting permissions are the defaults, plus the allowed ones, minus the denied ones.
 
 ### Available permissions
 
@@ -25,13 +31,13 @@ The final permission set is computed as: *defaults + allowed – denied*.
 | --- | --- |
 | `project-read` | Read files within the project directory *(default)* |
 | `global-read` | Read files from the entire file system, including outside the project directory |
-| `network` | Access remote resources over the network (e.g. fetching remote media) |
+| `network` | Access remote resources over the network, such as downloading remote images |
 | `native-content` | Embed native content, such as raw HTML and CSS *(default)* |
-| `process` | Access the host process environment (e.g. reading [environment variables](environment.md)) |
+| `process` | Read [environment variables](environment.md) of the system |
 | `package-install` | Download [packages](packages.md) referenced by the document into the project *(default)* |
 | `all` | Shorthand for all of the above |
 
-> `project-read`, `global-read` and `network` are only requested when the *compiler* needs access to a resource.
+> `project-read`, `global-read` and `network` are only required when the *compiler* itself accesses a resource.
 > 
 > For example, when rendering to HTML:
 > 

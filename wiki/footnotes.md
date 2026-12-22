@@ -1,12 +1,12 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Footnotes
 
-Footnotes allow readers to reference additional information without cluttering the main content.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+Footnotes add side information to the text without cluttering it. Quarkdown supports two syntaxes: a compact one, which defines the footnote right where it is referenced, and the standard Markdown one.
 
 ## Compact footnotes
 
-Quarkdown introduces a compact `[^label: definition]` syntax that allows you to define footnotes directly at their reference point.
+The compact `[^label: definition]` syntax defines a footnote right where it is referenced.
 
 > **Example 1**
 > 
@@ -15,9 +15,9 @@ Quarkdown introduces a compact `[^label: definition]` syntax that allows you to 
 > and another one[^second: This is another definition.].
 > ```
 > 
-> ![Footnote](media/basic@-408054452.png)
+> ![Footnote](media/basic@63427604.png)
 
-Named footnotes can be referenced multiple times.
+The label can be used to reference the same footnote again elsewhere:
 
 > **Example 2**
 > 
@@ -26,7 +26,7 @@ Named footnotes can be referenced multiple times.
 > and another one[^first].
 > ```
 > 
-> ![Footnote multi-reference](media/multi-reference@1580688931.png)
+> ![Footnote multi-reference](media/multi-reference@2052170987.png)
 
 Definitions can include inline formatting.
 
@@ -36,11 +36,11 @@ Definitions can include inline formatting.
 > This is a footnote reference[^first: This is the **definition**.]
 > ```
 > 
-> ![Footnote formatting](media/formatted@863795454.png)
+> ![Footnote formatting](media/formatted@1335277510.png)
 
 ### Anonymous footnotes
 
-When an inlined footnote does not need to be referenced elsewhere, you can omit the label to create an *anonymous* footnote.
+If a footnote does not need to be referenced elsewhere, you can omit the label:
 
 > **Example 4**
 > 
@@ -51,9 +51,9 @@ When an inlined footnote does not need to be referenced elsewhere, you can omit 
 
 ## Standard footnotes
 
-Quarkdown also supports the standard footnote syntax provided by many Markdown flavors.
+Quarkdown also supports the standard footnote syntax of GitHub Flavored Markdown.
 
-This approach is more verbose but allows for a clean separation between the footnote reference and its definition, reducing clutter in the main text.
+It is more verbose, but keeps the definition separate from the text, which can make long footnotes easier to manage.
 
 ```markdown
 This is a footnote reference[^1].
@@ -113,10 +113,10 @@ Footnotes are numbered by default with decimal numbers, starting from 1. To appl
 >     - footnotes: i
 > ```
 > 
-> ![Footnote Roman numbering](media/roman-numbering@2076178673.png)
+> ![Footnote Roman numbering](media/roman-numbering@-1747306567.png)
 
-Footnotes are numbered incrementally across the subdocument. Page-level numbering is not supported yet.
+Footnotes are numbered incrementally across the whole document, or [subdocument](subdocuments.md). Restarting the numbering on each page is not supported yet.
 
 ## Display
 
-Footnotes render differently depending on the document type. See [*Document types*](document-types.md) for more information.
+Where footnotes are displayed depends on the document type: at the bottom of the page in `paged` documents, and in the side margin in `plain` documents. See [*Document types*](document-types.md) for details.

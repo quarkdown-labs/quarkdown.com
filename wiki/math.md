@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Math
 
-Mathematical functions provide a way to perform numeric operations.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+Math functions perform calculations on numbers, such as `.sum`, `.multiply`, `.pow`, `.sqrt`, and `.round`.
 
 > **Example 1**
 > 
@@ -16,7 +16,7 @@ Mathematical functions provide a way to perform numeric operations.
 > If we try to calculate the **surface** of a circle of **radius 8**,
 > we’ll find out it’s **201.06**
 
-Handling complex math is particularly effective when combined with [function call chaining](syntax-of-a-function-call.md#chaining-calls). The following two calls are equivalent, with the latter being more natural to read:
+Complex calculations are easier to read with [function call chaining](syntax-of-a-function-call.md#chaining-calls). The following two calls are equivalent, but the second one reads in the order the operations happen:
 
 ```markdown
 .truncate {.multiply {.pow {.radius} to:{2}} by:{.pi}} {2}
@@ -26,4 +26,8 @@ Handling complex math is particularly effective when combined with [function cal
 .pow {.radius} to:{2}::multiply {.pi}::truncate {2}
 ```
 
-For a complete list of available functions, refer to the standard library’s [`Math` documentation](https://quarkdown.com/docs/quarkdown-stdlib/com.quarkdown.stdlib.module.Math).
+Results are not rounded: `.divide {10} by:{3}` produces `3.3333333`. Use `.round` to round to the nearest integer, or `.truncate` to keep a given number of decimal places.
+
+To display math formulas, rather than computing them, see [*TeX formulae*](tex-formulae.md).
+
+For a complete list of available functions, see the [`Math` documentation](https://quarkdown.com/docs/quarkdown-stdlib/com.quarkdown.stdlib.module.Math).

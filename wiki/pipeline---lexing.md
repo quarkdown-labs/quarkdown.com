@@ -1,6 +1,6 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Pipeline - Lexing
+
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
 > Main packages: [`core.lexer`](https://github.com/iamgio/quarkdown/tree/main/quarkdown-core/src/commonMain/kotlin/com/quarkdown/core/lexer)
 
@@ -23,7 +23,7 @@ Markdown recognizes two macro-categories of tokens: **block** tokens and **inlin
   - of multiple items
   ```
 
-  <img src="media/blocks-diagram@1965341996.svg" alt="Blocks" width="500.0px" />
+  <img src="media/blocks-diagram@-1858143244.svg" alt="Blocks" width="500.0px" />
 
 - 
 
@@ -37,4 +37,4 @@ To accomplish this separation, two distinct lexers are supplied: a block lexer a
 
 **Function calls** are extracted both as blocks and inlines, with just a [few differences](syntax-of-a-function-call.md#block-vs-inline-function-calls) between them.
 
-At the beginning, only the block lexer is invoked. Once the source is broken down into its outer blocks, they are passed to the parser, which is delegated to search for nested information.
+At the beginning, only the block lexer is invoked. Once the source is broken down into its outer blocks, they are passed to the parser, which searches for nested information.

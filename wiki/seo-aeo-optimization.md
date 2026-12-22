@@ -1,8 +1,9 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # SEO & AEO optimization
 
-When publishing a Quarkdown document as a website, especially [`plain`](document-types.md#plain-plain) and [`docs`](document-types.md#docs-docs) projects with multiple [subdocuments](subdocuments.md), a few setup steps make the site easier to find and index. This page collects the recommended settings for both search engines (SEO) and AI agents (AEO).
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+When publishing a Quarkdown document as a website, especially [`plain`](document-types.md#plain-plain) and [`docs`](document-types.md#docs-docs) projects with multiple [subdocuments](subdocuments.md), a few setup steps make the site easier to find and read for search engines (SEO, search engine optimization) and AI assistants (AEO, answer engine optimization).
+This page collects the recommended settings.
 
 Most of these are already taken care of by Quarkdown’s [project creator](cli-project-creator.md) when picking the `docs` document type.
 
@@ -45,7 +46,7 @@ The `Sitemap` line should use the same URL passed to `.htmloptions baseurl:{...}
 
 ## Document metadata
 
-Filling in the metadata fields on populate the corresponding HTML `<meta>` tags, consumed both by search engines and by AI agents.
+Document metadata is included in each page, where search engines and AI agents can read it.
 
 ```markdown
 .docname {My site}
@@ -59,11 +60,11 @@ Filling in the metadata fields on populate the corresponding HTML `<meta>` tags,
     - documentation
 ```
 
-See [Document metadata](document-metadata.md) for the full reference, including per-subdocument overrides.
+See [Document metadata](document-metadata.md) for the full reference. Each subdocument can set its own metadata, such as `.docname` and `.docdescription`.
 
 ## Shipping a Markdown copy
 
-Modern AI agents and LLM-based crawlers prefer plain Markdown over HTML because it strips away layout noise and preserves the document structure. Quarkdown can produce both artifacts from the same source in two runs of the compiler:
+AI agents read Markdown more easily than HTML, since it keeps the structure of the document without layout noise. Quarkdown can produce both formats from the same source, by compiling twice:
 
 ```bash
 quarkdown c main.qd -r html --clean
@@ -93,12 +94,12 @@ The second run writes `.md` files alongside the HTML output, so the result is a 
 
 The [llms.txt convention](https://llmstxt.org) proposes a single Markdown file at the root of a site (`/llms.txt`) that curates the most useful entry points for LLM-based crawlers.
 
-The **`.llmstxt`** function takes care of:
+The **`.llmstxt`** function:
 
-1. Generating the `llms.txt` file at the site root, listing the root document and every subdocument as an absolute link.
-2. On every page, it emits a hidden discoverability directive so agents that land on a rendered page can find `llms.txt`.
+1. generates the `llms.txt` file at the site root, linking to every page;
+2. adds a pointer to `llms.txt` to the page it is called in, invisible to readers, so that agents landing on that page can find it.
 
-Place the call in a shared setup file so both effects apply to every page:
+Place the call in [`_setup.qd`](shared-setup.md) at the project root (automatically included in every page) so both effects apply across the whole site:
 
 > **Example 2**
 > 
@@ -109,13 +110,13 @@ Place the call in a shared setup file so both effects apply to every page:
 >     A short summary of what this site is about, used as the blockquote at the top of llms.txt.
 > ```
 
-Set `markdownavailable` to `yes` when the site also ships `.md` files (see [Shipping a Markdown copy](#shipping-a-markdown-copy)). In that case, the directive tells agents how to fetch the Markdown version of the current page.
+Set `markdownavailable` to `yes` if the site also ships `.md` files (see [Shipping a Markdown copy](#shipping-a-markdown-copy)). In that case, each page also points agents to its Markdown version.
 
 > `llms.txt` uses absolute URLs, so `.llmstxt` requires [`.htmloptions baseurl:{...}`](#base-url) to be set.
 
 ## Per-subdocument page titles
 
-By default, every page in a multi-subdocument project shows its own name in search engines and browser tabs, defined by its [`.docname`](document-metadata.md).
+By default, each page displays its own name, set via [`.docname`](document-metadata.md), in search engines and browser tabs.
 
 > **Example 3**
 > 
@@ -125,13 +126,16 @@ By default, every page in a multi-subdocument project shows its own name in sear
 > .docname {My document}
 > ```
 
-The recommended pattern combines the subdocument’s own name with the site name, and lives in a common setup file (such as `_setup.qd` in `docs` documents).
+We recommend combining the page name with the site name in [`_setup.qd`](shared-setup.md) using [`.extend {document}`](extending-functions.md), which runs after each page’s `.docname` has been evaluated:
 
 > **Example 4**
 > 
 > The HTML title will be *Subdocument name | My site* for non-root pages:
 > 
 > ```markdown
-> .ifnot {.docname::equals {My site}}
->     .htmloptions title:{.docname | My site}
+> .extend {document}
+>     .ifnot {.docname::equals {My site}}
+>         .htmloptions title:{.docname | My site}
+> 
+>     .super
 > ```

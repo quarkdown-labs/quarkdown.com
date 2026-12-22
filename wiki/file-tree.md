@@ -1,12 +1,11 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # File Tree
 
-The **`.filetree`**  function creates a visual file tree from a standard Markdown list.
-Each inline item becomes a file by default; entries with nested children (or a trailing slash marker) become directories.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-Use a trailing slash (`/`) to explicitly mark an entry as a directory, even when it has no children.
-The slash is only a marker and is not rendered.
+The **`.filetree`**  function displays a file tree, such as a project structure, from a Markdown list.
+An item with nested items is displayed as a directory, and any other item as a file.
+
+To display an item without nested items as a directory, add a trailing slash (`/`), which is not displayed.
 
 > **Example 1**
 > 
@@ -33,7 +32,7 @@ The slash is only a marker and is not rendered.
 
 ## Ellipsis
 
-An item with `...` as its text is rendered as an ellipsis, representing omitted content in the tree.
+An item with `...` as its text is displayed as an ellipsis, representing omitted content.
 
 > **Example 2**
 > 
@@ -55,7 +54,7 @@ An item with `...` as its text is rendered as an ellipsis, representing omitted 
 
 ## Highlighting entries
 
-Wrapping an entry’s name in **bold** (`**...**`) highlights it, useful for drawing attention to specific files or directories.
+Making an item **bold** highlights it, drawing attention to specific files or directories.
 
 > **Example 3**
 > 

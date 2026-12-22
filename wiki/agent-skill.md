@@ -1,12 +1,12 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Quarkdown skill for agents
 
-Quarkdown ships with an agent skill and a full offline copy of its wiki and stdlib API reference, so AI agents can consult the source of truth before generating `.qd` documents.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-To use the skill, follow the instructions for your agent below, then just ask it to write or edit a `.qd` file.
+Quarkdown comes with a *skill* for AI agents, such as Claude Code, along with an offline copy of this wiki and of the function documentation.
+With it, agents can look up how Quarkdown works, rather than guessing, when writing `.qd` documents.
 
-If the skill doesn’t spin up automatically, you can invoke `/quarkdown` to trigger it.
+To use the skill, follow the instructions for your agent below, then ask it to write or edit a `.qd` file.
+If the skill does not activate automatically, type `/quarkdown` to activate it.
 
 ## Claude Code
 
@@ -20,8 +20,8 @@ Restart your Claude session to pick it up. The skill activates when you ask Clau
 
 ## ChatGPT and other agents
 
-Upload the `SKILL.md` file or point the agent to it.
-The file is located at:
+Upload the `SKILL.md` file to the agent, or point the agent to it.
+Its location is printed by the following command:
 
 ```shell
 echo "$(quarkdown doctor get agent-skill)/SKILL.md"

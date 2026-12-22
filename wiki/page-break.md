@@ -1,16 +1,15 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Page break
 
-A page break is a forced interruption of the page flow that causes content following the break to appear on the next page. Page breaks do not affect `plain` and `docs` documents, except for printing.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-> The word *page* is interchangeable with *slide* in the context of a `slides` document.
+A page break makes the content that follows it start on a new page. In `slides` documents, it starts a new slide.
+Page breaks have no visible effect in `plain` and `docs` documents, except when printing.
 
 ## Manual break
 
-You can trigger a page break in two ways:
+You can insert a page break in two ways:
 
-- Placing a line containing only a sequence of 3 (or more) `<` characters:
+- A line containing only 3 or more `<` characters:
 
   ```markdown
   Page 1
@@ -22,7 +21,7 @@ You can trigger a page break in two ways:
 
 - 
 
-- Using the **`.pagebreak`**  function:
+- The **`.pagebreak`**  function, which also works within other function calls:
 
   ```markdown
   Page 1
@@ -32,7 +31,7 @@ You can trigger a page break in two ways:
   Page 2
   ```
 
-> The `<<<` pattern does not interrupt the current block, so it might appear as plain text if the criteria for closing a block (such as an empty line for paragraphs) are not satisfied. The following example does not trigger a page break.
+> `<<<` must be separated from the preceding paragraph by a blank line. Otherwise, it is part of the paragraph and displayed as text:
 
 > **Example 1**
 > 
@@ -48,26 +47,28 @@ You can trigger a page break in two ways:
 
 ## Automatic break
 
-A heading block (`# This!`) can automatically trigger a page break.
+Headings can automatically start a new page, so that each chapter begins on its own page.
 
-By default, only level-1 headings (one `#` symbol) trigger automatic page breaks, but you can customize this via the **`.autopagebreak`** function. Call this function in the setup area of your source code (along with metadata, page format, etc.).
+By default, in `paged` documents, each `#` heading starts a new page. You can change which headings do so via the **`.autopagebreak`** function, typically called at the beginning of the document, along with metadata and page format.
 
-This function takes a `maxdepth` integer argument that indicates the maximum level a heading should be in order to trigger a page break. Heading levels range from 1 to 6.
+Its `maxdepth` argument is the maximum depth of the headings that start a new page: `.autopagebreak maxdepth:{2}` applies to `#` and `##` headings.
 
 > **Example 2**
 > 
 > ```html
 > .autopagebreak maxdepth:{3}
 > 
-> ## A    <!-- Break -->
+> # A    <!-- Break -->
 > 
-> ### B   <!-- Break -->
+> ## B   <!-- Break -->
 > 
-> #### C  <!-- Break -->
+> ### C  <!-- Break -->
 > 
-> ##### D <!-- No break -->
+> #### D <!-- No break -->
 > ```
 
 ### Disabling automatic breaks
 
-**`.noautopagebreak`**, which is equivalent to `.autopagebreak {0}`, disables automatic breaks.
+**`.noautopagebreak`**, equivalent to `.autopagebreak maxdepth:{0}`, disables automatic page breaks. Manual page breaks still work.
+
+To prevent a single heading from starting a new page, use [`.heading`](headings.md#disabling-page-breaks) with `breakpage:{no}`.

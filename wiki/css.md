@@ -1,8 +1,9 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # CSS
 
-The **`.css`**  function lets you apply CSS styles to the document.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+The **`.css`**  function applies custom CSS styles to the document.
+Styles apply to the whole document, regardless of where the function is called, and take priority over the theme’s styles.
 
 > CSS styles only apply to HTML and HTML-PDF documents. They have no effect on other output formats.
 > 
@@ -25,13 +26,12 @@ You can also load CSS styles from a file using the [`.read`](file-text-content.m
 .css {.read {styles.css}}
 ```
 
-> Unlike [`.code`](code.md), the `.css` function does not allow function calls inside its body argument because they would be ambiguous with CSS syntax.
-> 
-> For this reason, you must inline the `.read` call as shown in the previous example.
+> Function calls within the body of `.css` are not evaluated, since they would be ambiguous with CSS syntax, such as class selectors.
+> For this reason, `.read` must be passed as an inline argument, as shown above.
 
 ## Custom classes
 
-You can assign custom CSS class names to specific elements using the `classname` parameter, which is available in [`.container`](container.md) for blocks and [`.text`](text.md) for inline elements.
+To style specific elements, assign them a CSS class via the `classname` parameter of [`.container`](container.md), for blocks, and [`.text`](text.md), for text.
 
 > **Example 1**
 > 
@@ -63,7 +63,7 @@ You can assign custom CSS class names to specific elements using the `classname`
 
 ## Custom reusable elements
 
-You can leverage [custom functions](declaring-functions.md) to create reusable elements with custom classes.
+[Custom functions](declaring-functions.md) let you reuse elements with a custom class:
 
 > **Example 2**
 > 
@@ -79,11 +79,11 @@ You can leverage [custom functions](declaring-functions.md) to create reusable e
 
 ## Overriding properties
 
-If you want to *override* Quarkdown’s default styles, we recommend using the **`.cssproperties`**  function.
+To change Quarkdown’s own styles, such as colors and spacing, we recommend the **`.cssproperties`**  function over raw CSS.
 
-This function takes a [dictionary](dictionary.md) of strings, where each item is a `--qd-*` CSS property and its value.
+It takes a [dictionary](dictionary.md) of `name: value` items, where each name is a Quarkdown style property without its `--qd-` prefix.
 
-You can find a complete list of available properties in the [global theme source](https://github.com/iamgio/quarkdown/blob/main/quarkdown-html/src/main/scss/global.scss). Unknown properties are safely ignored.
+The complete list of properties is in the [global theme source](https://github.com/iamgio/quarkdown/blob/main/quarkdown-html/src/main/scss/global.scss), as `--qd-*` variables. Unknown properties are ignored.
 
 > **Example 3**
 > 
@@ -96,8 +96,7 @@ You can find a complete list of available properties in the [global theme source
 
 > **Why is this preferred over `.css`?**
 > 
-> Quarkdown’s themes use CSS custom properties for more granular control and easier overrides. For instance, the same property may be applied differently depending on the document type.
+> Quarkdown’s themes are built on these properties. A single property, such as `heading-color`, can affect several elements, and may be applied differently depending on the document type.
+> Functions like [`.pageformat`](page-format.md) and [`.paragraphstyle`](paragraph-style.md) work by setting them too.
 > 
-> When you call functions like [`.pageformat`](page-format.md) or [`.paragraphstyle`](paragraph-style.md), they apply their effects by injecting the corresponding `--qd-*` properties.
-> 
-> Overriding a `--qd-*` property rather than its raw CSS equivalent provides smoother control and reduces the risk of future breaking changes.
+> Overriding a property, rather than writing CSS for each element, is therefore simpler, more consistent, and less likely to break with future versions of Quarkdown.

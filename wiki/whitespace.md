@@ -1,11 +1,11 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Whitespace
+
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
 You can add blank space anywhere via the **`.whitespace`** function  , which accepts optional `width` and `height` [Size](sizes.md#single-size-size) arguments.
 
-- If you set neither argument, a simple whitespace character is rendered (` `), which is useful for adding blank lines.
-- If you set at least one argument, a rectangle of that size is rendered. Note that this might not always work outside of [layout functions](stacks.md).
+- If you set neither argument, a single blank character is displayed, which is useful for adding blank lines.
+- If you set at least one argument, an empty rectangle of that size is displayed. This works best within [stacks](stacks.md), and may have no visible effect elsewhere.
 
 > **Example 1**
 > 

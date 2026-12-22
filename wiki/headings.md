@@ -1,21 +1,21 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Headings
 
-The **`.heading {content} {depth}`**  function creates a heading with fine-grained control over its behavior.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-Unlike standard Markdown headings (`#`, `##`, etc.), this function allows explicit control over numbering, page breaks, table of contents indexing, and custom identifiers.
+The **`.heading {content} depth:{depth}`**  function creates a heading, like `#`, `##`, and so on, with fine-grained control over its numbering, page breaks, presence in the table of contents, and cross-reference ID.
+
+Since it is the [primitive](primitives.md) of Markdown headings, [extending it](element-styling.md) changes all headings in the document.
 
 ## Parameters
 
 | Parameter | Description | Accepts | Default |
 | --- | --- | --- | --- |
 | `content` | Inline content of the heading. | Inline content | Required |
-| `depth` | Importance level of the heading (1 for H1, 6 for H6). | Integer (1-6) | Required |
-| `ref` | Custom identifier for [cross-referencing](cross-references.md). If unset, the ID is automatically generated. | String | Unset |
-| `numbered` | Whether the heading is [numbered](numbering.md) and has its position tracked in the document hierarchy. Actual numbering depends on the active `.numbering` configuration. | Boolean | `yes` |
+| `depth` | Depth of the heading: 1 for `#`, up to 6 for `######`. | Integer (1-6) | Required |
+| `ref` | ID for [cross-referencing](cross-references.md). If unset, it is generated from the text. | String | Unset |
+| `numbered` | Whether the heading is [numbered](numbering.md), according to the `.numbering` format. | Boolean | `yes` |
 | `indexed` | Whether the heading appears in the [table of contents](table-of-contents.md) and navigation sidebar. | Boolean | `yes` |
-| `breakpage` | Whether the heading triggers an automatic [page break](page-break.md#automatic-break). | Boolean | `yes` |
+| `breakpage` | Whether the heading can start a new page, following the [automatic page break](page-break.md#automatic-break) rules. | Boolean | `yes` |
 
 ## Basic usage
 
@@ -41,7 +41,7 @@ Unlike [decorative headings](decorative-headings.md) (`#!`), this approach lets 
 
 ## Controlling table of contents indexing
 
-By default, headings appear in the [table of contents](table-of-contents.md) and navigation sidebar of `plain` and `paged` documents. You can exclude a heading while still allowing it to be numbered:
+By default, headings appear in the [table of contents](table-of-contents.md) and navigation sidebar. You can exclude a heading while still numbering it:
 
 ```markdown
 .heading {Secret section} depth:{2} indexed:{no}
@@ -55,7 +55,7 @@ Conversely, you can include an unnumbered heading in the table of contents:
 
 ## Disabling page breaks
 
-By default, headings trigger automatic page breaks (when [`.autopagebreak`](page-break.md#automatic-break) is enabled). You can disable this for individual headings:
+Headings can start a new page, according to the [automatic page break](page-break.md#automatic-break) rules. You can prevent this for individual headings:
 
 ```markdown
 .heading {Continued} depth:{1} breakpage:{no}

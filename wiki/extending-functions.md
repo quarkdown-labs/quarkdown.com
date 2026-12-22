@@ -1,12 +1,13 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Extending functions
 
-Function extension is a powerful feature that lets you transform, decorate, or replace a function’s behavior.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+Extending a function lets you transform, decorate, or replace its behavior, while keeping access to the original.
 
 > This is the backbone of the [element styling](element-styling.md) engine, when the extended function is a [Markdown primitive](primitives.md), such as [`.heading`](headings.md). See its page for more details about extending Markdown elements.
 
-You can extend any previously-declared function using the **`.extend`**  function within a scope. The extension wraps the original function without losing the original definition.
+You can extend any existing function, built-in or [your own](declaring-functions.md), using the **`.extend`**  function.
+From that point onward, every call to the function goes through the extension, which wraps the original.
 
 > **Example 1**
 > 
@@ -25,13 +26,13 @@ You can extend any previously-declared function using the **`.extend`**  functio
 
 ## Accessing the original
 
-Within the wrapper body, the original function is exposed as **`.super`**. Calling it invokes the original with the same arguments.
+Within the extension body, the original function is available as **`.super`**. Calling it invokes the original function with the same arguments the extended function was called with.
 
 ## Parameters
 
-The wrapper body is a [lambda](lambda.md). Its explicit parameters, if any, must match the names of the original function’s parameters and let you intercept the arguments the caller passed.
+To read the arguments the caller passed, declare them as parameters of the extension body, which is a [lambda](lambda.md). Their names must match those of the original function’s parameters.
 
-Because `.super` is the original function itself, it accepts the same arguments. Any argument you pass overrides the one the wrapper was called with, while everything you leave out falls through unchanged.
+Since `.super` is the original function, it accepts the same arguments. Any argument you pass to it replaces the one from the caller, while the arguments you leave out are passed unchanged.
 
 > **Example 2**
 > 
@@ -67,7 +68,7 @@ Because `.super` is the original function itself, it accepts the same arguments.
 > 
 > HELLO, world!
 
-All wrapper parameters are always optional. You only need to declare the parameters you actually use in the body.
+You only need to declare the parameters you actually use in the body, and they are always optional.
 
 > **Example 4**
 > 
@@ -87,7 +88,7 @@ All wrapper parameters are always optional. You only need to declare the paramet
 
 ## Conditional extension
 
-An optional `where` [inline lambda](lambda.md) parameter lets you define a condition that, if not met at call time, lets the whole call fall back to the original definition. Its parameters follow the same rules as the body lambda.
+The optional `where` argument, a [lambda](lambda.md) returning a boolean, restricts the extension to the calls that meet a condition. The other calls go straight to the original function. Its parameters follow the same rules as the body’s.
 
 > **Example 5**
 > 
@@ -133,7 +134,7 @@ An optional `where` [inline lambda](lambda.md) parameter lets you define a condi
 
 ## Chaining multiple extensions
 
-You can call `.extend` more than once on the same function, with each new extension added on top of the previous chain.
+You can extend the same function multiple times. A call goes through the extensions in the order they were declared, each one passing its arguments to the next via `.super`, down to the original function.
 
 > **Example 7**
 > 
@@ -156,11 +157,12 @@ You can call `.extend` more than once on the same function, with each new extens
 > 
 > ### H3
 
-When extensions carry `where` conditions, the outer (first-declared) condition is checked first, so declaration order matters if two conditions can both apply to the same call.
+As a result, when multiple extensions set the same argument, the one declared last wins: in the example above, `## H2` is red, and `### H3` is green.
+Likewise, `where` conditions are checked in declaration order.
 
 ### Resetting values in a chain
 
-Passing [None](none.md) as an argument to a nullable parameter restores it to its default.
+Passing [`.none`](none.md) to an optional parameter restores its default value.
 
 > **Example 8**
 > 
@@ -188,7 +190,7 @@ Passing [None](none.md) as an argument to a nullable parameter restores it to it
 
 ## Scoping extensions
 
-Extensions declared inside a [lambda](lambda.md) only apply within that scope, and do not leak back out.
+Extensions declared inside a body, such as within [`.if`](conditional-statements.md) or a [function](declaring-functions.md), only apply inside it.
 
 > **Example 9**
 > 

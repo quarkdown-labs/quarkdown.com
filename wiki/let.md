@@ -1,11 +1,11 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Let
 
-The **`.let`** function defines a temporary variable that is accessible only within its scope. It accepts two parameters:
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-1. The value, of [any type](typing.md), to assign to the scoped variable
-2. A [lambda](lambda.md) block that accepts one parameter (the given value)
+The **`.let`** function gives a temporary name to a value, available only within its body. This is useful to avoid repeating a long expression. It accepts two arguments:
+
+1. The value, of [any type](typing.md).
+2. A [lambda](lambda.md) body, whose parameter is the value.
 
 > **Example 1**
 > 
@@ -19,7 +19,7 @@ The **`.let`** function defines a temporary variable that is accessible only wit
 > The area of the rectangle is 8.
 > If it were a triangle, it would have been 4.
 
-The function returns the evaluation of the lambda, so you can use it as an expression.
+The result of `.let` is the output of its body, so it can be used anywhere.
 
 > **Example 2**
 > 

@@ -1,10 +1,24 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Slides fragment
 
-A **fragment** is an interactive section of a slide that can show or hide content when the user attempts to go to the next slide.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-You can create a fragment via the **`.fragment`** block function, which takes the content as a body argument. It also accepts an optional `behavior` argument with the following options:
+A **fragment** reveals content step by step within a slide. When the presenter advances, the next fragment appears, or changes, before moving to the next slide.
+
+You can create a fragment via the **`.fragment`** function, which takes the content as a body argument:
+
+```markdown
+## Agenda
+
+- Introduction
+
+.fragment
+    - Results
+
+.fragment
+    - Conclusion
+```
+
+It also accepts an optional `behavior` argument, which sets how the content reacts when the presenter advances:
 
 | Behavior name | Description |
 | --- | --- |
@@ -13,4 +27,6 @@ You can create a fragment via the **`.fragment`** block function, which takes th
 | **`semihide`** | Starts visible, then fades out to 50% on interaction. |
 | **`showhide`** | Starts invisible, then fades in on interaction, and fades out on the next interaction. |
 
-If multiple fragments are present within the same slide, they are triggered in order.
+Multiple fragments within the same slide are revealed in order.
+
+When exporting to PDF, each step of each slide becomes a separate page.

@@ -1,34 +1,35 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Enumeration entry
 
-An **enumeration entry** is an input value that matches the name of an element from an enumeration. Enumerations cannot be created from the Quarkdown language, so the term *enumeration* refers to a native JVM `enum`.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-This value type is common among function parameters in the standard library. From the user’s perspective, these values are just strings. The difference occurs at invocation time, where Quarkdown throws an error if the value does not match any of the available entries.
+Many parameters accept only a fixed set of values, called an **enumeration**. For instance, the `type` of a [box](box.md) can only be `callout`, `tip`, `note`, `warning`, or `error`.
 
-Name matching follows these rules:
+These values are written as plain text. If the value is not one of the accepted ones, an error is raised.
+The accepted values of each parameter are listed in its [documentation](https://quarkdown.com/docs/quarkdown-stdlib/), and suggested by the editor extension.
 
-- **Case-insensitive**: `normal` is equivalent to `NORMAL`
-- **Spacing**: words in native entries are separated by underscores (`_`), which you can omit. For example, `spacebetween` is equivalent to `space_between`
+Values are matched as follows:
+
+- **Case-insensitive**: `normal` is equivalent to `NORMAL`.
+- **Underscores are optional**: `spacebetween` is equivalent to `space_between`.
 
 ## Examples
 
 [Page format](page-format.md):
 
 ```html
-.pageformat {A4} <!-- A4 is an entry of PageSizeFormat -->
+.pageformat {A4} <!-- A4 is one of the page sizes -->
 ```
 
 [Stacks](stacks.md):
 
 ```html
-.row alignment:{center} <!-- center is an entry of MainAxisAlignment -->
+.row alignment:{center} <!-- center is one of the alignments -->
   ...
 ```
 
 [Box](box.md):
 
 ```html
-.box type:{warning} <!-- warning is an entry of Box.Type -->
+.box type:{warning} <!-- warning is one of the box types -->
   ...
 ```

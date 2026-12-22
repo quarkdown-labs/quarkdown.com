@@ -1,10 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Align
 
-The **`.align`** block function sets the horizontal alignment of content, including multiline text alignment.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-The primary parameter accepts the alignment type: `start`, `center`, or `end`. For convenience, **`.center`** is a shorthand for `.align {center}`.
+The **`.align`** function aligns content horizontally, including the text within it.
+
+Its first argument is the alignment: `start`, `center`, or `end`. **`.center`** is a shorthand for `.align {center}`.
 
 > **Example 1**
 > 

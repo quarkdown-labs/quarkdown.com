@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Emojis
 
-Quarkdown documents support emojis through direct insertion or shortcode functions.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+You can add emojis to your document either by typing them directly, or by their name via the `.emoji` function.
 
 ## Direct insertion
 
@@ -20,7 +20,7 @@ You can insert emoji characters directly into your source code:
 
 ## Shortcode function
 
-You can use the `.emoji`  function with a shortcode:
+The `.emoji`  function inserts an emoji by its shortcode, without surrounding colons:
 
 > **Example 2**
 > 
@@ -32,11 +32,13 @@ You can use the `.emoji`  function with a shortcode:
 > Quarkdown’s logo is not a planet 🪐  
 > I love Quarkdown! 😍
 
-> During compilation, the first call to `.emoji` in a document loads the entire emoji set, which may slightly increase compilation time. Subsequent calls are faster.
+> The first call to `.emoji` loads the entire emoji set, which may slightly increase compilation time. Subsequent calls are faster.
 
-For a complete list of supported shortcodes, refer to the [Emoji Cheat Sheet](https://quarkdown.com/tools/emoji/).
+For a complete list of shortcodes, see the [Emoji Cheat Sheet](https://quarkdown.com/tools/emoji/). If a shortcode does not exist, it is displayed as text, surrounded by colons.
 
-### Variants
+### Skin tones
+
+Skin tones are appended to the shortcode after `~`. Emojis with two people accept two tones, separated by a comma.
 
 | Type | Result | Code |
 | --- | :---: | --- |

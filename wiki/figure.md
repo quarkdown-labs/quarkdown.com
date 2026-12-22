@@ -1,8 +1,9 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Figure
 
-Quarkdown introduces the concept of **figure**, which is missing in base Markdown. A figure wraps an image and centers it horizontally. When a paragraph contains only a single image (in other words, the image is isolated from other content), Quarkdown automatically converts it into a figure.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+A **figure** is an image displayed as a standalone block, centered horizontally, with an optional caption. Base Markdown has no such concept.
+When an image is on its own, separated from other content by blank lines, Quarkdown automatically turns it into a figure. An image within text stays inline.
 
 > **Example 1**
 > 
@@ -16,7 +17,7 @@ Quarkdown introduces the concept of **figure**, which is missing in base Markdow
 > 
 > Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 > 
-> ![Icon](media/icon@891009406.svg)
+> ![Icon](media/icon@1362491462.svg)
 > 
 > Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 
@@ -24,7 +25,7 @@ Quarkdown introduces the concept of **figure**, which is missing in base Markdow
 
 ## Caption
 
-If the image contains a *title* attribute (wrapped in double quotes, single quotes, or parentheses), Quarkdown displays it as a caption.
+If the image has a *title*, written after the URL and wrapped in double quotes, single quotes, or parentheses, it is displayed as the caption of the figure.
 
 > **Example 2**
 > 
@@ -32,7 +33,7 @@ If the image contains a *title* attribute (wrapped in double quotes, single quot
 > ![Icon](assets/icon.svg "The Quarkdown icon.")
 > ```
 > 
-> ![Icon](media/icon@891009406.svg "The Quarkdown icon.")
+> ![Icon](media/icon@1362491462.svg "The Quarkdown icon.")
 > The Quarkdown icon.
 
 > Figures can be **numbered**. See [Numbering](numbering.md) for more information.

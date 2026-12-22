@@ -1,12 +1,12 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Variables
 
-Variables allow you to store and reuse values throughout your document. They are essential for avoiding repetition, creating dynamic content, and building reusable components.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+Variables store values to reuse throughout your document, avoiding repetition and enabling dynamic content.
 
 ## Defining a variable
 
-Use **`.var {name} {value}`** to define a variable. The `value` is a [dynamic value](typing.md), meaning it can be of any type: text, numbers, booleans, or even complex elements like layouts.
+Use **`.var {name} {value}`** to define a variable. The value can be of [any type](typing.md): text, numbers, booleans, lists, or even entire layouts.
 
 ```markdown
 .var {name} {Quarkdown}
@@ -14,7 +14,7 @@ Use **`.var {name} {value}`** to define a variable. The `value` is a [dynamic va
 
 ## Accessing a variable
 
-Once defined, you can access a variable by calling it as a parameter-less function:
+Once defined, a variable is accessed like a function without arguments:
 
 > **Example 1**
 > 
@@ -28,7 +28,7 @@ Once defined, you can access a variable by calling it as a parameter-less functi
 
 ## Reassigning a variable
 
-You can update a variable’s value at any point. There are two equivalent ways to do this:
+You can change a variable’s value at any point. There are two equivalent ways to do this:
 
 - `.myvar {newvalue}`
 - `.var {myvar} {newvalue}`
@@ -51,11 +51,8 @@ You can update a variable’s value at any point. There are two equivalent ways 
 
 ## Block variables
 
-As mentioned in [Syntax of a function call](syntax-of-a-function-call.md#the-body-argument):
-
-> A body argument always refers to the last parameter of the signature.
-
-This means a variable’s value can span multiple lines and contain complex block content, not just simple inline values. This is powerful for storing reusable layouts, styled containers, or any structured content.
+The value can also be passed as an indented [body argument](syntax-of-a-function-call.md#the-body-argument), spanning multiple lines.
+This is useful for storing lists, reusable layouts, or any other block content.
 
 > **Example 3**
 > 
@@ -78,6 +75,29 @@ This means a variable’s value can span multiple lines and contain complex bloc
 > 
 > C
 
-## Scoped variables
+## When values are computed
 
-For temporary variables that should only exist within a limited scope, see the [`.let`](let.md) function. Unlike `.var`, which creates document-wide variables, `.let` creates variables that exist only within a lambda block.
+The value is computed once, when the variable is defined. If it contains function calls, the variable stores their result:
+
+> **Example 4**
+> 
+> ```markdown
+> .var {a} {2}
+> .var {double} {.multiply {.a} by:{2}}
+> 
+> .a {10}
+> 
+> .double
+> ```
+> 
+> 4
+
+To recompute a value each time it is used, [declare a function](declaring-functions.md) instead.
+
+## Scope
+
+A variable defined inside the body of [`.foreach`](loops.md), [`.if`](conditional-statements.md), or a [function](declaring-functions.md) is only available inside it.
+Other bodies, such as the one of [`.container`](container.md), do not limit scope: a variable defined there is still available after it.
+Changing the value of a variable defined outside, instead, updates it everywhere.
+
+For a temporary name that only exists within a block, see the [`.let`](let.md) function.

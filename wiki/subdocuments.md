@@ -1,20 +1,18 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Subdocuments
 
-When referring to a Quarkdown *document*, we are talking broadly about the group of resources that make up a Quarkdown project.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-Commonly, especially in the case of knowledge management and wikis like this one, pages can have links that point to other pages, building a network of interconnected ***subdocuments***.
+A Quarkdown document can consist of multiple pages, each compiled separately and linked to the others, as in this wiki. Each page is a ***subdocument***.
 
-In Quarkdown, a subdocument’s entry point is a source file that is referenced by another subdocument. In practice, when I do [this](quickstart.md), I am referring to a subdocument.
+A subdocument is a source file that another subdocument links to. For instance, [this link](quickstart.md) points to the *Quickstart* subdocument of this wiki.
 
-Every project consists of at least one subdocument: the main one, called *root*.
+Every project has at least one subdocument: the main file, called the *root*.
 
 > Do not confuse subdocuments with [inclusion](including-other-quarkdown-files.md). See [*Inclusion vs. subdocuments*](inclusion-vs-subdocuments.md) for a comparison.
 
 ## Referencing subdocuments
 
-Whenever a Markdown link points to a local `.qd` or `.md` file, it is considered a reference to a subdocument.
+A Markdown link to a local `.qd` or `.md` file is a link to a subdocument, which is compiled along with the document.
 
 ```markdown
 [My subdocument](file.qd)
@@ -32,23 +30,22 @@ Equivalently, you can use the **`.subdocument {path} {label?}`**  function:
 .subdocument {file.qd} label:{My subdocument}
 ```
 
-Unlike the link syntax, the function accepts dynamic paths, making it suitable for more complex use cases. For instance, you can use it in combination with [`.listfiles`](listing-files.md) to automatically link all documents in a directory through a [for-each loop](loops.md):
+Unlike the link syntax, the function accepts paths computed by other functions. For instance, combined with [`.listfiles`](listing-files.md) and a [loop](loops.md), it links all documents in a directory:
 
 ```markdown
-.foreach {.listfiles {pages} sortby:{date} order:{descending}}
+.foreach {.listfiles {pages} sortby:{lastmodified} order:{descending}}
     path:
     .subdocument {.path} label:{.path::filename}
 ```
 
-<img src="media/list-files@-1548536801.png" alt="List files" width="400.0px" />
+<img src="media/list-files@-1077054745.png" alt="List files" width="400.0px" />
 
-Quarkdown makes sure a file is evaluated only once, so circular and recursive references are handled gracefully.
+Each subdocument is compiled only once, no matter how many times it is linked, so subdocuments can link to each other freely.
 
 ## Context inheritance
 
-When referencing a subdocument, its content is evaluated like an independent Quarkdown document.
-
-A relevant difference is that **subdocuments inherit the referrer’s context**: document metadata, customizations, functions, variables, and more.
+A subdocument is compiled like an independent document, with one important difference: **it inherits everything defined in the file that links to it**: metadata, theme, functions, variables, and more.
+This way, setup only needs to be written once, in the main file.
 
 > **Example 1**
 > 
@@ -73,7 +70,7 @@ A relevant difference is that **subdocuments inherit the referrer’s context**:
 > > .greet
 > > ```
 
-Unlike [`.include`](including-other-quarkdown-files.md), the context is *inherited*, not *shared*: changes made in the subdocument do not affect the referrer.
+Unlike [`.include`](including-other-quarkdown-files.md), inheritance only goes one way: what the subdocument defines does not affect the file that links to it.
 
 > **Example 2**
 > 
@@ -96,7 +93,7 @@ Unlike [`.include`](including-other-quarkdown-files.md), the context is *inherit
 
 ## Working directory
 
-The working directory of a subdocument is relative to the subdocument’s entry point, not the referrer:
+Relative paths in a subdocument are resolved from the subdocument’s own location, not from the file that links to it:
 
 - main.qd
 - pages/
@@ -108,15 +105,13 @@ The working directory of a subdocument is relative to the subdocument’s entry 
 
 Whereas `main.qd` can reference `images/image.png`, `introduction.qd` should reference it as `../images/image.png`.
 
-> The [media storage system](media-storage.md) can still store media files across subdocuments.
+> Images and other media are still copied to the output by the [media storage system](media-storage.md).
 
 ## Subdocument graph
 
-Subdocuments are structured in a directed graph, where the edges are the links between them.
+The **`.subdocumentgraph`** function displays a diagram of all subdocuments, with arrows showing which ones link to which:
 
-You can visualize the graph via the **`.subdocumentgraph`** function:
-
-<img src="media/graph@-1989916547.png" alt="Graph" width="700.0px" />
+<img src="media/graph@-1518434491.png" alt="Graph" width="700.0px" />
 
 ## Output
 
@@ -124,9 +119,9 @@ Subdocuments are exported differently depending on the output target.
 
 ### HTML
 
-Each subdocument is exported as a separate subdirectory in the same directory as `index.html`.
+Each subdocument is exported as a separate folder, next to the root’s `index.html`.
 
-Configuration resources, such as themes and runtime scripts, are generated only once. [Media](media-storage.md) is stored per subdocument instead.
+Themes and scripts are shared by all subdocuments, while [media](media-storage.md) is stored per subdocument.
 
 - MyDocument/
 
@@ -155,11 +150,11 @@ Each subdocument is exported as a separate PDF file.
 
 > Subdocument links in PDF output are not navigable yet.
 
-If only the root subdocument is present, then only `MyDocument.pdf` is generated without the need for a directory.
+If there are no subdocuments besides the root, a single `MyDocument.pdf` file is generated instead.
 
 ### Output naming
 
-By default, subdocument output files are named after their source file name. This behavior can be customized via the `--subdoc-naming <strategy>` compiler option. This applies to all output targets, such as HTML and PDF.
+By default, the output of each subdocument is named after its source file. This can be changed via the `--subdoc-naming <strategy>` compiler option, for all output formats.
 
 > **Example 3**
 > 
@@ -167,7 +162,8 @@ By default, subdocument output files are named after their source file name. Thi
 
 #### Document name
 
-Launching the compiler with `--subdoc-naming document-name` names each subdocument output after their own [`.docname`](document-metadata.md), rather than the source file name. If a subdocument does not set `.docname`, the source file name is used as a fallback. Note that duplicate document names are not handled, and may lead to name collisions and overwritten files.
+With `--subdoc-naming document-name`, the output of each subdocument is named after its [`.docname`](document-metadata.md), or after its source file if it does not set one.
+Two subdocuments with the same name overwrite each other’s output.
 
 > **Example 4**
 > 
@@ -175,11 +171,9 @@ Launching the compiler with `--subdoc-naming document-name` names each subdocume
 
 #### Minimizing name collisions
 
-Since the subdocument output files lie flatly in the same directory, it is possible that two subdocuments with the same name but from different directories end up colliding.
+All subdocument outputs are placed in the same directory. As a result, two source files with the same name in different directories, such as `a/intro.qd` and `b/intro.qd`, overwrite each other’s output.
 
-By default, Quarkdown accepts this collision-prone behavior in order to generate human-readable URLs.
-
-If collisions cannot be avoided, launching the compiler with `--subdoc-naming collision-proof` will append a hash to the output file names.
+The default naming keeps URLs readable. If such collisions cannot be avoided, `--subdoc-naming collision-proof` appends a unique code to each name.
 
 > **Example 5**
 > 

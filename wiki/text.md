@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Text
 
-The **`.text`** inline function provides extensive text formatting that cannot be expressed in plain Markdown.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+The **`.text`** function formats a piece of text in ways that Markdown syntax does not allow, such as changing its size or color.
 
 | Parameter | Accepts |
 | --- | --- |
@@ -14,7 +14,9 @@ The **`.text`** inline function provides extensive text formatting that cannot b
 | **`case`** | `uppercase`, `lowercase`, `capitalize` |
 | **`variant`** | `normal`, `smallcaps` |
 | **`script`** | `sub` (subscript), `sup` (superscript) |
-| **`url`** | URL to link to. If set, the text becomes a link. If the URL is set but empty, the text content itself is used as the URL (assuming it represents a valid URL). |
+| **`color`** | Text [color](color.md). |
+| **`url`** | URL to link to. If set, the text becomes a link. If set to an empty value, `url:{}`, the text itself is used as the URL. If omitted, the text is not a link. |
+| **`classname`** | CSS class, for custom styling via [CSS](css.md). |
 
 > **Example 1**
 > 

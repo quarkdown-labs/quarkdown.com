@@ -1,12 +1,13 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # File text content
 
-The **`.read {path}`**  function returns the string content of the specified file.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-> The `path` parameter can be either a path relative to the main source file’s location or an absolute path. Use a slash (`/`) as the path separator, regardless of the operating system.
+The **`.read {path}`**  function reads the text content of a file.
+The result is plain text: to evaluate the content of a Quarkdown file, use [`.include`](including-other-quarkdown-files.md) instead.
 
-An optional `lines` parameter of type [`Range`](range.md) selects a specific range of lines (inclusive, starting from 1). An invalid or out-of-bounds range causes an error. If you do not provide a range, Quarkdown reads the entire file.
+> The `path` parameter can be either absolute or relative to the location of the current file. Use a slash (`/`) as the path separator, regardless of the operating system.
+
+The optional `lines` parameter, a [range](range.md), reads only some lines of the file, numbered from 1, both ends included. A range beyond the end of the file causes an error. If omitted, the entire file is read.
 
 ```markdown
 .read {myfile.txt} lines:{3..8}

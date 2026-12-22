@@ -1,20 +1,20 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Landscape content
+
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
 > This feature is **experimental**.
 
-Fitting wide tables, diagrams, charts, or other horizontally expansive elements onto a vertical page can be challenging, and the content may become difficult to read when constrained to portrait orientation.
+Wide tables, diagrams, and charts can be hard to fit in a portrait page, and hard to read when squeezed.
 
-To address this limitation, the **`.landscape`** function renders content in landscape orientation within a portrait page. This approach is ideal for printing or viewing resources that benefit from extra horizontal space.
+The **`.landscape`** function rotates content by 90 degrees, displaying it in landscape orientation within a portrait page, as is common in printed reports.
 
 ```markdown
 .landscape
     Content
 ```
 
-<img src="media/landscape@-1812312437.png" alt="Landscape" width="700.0px" />
+<img src="media/landscape@-1340830381.png" alt="Landscape" width="700.0px" />
 
-For comparison, the same content in portrait orientation would stretch and compress the content, reducing readability:
+For comparison, the same content in portrait orientation is squeezed and harder to read:
 
-<img src="media/portrait@1375573169.png" alt="Portrait" width="700.0px" />
+<img src="media/portrait@1847055225.png" alt="Portrait" width="700.0px" />

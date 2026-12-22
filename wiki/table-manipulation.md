@@ -1,8 +1,9 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Table manipulation
 
-This page describes table manipulation functions  that allow you to sort, filter, and compute values from any kind of table, including plain Markdown ones and those [loaded from CSV](table-from-csv.md).
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+Table manipulation functions  sort, filter, and compute values from any table, including Markdown tables and those [loaded from CSV](table-from-csv.md).
+Each function takes the table as its body argument. All of them, except `.tablecolumns`, also take the position of a column, starting from 1.
 
 > **Example 1**
 > 
@@ -19,7 +20,7 @@ This page describes table manipulation functions  that allow you to sort, filter
 
 ## Sort rows
 
-The **`.tablesort`** function sorts a table based on the values of a specific column.
+The **`.tablesort`** function sorts the rows of a table by the values of a column. The header row stays at the top.
 
 | Parameter | Description | Accepts |
 | --- | --- | --- |
@@ -45,7 +46,7 @@ The **`.tablesort`** function sorts a table based on the values of a specific co
 
 > **Example 3**
 > 
-> The sorting follows the most natural way for humans to sort strings (*alphanumeric* sorting):
+> Sequences of digits within values are compared numerically, so `$3` comes before `$20`, unlike plain alphabetical sorting. Each sequence of digits is compared separately, not as part of a decimal number, so `$1.5` comes before `$1.25`, since `5` is lower than `25`:
 > 
 > ```markdown
 > .tablesort {2}
@@ -66,7 +67,7 @@ The **`.tablesort`** function sorts a table based on the values of a specific co
 
 ## Filter rows
 
-The **`.tablefilter`** function keeps or removes rows based on the values of a specific column.
+The **`.tablefilter`** function keeps only the rows whose value in a given column satisfies a condition.
 
 | Parameter | Description | Accepts |
 | --- | --- | --- |
@@ -89,9 +90,9 @@ The **`.tablefilter`** function keeps or removes rows based on the values of a s
 > | John | 25 | NY |
 > | Lisa | 32 | LA |
 
-## Compute/aggregate columns
+## Compute a value from a column
 
-The **`.tablecompute`** function computes the cells in a column and appends the result to a new row.
+The **`.tablecompute`** function computes a value from the cells of a column, such as a total or an average, and displays it in a new row at the bottom of the table.
 
 | Parameter | Description | Accepts |
 | --- | --- | --- |
@@ -120,7 +121,7 @@ See [*Iterable*](iterable.md) to learn more about available operations on collec
 
 ## Composition
 
-You can chain multiple table operations. The order of operations goes from inner to outer:
+You can nest multiple table operations. They are applied from the innermost to the outermost:
 
 > **Example 6**
 > 
@@ -143,7 +144,7 @@ You can chain multiple table operations. The order of operations goes from inner
 
 ## Retrieve columns
 
-The **`.tablecolumn`** function extracts values from the cells of a specific column and returns them as an [Iterable](iterable.md).
+The **`.tablecolumn`** function retrieves the values of a column, excluding the header, as an [iterable](iterable.md).
 
 | Parameter | Description | Accepts |
 | --- | --- | --- |
@@ -167,7 +168,7 @@ The **`.tablecolumn`** function extracts values from the cells of a specific col
 
 ## Bulk-retrieve columns
 
-Additionally, the **`.tablecolumns`** function returns all the columns from the table as an iterable of iterables. This is more efficient when you need to access multiple columns from the same table, compared to calling `.tablecolumn` multiple times.
+The **`.tablecolumns`** function retrieves all columns of a table at once, as an iterable of columns. This is more efficient than calling `.tablecolumn` for each column of the same table.
 
 > **Example 8**
 > 

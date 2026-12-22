@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Box
 
-The **`.box`**  function creates a special box container with an inline *title* and block *content*.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+The **`.box`**  function displays content in a highlighted box, with an optional title. Boxes are useful for tips, warnings, and side notes.
 
 > **Example 1**
 > 
@@ -32,7 +32,7 @@ You can omit the title:
 
 ## Box types
 
-A box can have a type, which defaults to `callout` if not specified. The available types are:
+The `type` parameter sets the kind of box, which determines its colors. It defaults to `callout`. The available types are:
 
 - `callout`
 - `tip`
@@ -67,7 +67,7 @@ A box can have a type, which defaults to `callout` if not specified. The availab
 
 ## Automatic localization
 
-If you omit the title, set [`.doclang`](document-metadata.md), and the locale is supported, the box title is automatically [localized](localization.md).
+If you omit the title of a typed box, and the document language is set via [`.doclang`](document-metadata.md) and supported, the title is the name of the type in that language, such as *Warning*.
 
 > **Example 4**
 > 
@@ -94,4 +94,19 @@ If you omit the title, set [`.doclang`](document-metadata.md), and the locale is
 > > 
 > > This is a warning box!
 
-> Boxes and [typed quotes](quote-types.md) are two different ways to create typed alerts.
+## Custom colors
+
+The `background` and `foreground` parameters override the colors of the box, and `padding` sets the space around its content.
+
+> **Example 5**
+> 
+> ```markdown
+> .box {Box title} background:{lavender} foreground:{indigo}
+>     This box has custom colors.
+> ```
+> 
+> > **Box title**
+> > 
+> > This box has custom colors.
+
+> [Typed quotes](quote-types.md) are a lighter way to display alerts, directly in Markdown.

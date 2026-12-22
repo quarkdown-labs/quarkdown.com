@@ -1,10 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Declaring functions
+
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
 You can declare functions using the **`.function`**  function (in Quarkdown, everything is a function!).
 
-It accepts two arguments: the function name and its body. The function can then be invoked as a normal function call – see [Syntax of a function call](syntax-of-a-function-call.md).
+It accepts two arguments: the function name and its body. The function can then be called like any other function (see [*Syntax of a function call*](syntax-of-a-function-call.md)).
 
 > **Example 1**
 > 
@@ -19,7 +19,8 @@ It accepts two arguments: the function name and its body. The function can then 
 
 ## Parameters
 
-The body parameter is a [lambda](lambda.md), and each parameter of the function is a parameter of the lambda block. You can access each argument within the function body as a [variable](variables.md), which in Quarkdown is essentially a function with no parameters.
+Parameters are declared by name in the first line of the body, separated by spaces and followed by a colon. The body is a [lambda](lambda.md).
+Within the body, each argument can be accessed by the name of its parameter, just like a [variable](variables.md).
 
 > **Example 2**
 > 
@@ -79,7 +80,7 @@ If a function parameter ends with a question mark `?`, it becomes optional. When
 
 ### Block parameters
 
-Block arguments always correspond to the last parameter of a function. There is no special syntax to declare them; just define the function as usual.
+The body argument of a call, the indented block below it, always goes to the last parameter of the function. There is no special syntax to declare it: just define the function as usual.
 
 > **Example 5**
 > 
@@ -99,7 +100,7 @@ Block arguments always correspond to the last parameter of a function. There is 
 
 ## Returning values
 
-In Quarkdown, there are no return statements. Every reached instruction becomes part of the output – see [Conditional statements](conditional-statements.md).
+In Quarkdown, there are no return statements: everything the body produces becomes the output of the function. Content skipped by [conditional statements](conditional-statements.md) is not part of it.
 
 > **Example 6**
 > 
@@ -128,7 +129,7 @@ Functions can return any Markdown content.
 > 
 > **Hello, world** from John!
 
-Quarkdown is [weakly typed](typing.md), so functions can return any type of value.
+Quarkdown is [dynamically typed](typing.md), so functions can return any type of value, such as numbers and booleans.
 
 > **Example 8**
 > 
@@ -157,7 +158,7 @@ Quarkdown is [weakly typed](typing.md), so functions can return any type of valu
 
 ## Overwriting functions
 
-A function can be redeclared at any point, and the new definition takes precedence over the previous one from that point onward within that scope.
+A function can be declared again with the same name at any point. The new definition replaces the previous one from that point onward, within the same scope. This also applies to built-in functions.
 
 > **Example 10**
 > 
@@ -174,5 +175,3 @@ A function can be redeclared at any point, and the new definition takes preceden
 > QUARKDOWN
 > 
 > quarkdown
-
-This behavior can be disabled at the command-line level via the [`--forbid-function-overwriting`](cli-compiler.md#function-overwriting) option, which raises a compilation error when a function is declared with a name that is already in use.

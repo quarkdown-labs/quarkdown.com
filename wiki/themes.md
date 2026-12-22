@@ -1,12 +1,15 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Themes
 
-A theme defines the look and feel of your Quarkdown document. More themes are planned for the future.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-Themes are split into two groups: *color* themes, which define the color scheme of a document, and *layout* themes, which set the general structural rules of the layout. Combining them allows you to create a document that truly stands out.
+A theme defines the look and feel of your document. It consists of two independent parts:
 
-You can set a theme via the **`.theme {colortheme} layout:{layouttheme}`** function.
+- a *color* theme, which defines the colors of text, backgrounds, and other elements;
+- a *layout* theme, which defines fonts, spacing, and the structure of elements.
+
+You can freely combine any color theme with any layout theme.
+
+You can set a theme via the **`.theme {colortheme} layout:{layouttheme}`** function. If either part is omitted, its default is used: `paperwhite` and `latex`.
 
 ### Color themes
 
@@ -27,14 +30,13 @@ You can set a theme via the **`.theme {colortheme} layout:{layouttheme}`** funct
 
 Some suggested combinations are:
 
-- paperwhite + latex: LaTeX look, great for paged documents;
-- galactic + hyperlegible: this wiki;
-- paperwhite + focus: simple, clean look for slides and articles;
-- darko + minimal;
-- beaver + beamer: Beamer look, great for academic-style presentations.
+- `paperwhite` + `latex`: a LaTeX look, great for paged documents.
+- `galactic` + `hyperlegible`: the look of this wiki.
+- `paperwhite` + `focus`: a simple, clean look for slides and articles.
+- `darko` + `minimal`: a dark, minimal look.
+- `beaver` + `beamer`: a Beamer look, great for academic presentations.
 
-The following table shows how each combination renders the same page of the [Mock document](https://github.com/iamgio/quarkdown/tree/main/mock#readme) (note: it’s scrollable!).
-Click a preview to open the full PDF.
+The following table shows how each combination renders the same page of the [Mock document](https://github.com/iamgio/quarkdown/tree/main/mock#readme). The table scrolls horizontally, and clicking a preview opens the full PDF.
 
 |  | latex | hyperlegible | minimal | focus | beamer |
 | --- | --- | --- | --- | --- | --- |
@@ -47,4 +49,4 @@ Click a preview to open the full PDF.
 
 [Theme contributions](https://github.com/iamgio/quarkdown/tree/main/quarkdown-html/src/main/scss) are welcome.
 
-Please make sure themes work well with all four document types before submitting. The [Mock document](https://github.com/iamgio/quarkdown/tree/main/mock#readme) is a great way to test themes against a variety of different elements.
+Before submitting, make sure the theme works well with all four document types. The [Mock document](https://github.com/iamgio/quarkdown/tree/main/mock#readme) is a great way to test a theme against a variety of elements.

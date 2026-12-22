@@ -1,18 +1,20 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # XY chart
 
-The **`.xychart`**  function allows you to plot 2D line and bar charts in a pure, flexible Quarkdown fashion, through the power of [Mermaid diagrams](mermaid-diagrams.md).
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
+The **`.xychart`**  function plots line and bar charts from a list of values, which can be written by hand or loaded from data. Charts are drawn via [Mermaid](mermaid-diagrams.md).
+
+Values are plotted on the Y axis. By default, the X axis is the position of each value, starting at 1. If `xrange` is set, the values are instead spread evenly across the range.
+When lines have different numbers of values, they all share the same X axis, and each line is spread evenly across it, so shorter lines are stretched.
 All parameters, except for `values`, are optional.
 
 | Parameter | Description | Accepts |
 | --- | --- | --- |
-| `lines` | Whether to draw lines (defaults to true). | [Boolean](boolean.md) |
-| `bars` | Whether to draw bars (defaults to false). | [Boolean](boolean.md) |
+| `lines` | Whether to connect values with lines. Defaults to `yes`. | [Boolean](boolean.md) |
+| `bars` | Whether to draw a bar for each value. Defaults to `no`. | [Boolean](boolean.md) |
 | `x` | Label for the X axis. | String |
 | `xrange` | Numerical range for the X axis. Can be open-ended. Incompatible with `xtags`. | [Range](range.md) |
-| `xtags` | Categorical tags for the X axis. Incompatible with `xrange`. | [Iterable](iterable.md) |
+| `xtags` | Labels for the X axis, one per value, such as month names. Incompatible with `xrange`. | [Iterable](iterable.md) |
 | `y` | Label for the Y axis. | String |
 | `yrange` | Range for the Y axis. Can be open-ended. | [Range](range.md) |
 | `caption` | Caption. If present, the chart is [numbered](numbering.md) as a figure. | String |
@@ -20,14 +22,14 @@ All parameters, except for `values`, are optional.
 
 ## Axis ranges
 
-`xrange` and `yrange` define the boundaries of the visible area of the chart through the usual `x..y` [Range](range.md) syntax.
+`xrange` and `yrange` set the visible area of the chart, as a [range](range.md) such as `0..100`.
 
-The range may also be open on either end, or both:
+Either end can be left open:
 
-- If open on the left end, the range starts from the minimum value among the plotted points.
-- If open on the right end, the range ends at the maximum value among the plotted points.
+- In `yrange`, an open end fits the plotted values: `..100` starts from the lowest value, and `0..` ends at the highest value.
+- In `xrange`, an open start is 0, and an open end is the number of values of the longest line.
 
-For instance, `..` (infinite) is the default range, which shows the area between the minimum and maximum values.
+By default, the Y axis spans from the lowest to the highest value.
 
 ## Possible input sources
 
@@ -58,7 +60,7 @@ You can represent `values` as a Markdown list, just like all iterables.
 
 ### From static list (multiple lines)
 
-In case of nested lists (iterable of iterables), multiple lines will be plotted:
+A list of lists plots one line for each inner list:
 
 > **Example 2**
 > 
@@ -87,7 +89,7 @@ In case of nested lists (iterable of iterables), multiple lines will be plotted:
 
 ### From iterations
 
-Quarkdown [loops](loops.md) return an iterable containing the result of each iteration, making them a suitable input for `values`, especially in combination with [math](math.md) functions.
+[Loops](loops.md) produce a collection with the result of each repetition, so they can generate values, especially combined with [math](math.md) functions. Each loop is a separate line:
 
 > **Example 3**
 > 
@@ -108,7 +110,7 @@ Quarkdown [loops](loops.md) return an iterable containing the result of each ite
 
 ### From JSON
 
-[`.json`](data-from-json.md) loads a JSON file as an iterable when its top-level value is an array, making it a natural input for `.xychart`.
+[`.json`](data-from-json.md) loads a JSON array as an iterable, from which values can be extracted:
 
 > **Example 4**
 > 
@@ -139,7 +141,7 @@ Quarkdown [loops](loops.md) return an iterable containing the result of each ite
 
 ### From CSV/table
 
-[Table manipulation](table-manipulation.md) functions such as [`.tablecolumn`](table-manipulation.md#retrieve-columns) can extract values from the columns of a table as iterables.
+[`.tablecolumn`](table-manipulation.md#retrieve-columns) extracts the values of a table column, including tables [loaded from CSV](table-from-csv.md).
 
 > **Example 5**
 > 
@@ -154,7 +156,7 @@ Quarkdown [loops](loops.md) return an iterable containing the result of each ite
 > 	line [85.0, 100.0, 135.0, 180.0, 240.0, 320.0, 430.0, 580.0, 800.0]
 > ```
 
-If you need to access multiple columns from the same table, consider calling `.tablecolumns` for efficiency, which returns a collection of columns. You can then perform any [`Iterable`](iterable.md) operation on it.
+To use multiple columns of the same table, `.tablecolumns` retrieves all of them at once, as a collection of columns.
 
 > **Example 6**
 > 

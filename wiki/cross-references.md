@@ -1,15 +1,16 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Cross references
 
-In typesetting, cross-references are references to other parts of the document, such as figures, tables, sections, and equations.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-In Quarkdown, you create a cross-reference using the **`.ref {id}`** function, where `id` is the cross-reference ID of the target element. The function can appear either before or after the target element.
+A cross-reference points to another part of the document, such as a section, figure, table, or equation, and is displayed as its label and number, such as *Figure 1.2*.
+Unlike a hardcoded *Figure 1.2*, it stays correct as the document changes.
 
-> Cross-referencing works best when elements are numbered, and you have set a supported document language.
-> See [Numbering](numbering.md) and [Localization](localization.md) for details.
+To create one, first assign an ID to the target element, usually via the `{#id}` syntax. Where to write it depends on the element, as the following sections show.
+Then, reference it via the **`.ref {id}`** function, anywhere in the document, before or after the element.
+If no element has the given ID, `[???]` is displayed.
 
-You typically set the ID using the `{#id}` syntax. The exact location depends on the element type, as the following sections explain.
+> The target element must be [numbered](numbering.md) to display a number,
+> and its label, such as *Figure*, is displayed in the [document language](localization.md), if supported.
 
 ### Sections
 
@@ -21,9 +22,9 @@ You typically set the ID using the `{#id}` syntax. The exact location depends on
 > ## Getting started {#getting-started}
 > ```
 > 
-> ![Sections](media/section-reference@535148971.png)
+> ![Sections](media/section-reference@1006631027.png)
 
-> In HTML rendering, the reference ID of headings also becomes the HTML `id` attribute, which makes them suitable for linking.
+> In HTML output, the ID of a heading is also its anchor, so you can link to it via `[text](#getting-started)`.
 
 ### Figures
 
@@ -35,7 +36,7 @@ You typically set the ID using the `{#id}` syntax. The exact location depends on
 > ![Logo](icon.svg "The Quarkdown icon") {#logo}
 > ```
 > 
-> ![Figures](media/figure-reference@-1834414526.png)
+> ![Figures](media/figure-reference@-1362932470.png)
 
 ### Tables
 
@@ -52,7 +53,7 @@ You typically set the ID using the `{#id}` syntax. The exact location depends on
 > {#data}
 > ```
 > 
-> ![Tables](media/table-reference@556517090.png)
+> ![Tables](media/table-reference@1027999146.png)
 
 > **Example 4**
 > 
@@ -77,7 +78,7 @@ You typically set the ID using the `{#id}` syntax. The exact location depends on
 > $ E = mc^2 $ {#energy}
 > ```
 > 
-> ![Equations](media/equation-reference@1130714650.png)
+> ![Equations](media/equation-reference@1602196706.png)
 
 > **Example 6**
 > 
@@ -105,7 +106,7 @@ You typically set the ID using the `{#id}` syntax. The exact location depends on
 > ```
 > ````
 > 
-> ![Code blocks](media/codeblock-reference@-843850960.png)
+> ![Code blocks](media/codeblock-reference@-372368904.png)
 
 > **Example 8**
 > 
@@ -133,4 +134,4 @@ You typically set the ID using the `{#id}` syntax. The exact location depends on
 >     **Example .number:** this is a custom numbered element.
 > ```
 > 
-> ![Custom numbered elements](media/numbered-reference@1642377278.png)
+> ![Custom numbered elements](media/numbered-reference@2113859334.png)

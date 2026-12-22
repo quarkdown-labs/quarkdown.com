@@ -1,10 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Quotation source
 
-Quarkdown allows a blockquote to have a citation source.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-In general, if the quote ends with a single-item unordered list, that list item is set as the citation source. You can specify the source using any of the supported unordered list bullets: `-`, `*`, `+`, although using `-` is recommended.
+A blockquote can display its source, such as the author of a quotation.
+
+If the quote ends with a list of a single item, that item is displayed as the source. Any list bullet works, `-`, `*`, or `+`, but `-` is recommended.
 
 > **Example 1**
 > 
@@ -17,9 +17,9 @@ In general, if the quote ends with a single-item unordered list, that list item 
 > > 
 > > -- William Shakespeare
 
-The layout and aesthetics are handled by the current layout theme.
+The style of the source depends on the layout theme.
 
-The source may contain inline content, including function calls.
+The source can contain formatting and function calls.
 
 > **Example 2**
 > 

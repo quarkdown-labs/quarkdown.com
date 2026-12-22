@@ -1,12 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # HTML static assets
 
-Static assets let you ship arbitrary files alongside your compiled HTML output, without any further processing.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-Place files in a `public/` directory at the project root, next to your main source file. When compiling, Quarkdown copies its entire contents into the root of the output directory, preserving the original directory structure.
+Static assets are files that are copied as-is into the HTML output, such as `robots.txt` for search engines, `CNAME` for a custom domain on GitHub Pages, or downloadable files.
 
-Common examples of static assets include `robots.txt` for search engine crawling rules, `CNAME` for custom domain configuration on GitHub Pages, and misc binary files.
+Place them in a `public/` directory next to your main source file. When compiling, Quarkdown copies its entire content into the root of the output directory, keeping the same folder structure.
 
 > **Example 1**
 > 
@@ -40,7 +38,7 @@ Common examples of static assets include `robots.txt` for search engine crawling
 
 ## Referencing static assets
 
-Assets copied from `public/` can be referenced using relative paths from the output root. For example, an image at `public/logo.png` can be used in the document with:
+Assets can be referenced by their path within `public/`, prefixed by `@/`. For example, an image at `public/logo.png` can be displayed with:
 
 ```markdown
 ![Logo](@/logo.png)
@@ -48,11 +46,11 @@ Assets copied from `public/` can be referenced using relative paths from the out
 
 > **Why `@`?**
 > 
-> The `@` prefix is called [media passthrough](media-storage.md#opting-out) and resolves to the output root.
-> A path starting with this prefix prevents the media storage from processing it, since the asset is not present at that location in the source and would produce a warning.
+> The `@` prefix stands for the root of the output directory, and is called [media passthrough](media-storage.md#opting-out).
+> Without it, Quarkdown would look for the file next to your source file, where it does not exist, and display a warning.
 > 
-> Additionally, when working with [subdocuments](subdocuments.md), the `@` prefix ensures that the path is correctly resolved regardless of the subdocument’s output location.
+> It also ensures that the path works from any [subdocument](subdocuments.md), regardless of its location in the output.
 
 ## Name collisions
 
-Avoid placing files in `public/` that share names with Quarkdown’s generated resources (e.g. `index.html`, `theme/`, `script/`). If a collision occurs, it is undefined which version ends up in the output.
+Avoid placing files in `public/` with the same name as Quarkdown’s generated files, such as `index.html`, `theme/`, or `script/`. If that happens, there is no guarantee about which version ends up in the output.

@@ -1,10 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Table from CSV
 
-The **`.csv {path} {mode?} {caption?}`**  function loads a table from a CSV file. The first row of the CSV file always serves as the header row.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-> The `path` parameter can be either a path relative to the main source file’s location or an absolute path. Use a slash (`/`) as the path separator, regardless of the operating system.
+The **`.csv {path}`**  function displays a table loaded from a CSV file. The first row of the file is the header row.
+
+> The `path` parameter can be either absolute or relative to the location of the current file. Use a slash (`/`) as the path separator, regardless of the operating system.
 
 Tables loaded from CSV can also be manipulated. See [*Table manipulation*](table-manipulation.md) for more information.
 
@@ -20,7 +20,7 @@ Tables loaded from CSV can also be manipulated. See [*Table manipulation*](table
 > | iamgio | 2002 | Pasta | Iced tea |
 > | daniel | 1986 | Sushi | Beer |
 
-You can also provide a caption.
+You can also provide a caption, and an ID for [cross-referencing](cross-references.md) via `ref`.
 
 > **Example 2**
 > 
@@ -36,7 +36,7 @@ You can also provide a caption.
 > 
 > People data.
 
-The `mode` parameter controls how the CSV file is parsed. It defaults to `plain`, which treats all cell content as plain text. If set to `markdown`, Quarkdown parses cell content as inline Quarkdown source code, allowing formatting, rich content, and inline function calls within the CSV.
+The `mode` parameter sets how cell content is read. By default, `plain` displays it as-is. With `markdown`, cells can contain formatting and function calls:
 
 ```markdown
 Name,  Favorite drink, Age *(as of 2026)*

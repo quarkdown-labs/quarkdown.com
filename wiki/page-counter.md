@@ -1,12 +1,13 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Page counter
 
-The **`.currentpage`** and **`.totalpages`** functions display, respectively, the current index (beginning from 1) of the page or slide where the function call appears and the total number of pages or slides. They do not accept any arguments.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-These functions are supported in `paged` and `slides` documents. In other document types, the `-` placeholder is shown instead.
+The **`.currentpage`** and **`.totalpages`** functions display, respectively, the number of the page or slide they appear in, starting from 1, and the total number of pages or slides.
 
-> These functions return visual elements (nodes), *not* numbers. Therefore, you cannot perform operations like `.sum {.currentpage} {3}`.
+These functions are supported in `paged` and `slides` documents. In other document types, `-` is displayed instead.
+
+> Page numbers are only known once the document is laid out, after compilation. For this reason, these functions display numbers but do not return them,
+> so you cannot use them in calculations such as `.sum {.currentpage} {3}`.
 
 ## Fixed page counter
 
@@ -19,7 +20,8 @@ You can display a page counter on each page using [page margin content](page-mar
 
 ## Formatting the page number
 
-The **`.formatpagenumber {format}`**  function sets a new page number format from the page where it appears. It only affects page numbers from that point onwards.
+The **`.formatpagenumber {format}`**  function changes how page numbers are displayed, from the page where it appears onward.
+For instance, front matter is commonly numbered with roman numerals.
 
 The format string accepts the same syntax as the one in [numbering](numbering.md):
 
@@ -29,7 +31,7 @@ The format string accepts the same syntax as the one in [numbering](numbering.md
 - `i` for lowercase roman numerals (i, ii, iii, …)
 - `I` for uppercase roman numerals (I, II, III, …)
 
-These changes are reflected in `.currentpage` and page numbers in the [table of contents](table-of-contents.md).
+The new format applies to `.currentpage` and to the page numbers in the [table of contents](table-of-contents.md).
 
 > **Example 1**
 > 
@@ -46,13 +48,13 @@ These changes are reflected in `.currentpage` and page numbers in the [table of 
 > # Third page
 > ```
 > 
-> ![Page number format](media/format@329254998.png)
+> ![Page number format](media/format@800737054.png)
 
 ## Resetting the page number
 
-The **`.resetpagenumber {from?}`**  function allows you to overwrite the current page number at any point in a `paged` or `slides` document.
+The **`.resetpagenumber start:{number}`**  function restarts page numbering from the page where it appears, which gets `number`, or 1 if omitted. The following pages are numbered incrementally from there.
 
-These changes are reflected in `.currentpage` and page numbers in the [table of contents](table-of-contents.md).
+The new numbering applies to `.currentpage` and to the page numbers in the [table of contents](table-of-contents.md).
 
 > **Example 2**
 > 
@@ -69,4 +71,4 @@ These changes are reflected in `.currentpage` and page numbers in the [table of 
 > # Third page
 > ```
 > 
-> ![Page number reset](media/reset@-129663722.png)
+> ![Page number reset](media/reset@341818334.png)

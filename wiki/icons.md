@@ -1,8 +1,8 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Icons
 
-The **`.icon {name}`**  function displays a pixel-perfect icon by its name.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+The **`.icon {name}`**  function displays an icon by its name, inline with the text.
 
 > **Example 1**
 > 
@@ -12,6 +12,6 @@ The **`.icon {name}`**  function displays a pixel-perfect icon by its name.
 > 
 > Quarkdown is on
 
-In HTML rendering, the [Bootstrap Icons](https://icons.getbootstrap.com/#icons) library is used. Refer to the library’s icon list for all available names.
+Icons come from the [Bootstrap Icons](https://icons.getbootstrap.com/#icons) library, which lists all available names. Use the name without the `bi-` prefix.
 
-> No validation is performed at compile time. If an icon name does not exist in the library, it may not be rendered or may be rendered incorrectly.
+> Icon names are not checked during compilation. An unknown name results in an empty or broken icon, without an error.

@@ -1,12 +1,13 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Typing
 
-Quarkdown is **dynamically typed**: every value that may be passed to a function argument is wrapped in a `DynamicValue` object. This object can represent any supported type, and it carries the information needed to convert itself to the expected type when required.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-The dynamic value is then *adapted* or converted to the type expected by the signature of the native function (written in Kotlin, which is strongly typed) at invocation time. If a conversion cannot be made, an error occurs.
+Quarkdown is **dynamically typed**: you never declare the type of a value.
+Instead, each function expects its arguments to be of a certain type, such as a [number](math.md) or a [boolean](boolean.md),
+and Quarkdown converts each argument to the expected type when the function is called.
+If the conversion is not possible, for instance when passing `abc` to a function that expects a number, an error is raised.
 
-This invoke-time adaptation reduces constraints, allowing the same value to be handled differently depending on its context.
+This means that the same value can be used in different ways, depending on the function it is passed to:
 
 > **Example 1**
 > 
@@ -21,15 +22,17 @@ This invoke-time adaptation reduces constraints, allowing the same value to be h
 
 In the previous example:
 
-- `.var`’s signature accepts a `DynamicValue`.
-- `.if` takes a [`Boolean`](boolean.md), so the dynamic `true` value kept in the `myvar` variable is converted to boolean.
-- `.uppercase` takes a `String`, so the `true` value is used as a string.
+- `.var` accepts a value of any type.
+- `.if` expects a [boolean](boolean.md), so the value of `myvar` is read as the boolean `true`.
+- `.uppercase` expects a string, so the same value is read as the text `true`.
 
-See the *Value types* section of this wiki to see all supported types.
+The expected type of each parameter is listed in the function’s [documentation](https://quarkdown.com/docs/quarkdown-stdlib/).
+See the *Value types* section of this wiki for all supported types and how to write them.
 
-## Example: source + result
+## Example: source and result
 
-The following example is a simplified version of a function defined in this wiki, which shows a Quarkdown code snippet and its visual result right below it:
+Markdown content is a type too. The following function, a simplified version of one used throughout this wiki,
+displays a Quarkdown snippet both as code and as its rendered result:
 
 > **Example 2**
 > 
@@ -41,13 +44,13 @@ The following example is a simplified version of a function defined in this wiki
 >     .source
 > 
 > .sourceresult
->     ##! Quarkdown 
+>     ##! Quarkdown
 > 
 >     Quarkdown was born in **.sum {2000} {24}**
 > ```
 > 
 > ```markdown
-> ##! Quarkdown 
+> ##! Quarkdown
 > 
 > Quarkdown was born in **.sum {2000} {24}**
 > ```
@@ -56,7 +59,7 @@ The following example is a simplified version of a function defined in this wiki
 > 
 > Quarkdown was born in **2024**
 
-The previous example shows how versatile Quarkdown values are. In the function declaration, the `.source` argument is retrieved twice:
+The `source` argument is used twice:
 
-- In [`.code`](code.md), which expects a string, so the source is read as-is and inserted in a code block.
-- At the top level: the Quarkdown source is automatically adapted to the context, so it is parsed as rich Markdown content.
+- [`.code`](code.md) expects a string, so the source is displayed as-is, as code.
+- At the end of the function, it is used as content, so it is rendered as Markdown.

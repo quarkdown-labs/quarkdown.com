@@ -1,10 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # File name
 
-The **`.filename {path} {extension?}`**  function returns the file name from a given file path. The optional `extension` boolean parameter controls whether the file extension is included in the result.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-> The `path` parameter can be either a path relative to the main source file’s location or an absolute path. Use a slash (`/`) as the path separator, regardless of the operating system.
+The **`.filename {path}`**  function returns the name of a file, without its directory. Set `extension:{no}` to also remove the extension. The file must exist.
+
+> The `path` parameter can be either absolute or relative to the location of the current file. Use a slash (`/`) as the path separator, regardless of the operating system.
 
 > **Example 1**
 > 

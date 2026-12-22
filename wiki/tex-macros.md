@@ -1,10 +1,10 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # TeX macros
 
-When writing [TeX formulae](tex-formulae.md), you may want to use custom macros.
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-The **`.texmacro {name} {content}`**  function defines a new macro that can be used in equations.
+A macro is a custom TeX command, which saves you from repeating long expressions in [TeX formulae](tex-formulae.md).
+
+The **`.texmacro {name} {content}`**  function defines a macro, which can then be used in any equation of the document. The name includes the leading backslash.
 
 > **Example 1**
 > 
@@ -16,7 +16,7 @@ The **`.texmacro {name} {content}`**  function defines a new macro that can be u
 > 
 > $$\gradient f$$
 
-As with every Quarkdown function, you can use the last argument as a [*block argument*](syntax-of-a-function-call.md#block-vs-inline-function-calls).
+The content can also be written as a [body argument](syntax-of-a-function-call.md#the-body-argument):
 
 > **Example 2**
 > 
@@ -27,7 +27,7 @@ As with every Quarkdown function, you can use the last argument as a [*block arg
 
 ## Parameters
 
-Macros can feature a variable number of parameters, which are referenced inside the macro content as `#1`, `#2`, and so on.
+Macros can accept arguments, which are referenced in the content as `#1`, `#2`, and so on.
 
 > **Example 3**
 > 
@@ -42,7 +42,7 @@ Macros can feature a variable number of parameters, which are referenced inside 
 
 ## Composing
 
-You can define multiple macros and combine them, as you would do in LaTeX:
+As in LaTeX, macros can be combined:
 
 > **Example 4**
 > 
@@ -58,7 +58,7 @@ You can define multiple macros and combine them, as you would do in LaTeX:
 > 
 > $$\highlight{\hello}$$
 
-You can also compose them on top of other macros:
+A macro can also use other macros in its content:
 
 > **Example 5**
 > 

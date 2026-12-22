@@ -1,6 +1,6 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Pipeline - Rendering
+
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
 > Main packages: [`core.rendering`](https://github.com/iamgio/quarkdown/tree/main/quarkdown-core/src/commonMain/kotlin/com/quarkdown/core/rendering)
 > 
@@ -28,7 +28,7 @@ This is **bold** and _italic_ text.
 Output HTML:
 
 ```html
-<h1>Title</h1>
+<h2>Title</h2>
 <p>This is <strong>bold</strong> and <em>italic</em> text.</p>
 <ul>
   <li>Item 1</li>

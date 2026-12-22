@@ -1,16 +1,17 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Stacks
 
-Stack functions are layout functions that arrange a group of elements according to certain layout rules. There are three of them:
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-- **`.row`**
-- **`.column`**
-- **`.grid`**
+Stack functions arrange a group of elements next to each other. There are three of them:
+
+- **`.row`**  places elements horizontally, from left to right.
+- **`.column`**  places elements vertically, from top to bottom.
+- **`.grid`**  places elements in a grid with a fixed number of columns, filling it row by row.
 
 ## Blocks
 
-To understand which elements to handle, stack functions rely on the strict Markdown concept of a block, which is an isolated chunk of the document: a paragraph, a code block, a list, a quote, a figure, or another function call.
+Each element of a stack is a Markdown *block*: a paragraph, a code block, a list, a quote, a figure, or another block function call.
+Blocks are separated by blank lines.
 
 > **Example 1**
 > 
@@ -31,7 +32,7 @@ To understand which elements to handle, stack functions rely on the strict Markd
 
 > **Example 2**
 > 
-> The following example has only one item because A, B, and C are all part of the same paragraph (due to *lazy lines*):
+> Without blank lines, A, B, and C are part of the same paragraph, so the row has only one element:
 > 
 > ```markdown
 > .row gap:{1cm}
@@ -53,25 +54,26 @@ To understand which elements to handle, stack functions rely on the strict Markd
 >     ![](assets/icon.svg)
 > ```
 > 
-> ![](media/icon@891009406.svg)
+> ![](media/icon@1362491462.svg)
 > 
-> ![](media/icon@891009406.svg)
+> ![](media/icon@1362491462.svg)
 
 ## Parameters
 
-All stack functions accept the following optional arguments:
+All stack functions accept the following optional arguments.
+The *main axis* is the direction elements are placed in: horizontal for rows, vertical for columns. The *cross axis* is the other one.
 
 | Parameter | Description | Accepts |
 | --- | --- | --- |
-| `alignment` | Main axis alignment (CSS `justify-content`). | `start`, `center`, `end`, `spacebetween`, `spacearound`, `spaceevenly` |
-| `cross` | Cross axis alignment (CSS `align-items`). | `start`, `center`, `end`, `stretch` |
-| `gap` | Space between items. | [`Size`](sizes.md) |
-| `width` | Width of the stack. | [`Size`](sizes.md) |
-| `height` | Height of the stack. | [`Size`](sizes.md) |
+| `alignment` | How elements are distributed along the main axis. `space*` values spread them out. | `start`, `center`, `end`, `spacebetween`, `spacearound`, `spaceevenly` |
+| `cross` | How elements are aligned along the cross axis. `stretch` makes them fill it. | `start`, `center`, `end`, `stretch` |
+| `gap` | Space between adjacent elements. | [`Size`](sizes.md) |
+| `width` | Width of the stack. If unset, it fits its content. | [`Size`](sizes.md) |
+| `height` | Height of the stack. If unset, it fits its content. | [`Size`](sizes.md) |
 
-The `grid` function requires a `columns` argument, which must be specified as an integer.   
-
-It also provides optional `vgap` and `hgap` parameters that override the `gap` setting, allowing you to control the vertical and horizontal spacing independently.
+`.grid` also requires a `columns` argument, the number of columns.
+Its optional `vgap` and `hgap` parameters set the vertical and horizontal spacing separately, overriding `gap`.
+If the number of elements is not a multiple of `columns`, the last row is partially filled.
 
 > **Example 4**
 > 
@@ -96,7 +98,7 @@ It also provides optional `vgap` and `hgap` parameters that override the `gap` s
 
 ## Styling
 
-Stack functions also accept the [element styling properties](element-styling-properties.md), to style the block as a whole.
+Stack functions also accept the [element styling properties](element-styling-properties.md), to style the stack as a whole.
 
 > **Example 5**
 > 
@@ -117,7 +119,7 @@ Stack functions also accept the [element styling properties](element-styling-pro
 
 ## Composition
 
-You can compose stack functions to create complex layouts:
+You can nest stack functions to create complex layouts:
 
 > **Example 6**
 > 

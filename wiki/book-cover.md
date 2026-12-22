@@ -1,11 +1,13 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Book cover
 
-A common pattern for [paged documents](document-types.md) is a full-bleed cover page, where an image spans the entire first page. This is achieved by combining:
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
 
-- [`.pageformat`](page-format.md) to remove margins on the first page;
+Books and reports often start with a cover page, where an image fills the entire first page. In [`paged` documents](document-types.md), this is achieved by combining:
+
+- [`.pageformat`](page-format.md) with `pages:{..1}` to remove the margins of the first page only;
 - [`.container`](container.md) to hold a full-width image.
+
+The following heading then starts on the second page.
 
 > **Example 1**
 > 
@@ -22,4 +24,4 @@ A common pattern for [paged documents](document-types.md) is a full-bleed cover 
 > ...
 > ```
 > 
-> <img src="media/result@1789581509.png" alt="Book cover" width="500.0px" />
+> <img src="media/result@-2033903731.png" alt="Book cover" width="500.0px" />

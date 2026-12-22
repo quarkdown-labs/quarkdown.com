@@ -1,8 +1,9 @@
-> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
-
 # Syntax of a function call
 
-**Functions** are the key feature of Quarkdown, distinguishing it from other Markdown dialects and many other markup languages. They are loaded from external libraries, either native (e.g., [standard library](https://github.com/iamgio/quarkdown/tree/main/quarkdown-stdlib/src/main/kotlin/com/quarkdown/stdlib)) or defined in a Quarkdown source, and come in different categories:
+> For the complete documentation index, see [llms.txt](https://quarkdown.com/wiki/llms.txt).
+
+**Functions** are the key feature of Quarkdown, distinguishing it from other Markdown dialects and many other markup languages.
+They come from libraries, such as the [standard library](https://github.com/iamgio/quarkdown/tree/main/quarkdown-stdlib/src/commonMain/kotlin/com/quarkdown/stdlib), or are [defined by you](declaring-functions.md), and serve many purposes:
 
 | Category | Examples |
 | --- | --- |
@@ -31,9 +32,10 @@ When called from a Quarkdown source, the function name is preceded by a `.` (dot
 
 ## Positional and named arguments
 
-In the previous snippet, `arg1` and `arg2` refer to the first and second parameter of the function signature respectively. These are called *positional arguments* because their meaning is determined by their position in the call.
+In the previous snippet, `arg1` and `arg2` are passed to the first and second parameter of the function, respectively. These are called *positional arguments*, because their meaning is determined by their position in the call.
 
-An argument can also refer to a parameter by name. These *named arguments* use the syntax `name:{arg}`.
+An argument can also be passed to a parameter by its name. These *named arguments* use the syntax `name:{arg}`.
+Parameter names are listed in each function’s [documentation](https://quarkdown.com/docs/quarkdown-stdlib/).
 
 ```markdown
 .myfunction firstparam:{arg1} secondparam:{arg2}
@@ -51,7 +53,7 @@ An argument can also refer to a parameter by name. These *named arguments* use t
 
 ## Multi-line arguments
 
-Arguments can span over multiple lines. Indentation is optional and arbitrary.
+Arguments can span multiple lines. Indentation inside them is optional and arbitrary.
 
 > **Example 3**
 > 
@@ -112,21 +114,19 @@ Function calls can be nested in arguments, allowing you to compose complex expre
 
 ## Chaining calls
 
-Although Quarkdown exclusively relies on top-level declarations, it exploits some OOP-like syntactic sugar that greatly increases the readability of nested function calls.
-
-Consider the following call:
+Chaining is a shorthand that makes nested function calls much easier to read. Consider the following call:
 
 ```markdown
 .sum {.subtract {.pow {3} {2}} {1}} {2}
 ```
 
-This performs $(3^2 - 1) + 2 = 10$. As simple as it is, it could not be harder to write and read! The following call is totally equivalent:
+This computes $(3^2 - 1) + 2 = 10$. As simple as the operation is, the call is hard to write and read. The following call is equivalent:
 
 ```markdown
 .pow {3} {2}::subtract {1}::sum {2}
 ```
 
-Much better. It now resembles the way we naturally read math.
+Much better: it now reads from left to right, in the order the operations happen.
 
 To understand how chaining works, consider this simpler example (see [*Variables*](variables.md) to learn more about variables):
 
@@ -164,7 +164,7 @@ You can append additional arguments to any function in the chain. Just keep in m
 > 
 > 30
 
-Many core functions are designed to be called in a chain, for example [`None` operations](none.md#examples).
+Many core functions are designed to be called in a chain, for example [`None` operations](none.md#example-operations).
 
 ## Tight function calls
 
@@ -206,7 +206,8 @@ An **inline** function call is preceded and/or followed by other inline content,
 
 ### Block calls
 
-A **block** function call is an isolated one. For context, in Markdown, a *block* is a paragraph, a code snippet, a quote, a list, and so on.
+A **block** function call stands on its own, separated from other content by blank lines, like a paragraph.
+For context, in Markdown, a *block* is a paragraph, a code block, a quote, a list, and so on. Some functions, such as layout ones, only make sense as blocks.
 
 ```markdown
 Paragraph 1
