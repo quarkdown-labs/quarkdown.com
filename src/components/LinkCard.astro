@@ -53,30 +53,30 @@ const hasTrailing = Astro.slots.has('trailing');
         transform: translateX(4px);
       }
     }
-  }
 
-  article {
-    min-width: 0;
-  }
+    article {
+      min-width: 0;
+    }
 
-  h2 {
-    @include prose-heading;
-    font-size: 1.35em;
-    color: $heading;
-    margin: 0 0 0.5em;
-    text-shadow: none;
-    transition: text-shadow 0.2s;
-  }
+    h2 {
+      @include prose-heading;
+      font-size: 1.35em;
+      color: $heading;
+      margin: 0 0 0.5em;
+      text-shadow: none;
+      transition: text-shadow 0.2s;
+    }
 
-  p {
-    margin: 0;
-    line-height: $line-height-text;
-  }
+    p {
+      margin: 0;
+      line-height: $line-height-text;
+    }
 
-  .trailing {
-    flex-shrink: 0;
-    font-size: 1.25rem;
-    color: $text-faint;
-    transition: color 0.2s, transform 0.2s;
+    .trailing {
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      color: $text-faint;
+      transition: color 0.2s, transform 0.2s;
+    }
   }
 </style>
