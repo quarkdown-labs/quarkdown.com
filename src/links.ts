@@ -1,4 +1,6 @@
 const REPO = 'https://github.com/iamgio/quarkdown';
+const STUDIO_FEEDBACK_REPO = 'https://github.com/quarkdown-labs/studio-feedback';
+const VSCODE_REPO = 'https://github.com/quarkdown-labs/quarkdown-vscode';
 /** Where visitors reach Quarkdown by email. */
 export const contactEmail = 'info@quarkdown.com';
 
@@ -38,6 +40,12 @@ export const links = {
   education: '/pricing/education',
   privacy: '/privacy',
   terms: '/terms',
+  feedback: '/feedback',
+  issues: {
+    quarkdown: `${REPO}/issues/new`,
+    studio: `${STUDIO_FEEDBACK_REPO}/issues/new`,
+    vsCode: `${VSCODE_REPO}/issues/new`,
+  },
   studio: STUDIO,
   studioPage: '/studio',
   tryStudio: `${STUDIO}/open`,
@@ -46,6 +54,7 @@ export const links = {
   upgrade: (interval: BillingInterval, currency: Currency) => checkout('pro', interval, currency),
   contact: mailto(),
   productHunt: 'https://www.producthunt.com/products/quarkdown',
+  discord: '/discord',
   discussions: `${REPO}/discussions`,
   sponsor: 'https://github.com/sponsors/iamgio',
   repo: REPO,

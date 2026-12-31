@@ -1,0 +1,82 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+}
+
+const { href, title, description } = Astro.props;
+const hasTrailing = Astro.slots.has('trailing');
+---
+
+<a class="link-card" href={href}>
+  <article>
+    <slot name="eyebrow" />
+    <h2>{title}</h2>
+    <p>{description}</p>
+  </article>
+  {hasTrailing && (
+    <span class="trailing" aria-hidden="true">
+      <slot name="trailing" />
+    </span>
+  )}
+</a>
+
+<style lang="scss">
+  @use '../styles/colors' as *;
+  @use '../styles/typography' as *;
+  @use '../styles/container' as *;
+
+  .link-card {
+    @include styled-container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem 2rem;
+    color: $text;
+    font-family: $font-prose;
+    font-size: $font-size-prose;
+    text-decoration: none;
+    transition: border-color 0.2s;
+
+    &:hover {
+      opacity: 1;
+      border-color: $brand-200;
+
+      h2 {
+        text-shadow: $glow;
+      }
+
+      .trailing {
+        color: $heading;
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  article {
+    min-width: 0;
+  }
+
+  h2 {
+    @include prose-heading;
+    font-size: 1.35em;
+    color: $heading;
+    margin: 0 0 0.5em;
+    text-shadow: none;
+    transition: text-shadow 0.2s;
+  }
+
+  p {
+    margin: 0;
+    line-height: $line-height-text;
+  }
+
+  .trailing {
+    flex-shrink: 0;
+    font-size: 1.25rem;
+    color: $text-faint;
+    transition: color 0.2s, transform 0.2s;
+  }
+</style>

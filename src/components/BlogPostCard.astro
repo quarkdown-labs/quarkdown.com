@@ -1,4 +1,6 @@
 ---
+import LinkCard from './LinkCard.astro';
+
 interface Props {
   slug: string;
   title: string;
@@ -15,56 +17,16 @@ const formattedDate = date.toLocaleDateString('en-US', {
 });
 ---
 
-<a class="card" href={`/blog/${slug}`}>
-  <article>
-    <time class="faint" datetime={date.toISOString()}>{formattedDate}</time>
-    <h2>{title}</h2>
-    <p>{description}</p>
-  </article>
-</a>
+<LinkCard href={`/blog/${slug}`} title={title} description={description}>
+  <time slot="eyebrow" class="faint" datetime={date.toISOString()}>{formattedDate}</time>
+</LinkCard>
 
 <style lang="scss">
-  @use '../styles/colors' as *;
   @use '../styles/typography' as *;
-  @use '../styles/container' as *;
-
-  .card {
-    @include styled-container;
-    display: block;
-    padding: 1.75rem 2rem;
-    color: $text;
-    font-family: $font-prose;
-    font-size: $font-size-prose;
-    text-decoration: none;
-    transition: border-color 0.2s;
-
-    &:hover {
-      border-color: $brand-200;
-
-      h2 {
-        text-shadow: $glow;
-      }
-    }
-  }
 
   time {
     @include overline;
     display: block;
     margin-bottom: 0.5rem;
-  }
-
-  h2 {
-    font-family: $font-prose;
-    font-size: 1.35em;
-    font-weight: 600;
-    letter-spacing: normal;
-    color: $heading;
-    margin: 0 0 0.6em;
-    transition: text-shadow 0.2s;
-  }
-
-  p {
-    margin: 0;
-    line-height: $line-height-text;
   }
 </style>

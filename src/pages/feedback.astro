@@ -1,0 +1,71 @@
+---
+import ProsePage from '../layouts/ProsePage.astro';
+import LinkCard from '../components/LinkCard.astro';
+import Icon from '../components/Icon.astro';
+import { contactEmail, links, mailto } from '../links';
+import { meta } from '../meta';
+
+const studio = `${meta.name} Studio`;
+
+const targets = [
+  {
+    name: meta.name,
+    description: 'Compiler, CLI, language features, standard library, and output formats.',
+    href: links.issues.quarkdown,
+  },
+  {
+    name: studio,
+    description: 'Web editor, live preview, cloud workspace, and billing.',
+    href: links.issues.studio,
+  },
+  {
+    name: 'VS Code extension',
+    description: 'Syntax highlighting, completions, preview, and VS Code integration.',
+    href: links.issues.vsCode,
+  },
+] as const;
+---
+
+<ProsePage
+  title="Send feedback"
+  description={`Report a bug, request a feature, or share feedback on ${meta.name}.`}
+>
+  <Fragment slot="lead">
+    Report a bug, request a feature, or share ideas. Pick the project below to open an issue on GitHub.
+  </Fragment>
+
+  <ul class="targets">
+    {targets.map(target => (
+      <li>
+        <LinkCard href={target.href} title={target.name} description={target.description}>
+          <Icon slot="trailing" name="arrow-right" />
+        </LinkCard>
+      </li>
+    ))}
+  </ul>
+
+  <p class="other-channels faint">
+    Have a question or want to chat? Join the <a href={links.discord}>Discord server</a>,
+    or reach out privately at <a href={mailto()}>{contactEmail}</a>.
+  </p>
+</ProsePage>
+
+<style lang="scss">
+  .targets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    li {
+      margin: 0;
+    }
+  }
+
+  .other-channels {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+</style>
