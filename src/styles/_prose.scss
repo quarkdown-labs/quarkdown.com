@@ -1,3 +1,4 @@
+@use 'sass:string';
 @use 'colors' as *;
 @use 'typography' as *;
 @use 'breakpoints' as *;
@@ -17,10 +18,34 @@
     }
   }
 
-  h2, h3, h4 {
+  h1, h2, h3, h4, h5, h6 {
     @include prose-heading;
     margin-top: 2em;
     margin-bottom: 0.6em;
+  }
+
+  h2, h3, h4, h5, h6 {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      right: calc(100% + 0.5em);
+      font-family: $font-code;
+      font-weight: 400;
+      color: $brand-500;
+      text-shadow: none;
+      user-select: none;
+
+      @include md-down {
+        display: none;
+      }
+    }
+  }
+
+  @for $level from 2 through 6 {
+    h#{$level}::before {
+      content: string.slice('#####', 1, $level - 1);
+    }
   }
 
   ul, ol {
