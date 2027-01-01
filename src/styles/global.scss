@@ -52,7 +52,14 @@ h3 {
 
 code, pre {
   font-family: $font-code;
+}
+
+pre {
   font-size: $font-size-code;
+}
+
+code:not(pre code) {
+  font-size: 0.88em;
 }
 
 pre:has(code) {

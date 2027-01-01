@@ -1,0 +1,136 @@
+---
+title: "Quarkdown 3.0: cleaner projects, smarter tooling, faster pages"
+date: 2027-01-02
+description: Quarkdown 3.0 introduces shared setup files, live editor analysis, context propagation, a revamped docs layout, and 2x faster paged rendering.
+---
+
+import { Image } from 'astro:assets';
+import hyphenationComparison from '../../assets/blog/quarkdown-3-0-hyphenation.png';
+
+Quarkdown 3.0 cuts boilerplate from multi-page projects, adds live code intelligence and error stacktraces to your editor, ships a revamped `docs` layout, and renders `paged` docs faster. It also retires the legacy built-in libraries in favor of native behavior and `@atoms` packages.
+
+## Simpler multi-page projects
+
+### `_setup.qd` works for every doctype
+
+[`_setup.qd`](https://quarkdown.com/wiki/shared-setup) is no longer limited to `docs` projects. Place a `_setup.qd` file at your project root or inside any subdirectory, and every document automatically includes each `_setup.qd` along the path from the root down to its own folder:
+
+```text
+main.qd
+_setup.qd        # applied to every page
+guides/
+  _setup.qd      # applied to pages in guides/ (after root _setup.qd)
+  page-1.qd
+  page-2.qd
+```
+
+### Wrap every page with `.extend {document}`
+
+The new `.document` primitive backs the document root, and `.extend {document}` lets you transform the main document and every subdocument it spawns:
+
+```markdown
+.extend {document}
+    content:
+    .super
+        This is a header at the beginning of every page.
+
+        .content
+
+        This is a footer at the end of every page.
+```
+
+## Live editor analysis and clearer errors
+
+- **Dynamic analysis:** The language server (powering Quarkdown Studio and the VS Code extension) now suggests your own `.function` and `.var` declarations, function parameters inside function bodies, and `.super` inside `.extend`, and shows compilation errors directly in your code.
+- **Smoother completions:** Snippets adapt to inline vs. block context, fixed-value parameters use native choice dropdowns, typing a space triggers parameter suggestions without leaking into prose, and value completions appear immediately after `{` before the closing `}`.
+- **Error stacktraces:** Error boxes and `stderr` now print the call stack with `path:line:column` coordinates.
+
+## Share values down the call stack
+
+[`.provide {key} {value}`](https://quarkdown.com/wiki/context-propagation) attaches a value to the current scope and every function called within it, and `.context {key}` reads the nearest provided value:
+
+```markdown
+.function {plan}
+    name price:
+    .name is **.price .context {currency}::otherwise {USD}**
+
+.function {pricing}
+    currency:
+    .provide {currency} {.currency}
+
+    .column
+        .plan {Starter} {9}
+
+        .plan {Pro} {29}
+
+.pricing {EUR}
+```
+
+<div class="result">
+  <p>Starter is <strong>9 EUR</strong></p>
+  <p>Pro is <strong>29 EUR</strong></p>
+</div>
+
+## Cleaner output and faster `paged` documents
+
+- **Revamped `docs` layout:** `.doctype {docs}` has a redesigned layout and navigation across desktop, tablet, and mobile viewports. See it live on [quarkdown.com/wiki](https://quarkdown.com/wiki).
+- **Faster `paged` rendering:** Pagination for `paged` documents is up to ~2x faster on long documents.
+- **Better line breaking and hyphenation:** Text wrapping and justification are improved across headings, captions, paragraphs, lists, footnotes, and inline code.
+- **Slimmer math fonts:** Math formulas now use a slimmer font weight that matches LaTeX's rendering.
+
+<Image
+  src={hyphenationComparison}
+  alt="Before and after text wrapping and hyphenation"
+  widths={[400, 680, 1360]}
+  sizes="(max-width: 720px) 100vw, 680px"
+/>
+
+## Breaking changes and migration
+
+### Replace `.include {docs}` with `.doctype {docs}`
+
+`.include {docs}` is deprecated and will be removed in v3.1.0. Docs decoration now runs automatically when a project uses `.doctype {docs}`.
+
+In `main.qd`:
+
+```diff
+  .docname {My page}
+  .doclang {English}
+- .include {docs}
++ .doctype {docs}
+```
+
+In subdocuments, remove `.include {docs}`:
+
+```diff
+  .docname {My page}
+- .include {docs}
+```
+
+### Accessing page metadata in `_setup.qd`
+
+`_setup.qd` runs before each page's body expands, so page-specific metadata (such as `.docname` or headings) is not set yet. Wrap any rule in `_setup.qd` that reads page metadata inside `.extend {document}`, which runs after each page expands:
+
+```diff
++ .extend {document}
+      .ifnot {.docname::equals {My Docs}}
+          .htmloptions title:{.docname | My Docs}
+
++     .super
+```
+
+### Migrate `paper` and `latex-siunitx` to `@atoms`
+
+The built-in `paper` and `latex-siunitx` libraries have been replaced by official [`@atoms`](/blog/quarkdown-2-7) packages. They will be completely removed in v3.1.0.
+
+```diff
+-.include {paper}
++.include {@atoms/simple-paper-blocks:1.0.0}
+```
+
+```diff
+- .include {latex-siunitx}
++ .include {@atoms/siunitx:1.0.0}
+```
+
+[Get Quarkdown](/#install), or read the full [release notes](https://github.com/iamgio/quarkdown/releases/tag/v3.0.0).
