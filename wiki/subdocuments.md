@@ -38,7 +38,7 @@ Unlike the link syntax, the function accepts paths computed by other functions. 
     .subdocument {.path} label:{.path::filename}
 ```
 
-<img src="media/list-files@-1077054745.png" alt="List files" width="400.0px" />
+<img src="media/list-files@1927786450.png" alt="List files" width="400.0px" />
 
 Each subdocument is compiled only once, no matter how many times it is linked, so subdocuments can link to each other freely.
 
@@ -111,7 +111,7 @@ Whereas `main.qd` can reference `images/image.png`, `introduction.qd` should ref
 
 The **`.subdocumentgraph`** function displays a diagram of all subdocuments, with arrows showing which ones link to which:
 
-<img src="media/graph@-1518434491.png" alt="Graph" width="700.0px" />
+<img src="media/graph@1486406704.png" alt="Graph" width="700.0px" />
 
 ## Output
 

@@ -22,7 +22,7 @@ If no element has the given ID, `[???]` is displayed.
 > ## Getting started {#getting-started}
 > ```
 > 
-> ![Sections](media/section-reference@1006631027.png)
+> ![Sections](media/section-reference@-283495074.png)
 
 > In HTML output, the ID of a heading is also its anchor, so you can link to it via `[text](#getting-started)`.
 
@@ -36,7 +36,7 @@ If no element has the given ID, `[???]` is displayed.
 > ![Logo](icon.svg "The Quarkdown icon") {#logo}
 > ```
 > 
-> ![Figures](media/figure-reference@-1362932470.png)
+> ![Figures](media/figure-reference@1641908725.png)
 
 ### Tables
 
@@ -53,7 +53,7 @@ If no element has the given ID, `[???]` is displayed.
 > {#data}
 > ```
 > 
-> ![Tables](media/table-reference@1027999146.png)
+> ![Tables](media/table-reference@-262126955.png)
 
 > **Example 4**
 > 
@@ -78,7 +78,7 @@ If no element has the given ID, `[???]` is displayed.
 > $ E = mc^2 $ {#energy}
 > ```
 > 
-> ![Equations](media/equation-reference@1602196706.png)
+> ![Equations](media/equation-reference@312070605.png)
 
 > **Example 6**
 > 
@@ -106,7 +106,7 @@ If no element has the given ID, `[???]` is displayed.
 > ```
 > ````
 > 
-> ![Code blocks](media/codeblock-reference@-372368904.png)
+> ![Code blocks](media/codeblock-reference@-1662495005.png)
 
 > **Example 8**
 > 
@@ -134,4 +134,4 @@ If no element has the given ID, `[???]` is displayed.
 >     **Example .number:** this is a custom numbered element.
 > ```
 > 
-> ![Custom numbered elements](media/numbered-reference@2113859334.png)
+> ![Custom numbered elements](media/numbered-reference@823733233.png)

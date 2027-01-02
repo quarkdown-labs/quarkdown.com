@@ -20,7 +20,7 @@ Combined with [page margin content](page-margin-content.md), it displays the cur
 >     .loremipsum
 > ```
 > 
-> ![Persistent heading](media/result@-244568073.png)
+> ![Persistent heading](media/result@-1534694174.png)
 
 A heading of a lower depth clears the last heading of a higher depth, so that a section name of a previous chapter does not carry over to the next chapter.
 
@@ -50,4 +50,4 @@ A heading of a lower depth clears the last heading of a higher depth, so that a 
 >     .loremipsum
 > ```
 > 
-> ![Reset](media/reset@372475583.png)
+> ![Reset](media/reset@-917650518.png)

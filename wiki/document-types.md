@@ -24,7 +24,7 @@ The document consists of three main elements:
 - A central content area
 - Two side margin areas
 
-<img src="media/plain@-564967078.png" alt="Plain" width="1000.0px" />
+<img src="media/plain@-1855093179.png" alt="Plain" width="1000.0px" />
 
 ### Margin content
 
@@ -42,7 +42,7 @@ When you export to PDF, the output artifact contains a single page that fits the
 
 A paged document follows a traditional layout, with content divided into pages. A new page starts when the content overflows the current one, or where you insert a [page break](page-break.md).
 
-<img src="media/paged@167784015.png" alt="Paged" width="1000.0px" />
+<img src="media/paged@-1122342086.png" alt="Paged" width="1000.0px" />
 
 ### Margin content
 
@@ -56,7 +56,7 @@ A paged document follows a traditional layout, with content divided into pages. 
 
 A slides document is a presentation, displaying content one slide at a time. Unless the layout [theme](themes.md) says otherwise, slides center their content horizontally. A new slide starts only where you insert a [page break](page-break.md); content that does not fit is not moved to a new slide.
 
-<img src="media/slides@-771584292.png" alt="Slides" width="1000.0px" />
+<img src="media/slides@-2061710393.png" alt="Slides" width="1000.0px" />
 
 ### Margin content
 

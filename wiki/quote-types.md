@@ -25,10 +25,10 @@ For compatibility with GitHub, the `[!NOTE]`, `[!TIP]`, `[!WARNING]`, and `[!IMP
 
 If the document language is set via [`.doclang`](document-metadata.md) and supported, the label is displayed in that language, styled according to the layout theme.
 
-<img src="media/minimal-theme@-1291013168.png" alt="Minimal theme" width="550.0px" />
+<img src="media/minimal-theme@1713828027.png" alt="Minimal theme" width="550.0px" />
 Localized prefix in the ‘minimal’ layout theme
 
-<img src="media/latex-theme@2113728831.png" alt="Latex theme" width="650.0px" />
+<img src="media/latex-theme@823602730.png" alt="Latex theme" width="650.0px" />
 Localized prefix in the ‘latex’ layout theme
 
 > [Boxes](box.md) are an alternative way to display alerts, with a title and more customization options.

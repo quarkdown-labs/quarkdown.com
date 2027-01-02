@@ -13,8 +13,8 @@ The **`.landscape`** function rotates content by 90 degrees, displaying it in la
     Content
 ```
 
-<img src="media/landscape@-1340830381.png" alt="Landscape" width="700.0px" />
+<img src="media/landscape@1664010814.png" alt="Landscape" width="700.0px" />
 
 For comparison, the same content in portrait orientation is squeezed and harder to read:
 
-<img src="media/portrait@1847055225.png" alt="Portrait" width="700.0px" />
+<img src="media/portrait@556929124.png" alt="Portrait" width="700.0px" />

@@ -11,7 +11,7 @@ Content flows from the bottom of one column to the top of the next.
 > .pageformat columns:{2}
 > ```
 > 
-> ![Example](media/two-columns@-1477509364.png)
+> ![Example](media/two-columns@1527331831.png)
 
 ## Full-span content
 
@@ -25,4 +25,4 @@ To make other content span across all columns, such as a wide image or table, wr
 >     ![Image](robinson-crusoe.jpg)
 > ```
 > 
-> ![Full-span example](media/fullspan@1576198849.png)
+> ![Full-span example](media/fullspan@286072748.png)

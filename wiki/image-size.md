@@ -20,7 +20,7 @@ Base Markdown has no way to set the size of an image without resorting to HTML. 
 > !(300 100)[Alt](image.png)
 > ```
 > 
-> <img src="media/sky@-686504273.jpg" alt="Icon" width="300.0px" height="100.0px" />
+> <img src="media/sky@-1976630374.jpg" alt="Icon" width="300.0px" height="100.0px" />
 
 In addition to pixels, whose unit can be omitted, any other [size](sizes.md) unit is supported. When using units, separate width and height with `*` or a space instead of `x`, which would be ambiguous.
 

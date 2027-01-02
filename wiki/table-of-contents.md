@@ -45,7 +45,7 @@ The function accepts the following optional parameters:
 > ...
 > ```
 > 
-> <img src="media/basic@1534834838.png" alt="Table of contents" width="550.0px" />
+> <img src="media/basic@244708737.png" alt="Table of contents" width="550.0px" />
 
 ## Behavior by document type
 
@@ -60,7 +60,7 @@ The table of contents can be placed anywhere, and lists all headings, including 
 
 > **Example 2**
 > 
-> <img src="media/minimal-theme@1323592839.png" alt="Table of contents with minimal theme" width="550.0px" />
+> <img src="media/minimal-theme@33466738.png" alt="Table of contents with minimal theme" width="550.0px" />
 > ‘minimal’ theme
 
 ## Ignoring specific headings
@@ -100,7 +100,7 @@ The `focus` parameter highlights the entry with the given text, and de-emphasize
 > .tableofcontents maxdepth:{2} focus:{A.B}
 > ```
 > 
-> <img src="media/focused@-262434259.png" alt="Table of contents with focus" width="550.0px" />
+> <img src="media/focused@-1552560360.png" alt="Table of contents with focus" width="550.0px" />
 
 This feature is particularly useful in presentations, where you might want to show a mini table of contents at the beginning of each chapter to orient your audience.
 

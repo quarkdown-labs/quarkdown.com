@@ -92,9 +92,9 @@ To turn off numbering for all kinds that are not specified, pass `merge:{no}`:
 > ## Title   <!--  2.A  -->
 > ```
 > 
-> <img src="media/headings-latex@2077849552.png" alt="Latex theme numbering" width="550.0px" />
+> <img src="media/headings-latex@787723451.png" alt="Latex theme numbering" width="550.0px" />
 > 
-> <img src="media/toc-latex@1609337775.png" alt="Latex theme table of contents" width="550.0px" />
+> <img src="media/toc-latex@319211674.png" alt="Latex theme table of contents" width="550.0px" />
 
 ### Excluding headings from numbering
 
@@ -129,7 +129,7 @@ To prevent a heading from being numbered, you can either:
 > ```
 > ````
 > 
-> <img src="media/figures-nested-format@-1012018195.png" alt="Figure numbering with format 1.1" width="600.0px" />
+> <img src="media/figures-nested-format@1992823000.png" alt="Figure numbering with format 1.1" width="600.0px" />
 
 ## Tables
 
@@ -166,7 +166,7 @@ To prevent a heading from being numbered, you can either:
 > | **Joe**   | 32  | Sushi         |
 > ```
 > 
-> <img src="media/tables@951581761.png" alt="Table numbering" width="600.0px" />
+> <img src="media/tables@-338544340.png" alt="Table numbering" width="600.0px" />
 
 ## Equations
 
@@ -183,7 +183,7 @@ To prevent a heading from being numbered, you can either:
 > $ F = ma $ {#force}
 > ```
 > 
-> <img src="media/equations@-629230827.png" alt="Equation numbering" width="600.0px" />
+> <img src="media/equations@-1919356928.png" alt="Equation numbering" width="600.0px" />
 
 To number an equation without referencing it anywhere, use `_` as its ID:
 
@@ -215,7 +215,7 @@ To number an equation without referencing it anywhere, use `_` as its ID:
 > ```
 > ````
 > 
-> <img src="media/equations@-629230827.png" alt="Code blocks" width="600.0px" />
+> <img src="media/equations@-1919356928.png" alt="Code blocks" width="600.0px" />
 
 ## Footnotes
 
@@ -232,7 +232,7 @@ If not specified, footnotes are numbered with `1` (decimal).
 > Here is a footnote reference[^: First], and another one[^: Second].
 > ```
 > 
-> ![Footnote numbering](media/footnotes-roman@-631241671.png)
+> ![Footnote numbering](media/footnotes-roman@-1921367772.png)
 
 ## Custom numbered elements
 
@@ -285,7 +285,7 @@ Full example:
 >     **Hi!** Here we have the number **.number**
 > ```
 > 
-> <img src="media/custom-numbered@-152135912.png" alt="Custom numbering" width="600.0px" />
+> <img src="media/custom-numbered@-1442262013.png" alt="Custom numbering" width="600.0px" />
 
 ## Localization
 

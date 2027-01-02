@@ -48,7 +48,7 @@ The new format applies to `.currentpage` and to the page numbers in the [table o
 > # Third page
 > ```
 > 
-> ![Page number format](media/format@800737054.png)
+> ![Page number format](media/format@-489389047.png)
 
 ## Resetting the page number
 
@@ -71,4 +71,4 @@ The new numbering applies to `.currentpage` and to the page numbers in the [tabl
 > # Third page
 > ```
 > 
-> ![Page number reset](media/reset@341818334.png)
+> ![Page number reset](media/reset@-948307767.png)

@@ -11,7 +11,7 @@ The **`.speakernote`** function adds a note to the current slide. The note can c
   This is a **speaker note** for the current slide.
 ```
 
-<img src="media/speaker-view@1826289516.png" alt="image" width="1000.0px" />
+<img src="media/speaker-view@536163415.png" alt="image" width="1000.0px" />
 
 Notes are displayed only in the **speaker view**, a separate window that you open by pressing **`S`** during the presentation.
 
@@ -23,10 +23,10 @@ Notes can also be displayed on the slides themselves, including in PDF output, v
 
 - HTML:
 
-  <img src="media/notes-html@1909561832.png" alt="Notes in regular presentation" width="1000.0px" />
+  <img src="media/notes-html@619435731.png" alt="Notes in regular presentation" width="1000.0px" />
 
 - 
 
 - PDF:
 
-  <img src="media/notes-pdf@-1554903971.png" alt="Notes in PDF" width="1000.0px" />
+  <img src="media/notes-pdf@1449937224.png" alt="Notes in PDF" width="1000.0px" />

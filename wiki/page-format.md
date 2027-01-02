@@ -32,7 +32,7 @@ In `plain` and `docs` documents, which have no pages, some properties apply to t
 
 Each page consists of a *content area* in which the main content is displayed, and a *margin area*, a blank outline that may host [page margin content](page-margin-content.md) such as [page counters](page-counter.md).
 
-<img src="media/content-area@280916545.png" alt="Content area" width="400.0px" />
+<img src="media/content-area@-1009209556.png" alt="Content area" width="400.0px" />
 
 ### Margins
 
@@ -44,7 +44,7 @@ The `margin` parameter affects the size of the margin area, reducing the surface
 > .pageformat margin:{4cm}
 > ```
 > 
-> <img src="media/margins@1787216379.png" alt="Margins" width="500.0px" />
+> <img src="media/margins@497090278.png" alt="Margins" width="500.0px" />
 
 ### Borders
 
@@ -59,7 +59,7 @@ The `bordertop`, `borderright`, `borderbottom`, `borderleft`, and `bordercolor` 
 > .pageformat bordertop:{1px} borderbottom:{4px}
 > ```
 > 
-> <img src="media/borders@-1314039303.png" alt="image" width="500.0px" />
+> <img src="media/borders@1690801892.png" alt="image" width="500.0px" />
 
 ## Scoped formatting
 
@@ -79,7 +79,7 @@ In `slides` documents, `right` matches odd slides and `left` matches even slides
 > .pageformat side:{right} margin:{2cm 1cm 2cm 3cm}
 > ```
 > 
-> ![Per-side formatting](media/sides@937419428.png)
+> ![Per-side formatting](media/sides@-352706673.png)
 
 ### Per-range formatting
 

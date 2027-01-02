@@ -75,7 +75,7 @@ The optional `caption` argument adds a caption to the diagram, which is then [nu
 >         E --> F
 > ```
 > 
-> ![Diagram with caption](media/with-caption@-314278596.png)
+> ![Diagram with caption](media/with-caption@-1604404697.png)
 
 > **Example 4**
 > 
@@ -92,4 +92,4 @@ The optional `caption` argument adds a caption to the diagram, which is then [nu
 >         E --> F
 > ```
 > 
-> ![Diagram with empty caption](media/numbered@-1355993581.png)
+> ![Diagram with empty caption](media/numbered@1648847614.png)

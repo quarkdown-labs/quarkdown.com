@@ -6,7 +6,7 @@ The **`.pagemargin`** function displays content on each page, in a fixed positio
 
 - In `paged` documents, each page has dedicated margin areas:
 
-  <img src="media/margin-areas@-2132424098.png" alt="Paged margin areas" height="600.0px" />
+  <img src="media/margin-areas@872417097.png" alt="Paged margin areas" height="600.0px" />
 
   > Credits: [Paged.js](https://pagedjs.org/documentation/7-generated-content-in-margin-boxes/#margin-boxes-of-a-page)
 
@@ -36,7 +36,7 @@ The function accepts a `position` and a body argument `content`:
 >     **This** is a margin content.
 > ```
 > 
-> ![Fixed positions](media/fixed-positions@-1167791316.png)
+> ![Fixed positions](media/fixed-positions@1837049879.png)
 
 ## Scoped margins
 
@@ -58,7 +58,7 @@ In `paged` and `slides` documents, margin content appears from the page where it
 > ## Third page
 > ```
 > 
-> ![Scoped page margins](media/scoped-margins@1377500765.png)
+> ![Scoped page margins](media/scoped-margins@87374664.png)
 
 Declaring margin content again for the same position replaces it from that point onward.
 
@@ -73,7 +73,7 @@ Declaring margin content again for the same position replaces it from that point
 >     From third page
 > ```
 > 
-> ![Scoped page margins](media/scoped-overwrite@1544361687.png)
+> ![Scoped page margins](media/scoped-overwrite@254235586.png)
 
 ## Mirror positions
 
@@ -88,7 +88,7 @@ Mirror positions are marked in italics in the table above. `outside` refers to t
 >     **This** is a margin content.
 > ```
 > 
-> ![Mirror positions](media/mirror-positions@-1351042487.png)
+> ![Mirror positions](media/mirror-positions@1653798708.png)
 
 ## Footer
 
@@ -109,7 +109,7 @@ The **`.footer`** function is a shorthand for `.pagemargin {bottomcenter}`.
 >     [GitHub](https://github.com/iamgio/quarkdown)
 > ```
 > 
-> ![Page footer](media/footer@-778430230.png)
+> ![Page footer](media/footer@-2068556331.png)
 
 ## Page counter
 

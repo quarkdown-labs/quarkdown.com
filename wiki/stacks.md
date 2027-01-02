@@ -54,9 +54,9 @@ Blocks are separated by blank lines.
 >     ![](assets/icon.svg)
 > ```
 > 
-> ![](media/icon@1362491462.svg)
+> ![](media/icon@72365361.svg)
 > 
-> ![](media/icon@1362491462.svg)
+> ![](media/icon@72365361.svg)
 
 ## Parameters
 

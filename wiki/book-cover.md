@@ -24,4 +24,4 @@ The following heading then starts on the second page.
 > ...
 > ```
 > 
-> <img src="media/result@-2033903731.png" alt="Book cover" width="500.0px" />
+> <img src="media/result@970937464.png" alt="Book cover" width="500.0px" />

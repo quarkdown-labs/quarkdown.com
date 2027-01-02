@@ -18,4 +18,4 @@ When you compile a source file, Quarkdown transforms it into an output, such as 
 
 > *This section aims to be a simplification of what is explained in the author’s Bachelor’s thesis: [Quarkdown – Typesetting versatile di documenti articolati](https://amslaurea.unibo.it/id/eprint/33690/1/garofalo_giorgio_tesi.pdf) (Italian), in which Quarkdown’s architecture is thoroughly explained and documented. The thesis is updated to September 2024, while this section is going to be kept up to date.*
 > 
-> <img src="media/thesis-cover@-708579997.png" alt="Dissertation" height="500.0px" />
+> <img src="media/thesis-cover@-1998706098.png" alt="Dissertation" height="500.0px" />

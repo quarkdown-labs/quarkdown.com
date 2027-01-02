@@ -57,8 +57,6 @@ body.quarkdown.quarkdown-plain > aside:last-child {
   body.quarkdown.quarkdown-plain > aside:first-child {
     display: none;
   }
-}
-@media screen and (max-width: 800px), print, pagedjs-ignore {
   body.quarkdown.quarkdown-plain > aside:last-child {
     --aside-inner-margin: 0;
     max-width: none;
@@ -193,7 +191,7 @@ body.quarkdown.quarkdown-docs > .content-wrapper > aside:last-child {
     gap: 8px;
   }
   body.quarkdown.quarkdown-docs > header > aside:first-child,
-body.quarkdown.quarkdown-docs > header > aside:last-child {
+  body.quarkdown.quarkdown-docs > header > aside:last-child {
     width: auto;
     padding: 0;
   }
@@ -446,6 +444,7 @@ body.quarkdown.quarkdown-paged .pagedjs_area {
   color: var(--qd-heading-color);
   margin: var(--qd-heading-margin);
   text-transform: none !important;
+  text-wrap: balance;
   font-family: var(--qd-heading-custom-font, var(--qd-heading-localized-font, var(--qd-heading-font, var(--qd-main-custom-font, var(--qd-main-localized-font, var(--qd-main-font, serif))), var(--qd-main-localized-font, var(--qd-main-font, serif)), var(--qd-main-font, serif), serif))), var(--qd-heading-localized-font, var(--qd-heading-font, var(--qd-main-custom-font, var(--qd-main-localized-font, var(--qd-main-font, serif))), var(--qd-main-localized-font, var(--qd-main-font, serif)), var(--qd-main-font, serif), serif)), var(--qd-heading-font, var(--qd-main-custom-font, var(--qd-main-localized-font, var(--qd-main-font, serif))), var(--qd-main-localized-font, var(--qd-main-font, serif)), var(--qd-main-font, serif), serif), var(--qd-main-custom-font, var(--qd-main-localized-font, var(--qd-main-font, serif))), var(--qd-main-localized-font, var(--qd-main-font, serif)), var(--qd-main-font, serif), serif;
 }
 .quarkdown div.marker {
@@ -468,12 +467,18 @@ h1.allow-break-after, h2.allow-break-after, h3.allow-break-after, h4.allow-break
 .quarkdown.quarkdown p {
   text-indent: var(--qd-paragraph-text-indent);
 }
-.quarkdown.quarkdown:not(.quarkdown-slides) p {
+.quarkdown.quarkdown:not(.quarkdown-slides) p, .quarkdown.quarkdown:not(.quarkdown-slides) li:not(nav li), .quarkdown.quarkdown:not(.quarkdown-slides) caption, .quarkdown.quarkdown:not(.quarkdown-slides) figcaption, .quarkdown.quarkdown:not(.quarkdown-slides) .footnote-definition {
   hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+}
+.quarkdown.quarkdown p, .quarkdown.quarkdown li:not(nav li), .quarkdown.quarkdown .footnote-definition {
+  text-wrap: pretty;
 }
 .quarkdown.quarkdown p, .quarkdown.quarkdown li, .quarkdown.quarkdown td, .quarkdown.quarkdown caption, .quarkdown.quarkdown figcaption, .quarkdown.quarkdown .footnote-definition {
   line-height: var(--qd-line-height);
   letter-spacing: var(--qd-letter-spacing);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures contextual;
 }
 
 p + p:not(.stack > p):not(.page-margin-content > p),
@@ -582,6 +587,7 @@ details > summary + p,
   --caption-margin: var(--qd-caption-margin);
   font-size: var(--qd-caption-font-size);
   font-style: var(--qd-caption-font-style);
+  text-wrap: balance;
 }
 .quarkdown figure > figcaption.caption-top,
 .quarkdown table:not(pre table) > caption.caption-top {
@@ -605,7 +611,7 @@ details > summary + p,
 
 @media screen and (max-width: 800px), pagedjs-ignore {
   :is(.quarkdown-plain, .quarkdown-docs) figure > figcaption,
-:is(.quarkdown-plain, .quarkdown-docs) table:not(pre table) > caption {
+  :is(.quarkdown-plain, .quarkdown-docs) table:not(pre table) > caption {
     font-size: var(--qd-sm-caption-font-size);
   }
 }
@@ -613,6 +619,7 @@ details > summary + p,
 .quarkdown code {
   font-family: var(--qd-code-custom-font, var(--qd-code-localized-font, var(--qd-code-font, monospace))), var(--qd-code-localized-font, var(--qd-code-font, monospace)), var(--qd-code-font, monospace), monospace;
   text-align: start;
+  hyphens: none;
 }
 .quarkdown code:not(pre code) {
   font-size: var(--qd-code-span-font-size);
@@ -686,7 +693,7 @@ details > summary + p,
 .quarkdown .code-callouts .code-callout-marker {
   margin-right: 0.5em;
 }
-.quarkdown :is(pre, figure):has(code[data-callouts]) {
+.quarkdown :is(pre, figure).has-code-callouts {
   margin-bottom: 0;
 }
 .quarkdown .hljs-copy-wrapper .hljs-copy-container {
@@ -1396,15 +1403,12 @@ details > summary + p,
   width: calc(var(--pagedjs-height-right) - var(--pagedjs-margin-top) - var(--pagedjs-margin-bottom) - 60px) !important;
 }
 
-:root:has(> body.quarkdown-paged) {
+body.quarkdown-paged {
   color-scheme: light;
-}
-
-body.quarkdown-paged:not(:has(.pagedjs_page)) {
-  opacity: 0;
 }
 @media screen, pagedjs-ignore {
   body.quarkdown-paged {
+    opacity: 0;
     background-color: lightgray;
   }
   body.quarkdown-paged .pagedjs_page {
@@ -1937,11 +1941,11 @@ html.reveal-print {
     border: none;
   }
   .quarkdown-docs .search-wrapper,
-.quarkdown-docs #docs-nav-toggle,
-.quarkdown-docs .mobile-toc,
-.quarkdown-docs .docs-nav-backdrop,
-.quarkdown-docs .heading-anchor,
-.quarkdown-docs #sibling-pages-button-area {
+  .quarkdown-docs #docs-nav-toggle,
+  .quarkdown-docs .mobile-toc,
+  .quarkdown-docs .docs-nav-backdrop,
+  .quarkdown-docs .heading-anchor,
+  .quarkdown-docs #sibling-pages-button-area {
     display: none !important;
   }
 }
@@ -2016,7 +2020,7 @@ html.reveal-print {
     border-color: var(--qd-docs-separator-border-color);
   }
   .quarkdown .search-wrapper .search-field .search-placeholder,
-.quarkdown .search-wrapper .search-field .search-shortcut {
+  .quarkdown .search-wrapper .search-field .search-shortcut {
     display: none;
   }
 }

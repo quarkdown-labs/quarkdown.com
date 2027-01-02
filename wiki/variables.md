@@ -97,7 +97,6 @@ To recompute a value each time it is used, [declare a function](declaring-functi
 ## Scope
 
 A variable defined inside the body of [`.foreach`](loops.md), [`.if`](conditional-statements.md), or a [function](declaring-functions.md) is only available inside it.
-Other bodies, such as the one of [`.container`](container.md), do not limit scope: a variable defined there is still available after it.
-Changing the value of a variable defined outside, instead, updates it everywhere.
 
-For a temporary name that only exists within a block, see the [`.let`](let.md) function.
+- For a temporary name that only exists within a block, see the [`.let`](let.md) function.
+- To share values down the call stack with nested functions without making them global, see [context propagation](context-propagation.md).

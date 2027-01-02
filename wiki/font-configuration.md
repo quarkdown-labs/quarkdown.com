@@ -52,4 +52,4 @@ In the following example, Latin text uses *Corinthia*, which does not support Ch
 > .font {GoogleFonts:Corinthia}
 > ```
 > 
-> ![Multi-language fonts](media/multi-language@243220803.png)
+> ![Multi-language fonts](media/multi-language@-1046905298.png)

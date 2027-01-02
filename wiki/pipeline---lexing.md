@@ -23,7 +23,7 @@ Markdown recognizes two macro-categories of tokens: **block** tokens and **inlin
   - of multiple items
   ```
 
-  <img src="media/blocks-diagram@-1858143244.svg" alt="Blocks" width="500.0px" />
+  <img src="media/blocks-diagram@1146697951.svg" alt="Blocks" width="500.0px" />
 
 - 
 

@@ -15,9 +15,9 @@ The only supported shape is `circle`.
 >     ![Sky](assets/sky.jpg)
 > ```
 > 
-> ![Sky](media/sky@-686504273.jpg)
+> ![Sky](media/sky@-1976630374.jpg)
 > 
-> ![Sky](media/sky@-686504273.jpg)
+> ![Sky](media/sky@-1976630374.jpg)
 
 ## Figures
 
@@ -32,10 +32,10 @@ When clipping a [figure](figure.md), only the content is affected, leaving the c
 >     ![Sky](assets/sky.jpg "A blue sky.")
 > ```
 > 
-> ![Sky](media/sky@-686504273.jpg "A blue sky.")
+> ![Sky](media/sky@-1976630374.jpg "A blue sky.")
 > A blue sky.
 > 
-> ![Sky](media/sky@-686504273.jpg "A blue sky.")
+> ![Sky](media/sky@-1976630374.jpg "A blue sky.")
 > A blue sky.
 
 ## General content

@@ -15,7 +15,7 @@ The compact `[^label: definition]` syntax defines a footnote right where it is r
 > and another one[^second: This is another definition.].
 > ```
 > 
-> ![Footnote](media/basic@63427604.png)
+> ![Footnote](media/basic@-1226698497.png)
 
 The label can be used to reference the same footnote again elsewhere:
 
@@ -26,7 +26,7 @@ The label can be used to reference the same footnote again elsewhere:
 > and another one[^first].
 > ```
 > 
-> ![Footnote multi-reference](media/multi-reference@2052170987.png)
+> ![Footnote multi-reference](media/multi-reference@762044886.png)
 
 Definitions can include inline formatting.
 
@@ -36,7 +36,7 @@ Definitions can include inline formatting.
 > This is a footnote reference[^first: This is the **definition**.]
 > ```
 > 
-> ![Footnote formatting](media/formatted@1335277510.png)
+> ![Footnote formatting](media/formatted@45151409.png)
 
 ### Anonymous footnotes
 
@@ -113,7 +113,7 @@ Footnotes are numbered by default with decimal numbers, starting from 1. To appl
 >     - footnotes: i
 > ```
 > 
-> ![Footnote Roman numbering](media/roman-numbering@-1747306567.png)
+> ![Footnote Roman numbering](media/roman-numbering@1257534628.png)
 
 Footnotes are numbered incrementally across the whole document, or [subdocument](subdocuments.md). Restarting the numbering on each page is not supported yet.
 

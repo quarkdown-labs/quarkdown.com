@@ -41,7 +41,7 @@ Each parameter is optional and accepts `top` or `bottom`. Captions are at the bo
 > "Survey results."
 > ```
 > 
-> ![Default: bottom](media/bottom@-2025363364.png)
+> ![Default: bottom](media/bottom@979477831.png)
 
 > **Example 2**
 > 
@@ -49,7 +49,7 @@ Each parameter is optional and accepts `top` or `bottom`. Captions are at the bo
 > .captionposition {top}
 > ```
 > 
-> ![Default: top](media/top@830046438.png)
+> ![Default: top](media/top@-460079663.png)
 
 > **Example 3**
 > 
@@ -57,6 +57,6 @@ Each parameter is optional and accepts `top` or `bottom`. Captions are at the bo
 > .captionposition {bottom} tables:{top}
 > ```
 > 
-> ![Default: bottom, tables: top](media/bottom-tables-top@608810540.png)
+> ![Default: bottom, tables: top](media/bottom-tables-top@-681315561.png)
 
 > Photo credits: [Pixabay](https://www.pexels.com/photo/blue-skies-53594/)

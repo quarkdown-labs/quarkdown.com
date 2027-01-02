@@ -18,7 +18,7 @@ To make a heading decorative, append `!` to its `#` signs: `#!`, `##!`, `###!`, 
 > ```
 > ````
 > 
-> ![Decorative heading](media/decorative-heading@-1465650575.png)
+> ![Decorative heading](media/decorative-heading@1539190620.png)
 
 > A decorative heading is equivalent to the following [`.heading`](headings.md) call, which also lets you choose each behavior separately:
 > 
