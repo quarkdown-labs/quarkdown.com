@@ -63,6 +63,9 @@ $dokka.location:com.quarkdown.stdlib/Ecosystem/includeall/#com.quarkdown.core.co
 $dokka.location:com.quarkdown.stdlib/Ecosystem/subdocument/#kotlin.String#com.quarkdown.core.ast.InlineMarkdownContent?#kotlin.String?/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Ecosystem/subdocument.html
 $dokka.location:com.quarkdown.stdlib/Emoji/allemojis/#/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Emoji/allemojis.html
 $dokka.location:com.quarkdown.stdlib/Emoji/emoji/#kotlin.String/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Emoji/emoji.html
+$dokka.location:com.quarkdown.stdlib/Encoding/decode/#kotlin.String#com.quarkdown.stdlib.EncodingFormat/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Encoding/decode.html
+$dokka.location:com.quarkdown.stdlib/Encoding/encode/#kotlin.String#com.quarkdown.stdlib.EncodingFormat/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Encoding/encode.html
+$dokka.location:com.quarkdown.stdlib/Flow/context/#com.quarkdown.core.context.Context#kotlin.String/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Flow/context.html
 $dokka.location:com.quarkdown.stdlib/Flow/extend/#com.quarkdown.core.context.MutableContext#kotlin.String#com.quarkdown.core.function.value.data.Lambda?#com.quarkdown.core.function.value.data.Lambda/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Flow/extend.html
 $dokka.location:com.quarkdown.stdlib/Flow/foreach/#kotlin.collections.Iterable[com.quarkdown.core.function.value.Value[*]]#com.quarkdown.core.function.value.data.Lambda/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Flow/foreach.html
 $dokka.location:com.quarkdown.stdlib/Flow/function/#com.quarkdown.core.context.MutableContext#kotlin.String#com.quarkdown.core.function.value.data.Lambda/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Flow/function.html
@@ -71,6 +74,7 @@ $dokka.location:com.quarkdown.stdlib/Flow/ifnot/#kotlin.Boolean?#com.quarkdown.c
 $dokka.location:com.quarkdown.stdlib/Flow/join/#com.quarkdown.core.context.Context#kotlin.collections.Iterable[com.quarkdown.core.function.value.OutputValue[*]]#com.quarkdown.core.ast.InlineMarkdownContent#com.quarkdown.core.function.value.data.Lambda?#com.quarkdown.core.ast.InlineMarkdownContent?/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Flow/join.html
 $dokka.location:com.quarkdown.stdlib/Flow/let/#com.quarkdown.core.function.value.DynamicValue#com.quarkdown.core.function.value.data.Lambda/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Flow/let.html
 $dokka.location:com.quarkdown.stdlib/Flow/node/#/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Flow/node.html
+$dokka.location:com.quarkdown.stdlib/Flow/provide/#com.quarkdown.core.context.MutableContext#kotlin.String#com.quarkdown.core.function.value.DynamicValue/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Flow/provide.html
 $dokka.location:com.quarkdown.stdlib/Flow/repeat/#kotlin.Int#com.quarkdown.core.function.value.data.Lambda/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Flow/repeat.html
 $dokka.location:com.quarkdown.stdlib/Flow/var/#com.quarkdown.core.context.MutableContext#kotlin.String#com.quarkdown.core.function.value.DynamicValue/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Flow/var.html
 $dokka.location:com.quarkdown.stdlib/Html/css/#com.quarkdown.core.context.Context#kotlin.String/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Html/css.html
@@ -135,13 +139,14 @@ $dokka.location:com.quarkdown.stdlib/Mermaid/mermaid/#com.quarkdown.core.ast.Inl
 $dokka.location:com.quarkdown.stdlib/Mermaid/subdocumentgraph/#/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Mermaid/subdocumentgraph.html
 $dokka.location:com.quarkdown.stdlib/Mermaid/xychart/#kotlin.Boolean#kotlin.Boolean#kotlin.String?#com.quarkdown.core.function.value.data.Range?#kotlin.collections.Iterable[com.quarkdown.core.function.value.Value[*]]?#kotlin.String?#com.quarkdown.core.function.value.data.Range?#com.quarkdown.core.ast.InlineMarkdownContent?#kotlin.String?#kotlin.collections.Iterable[com.quarkdown.core.function.value.OutputValue[*]]/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Mermaid/xychart.html
 $dokka.location:com.quarkdown.stdlib/MiscElements/filetree/#com.quarkdown.core.ast.MarkdownContent/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.MiscElements/filetree.html
-$dokka.location:com.quarkdown.stdlib/MiscElements/keybinding/#kotlin.String/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.MiscElements/keybinding.html
+$dokka.location:com.quarkdown.stdlib/MiscElements/keybinding/#kotlin.String#com.quarkdown.core.ast.quarkdown.inline.Keybinding.Platform/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.MiscElements/keybinding.html
 $dokka.location:com.quarkdown.stdlib/Optionality/ifpresent/#com.quarkdown.core.function.value.DynamicValue#com.quarkdown.core.function.value.data.Lambda/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Optionality/ifpresent.html
 $dokka.location:com.quarkdown.stdlib/Optionality/isnone/#com.quarkdown.core.function.value.DynamicValue/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Optionality/isnone.html
 $dokka.location:com.quarkdown.stdlib/Optionality/none/#/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Optionality/none.html
 $dokka.location:com.quarkdown.stdlib/Optionality/otherwise/#com.quarkdown.core.function.value.DynamicValue#com.quarkdown.core.function.value.DynamicValue/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Optionality/otherwise.html
 $dokka.location:com.quarkdown.stdlib/Optionality/takeif/#com.quarkdown.core.function.value.DynamicValue#com.quarkdown.core.function.value.data.Lambda/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Optionality/takeif.html
 $dokka.location:com.quarkdown.stdlib/Primitives/code/#kotlin.String?#com.quarkdown.core.ast.InlineMarkdownContent?#kotlin.Boolean#com.quarkdown.core.function.value.data.Range?#kotlin.collections.Map[kotlin.String,com.quarkdown.core.function.value.OutputValue[kotlin.String]]#kotlin.String?#com.quarkdown.core.function.value.data.EvaluableString/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Primitives/code.html
+$dokka.location:com.quarkdown.stdlib/Primitives/document/#com.quarkdown.core.ast.MarkdownContent/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Primitives/document.html
 $dokka.location:com.quarkdown.stdlib/Primitives/figure/#com.quarkdown.core.ast.InlineMarkdownContent?#kotlin.String?#com.quarkdown.core.ast.MarkdownContent/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Primitives/figure.html
 $dokka.location:com.quarkdown.stdlib/Primitives/heading/#com.quarkdown.core.ast.InlineMarkdownContent#kotlin.Int#kotlin.String?#kotlin.Boolean#kotlin.Boolean#kotlin.Boolean#com.quarkdown.core.misc.color.Color?#com.quarkdown.core.misc.color.Color?#com.quarkdown.core.misc.color.Color?#com.quarkdown.core.document.size.Sizes?#com.quarkdown.core.ast.attributes.style.NodeStyle.BorderStyle?#com.quarkdown.core.ast.attributes.style.NodeStyle.Alignment?#com.quarkdown.core.ast.attributes.style.NodeStyle.TextAlignment?#com.quarkdown.core.document.size.Sizes?#com.quarkdown.core.document.size.Sizes?#com.quarkdown.core.document.size.Sizes?#com.quarkdown.core.ast.quarkdown.inline.TextTransformData.Size?#com.quarkdown.core.ast.quarkdown.inline.TextTransformData.Weight?#com.quarkdown.core.ast.quarkdown.inline.TextTransformData.Style?#com.quarkdown.core.ast.quarkdown.inline.TextTransformData.Variant?#com.quarkdown.core.ast.quarkdown.inline.TextTransformData.Decoration?#com.quarkdown.core.ast.quarkdown.inline.TextTransformData.Case?/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Primitives/heading.html
 $dokka.location:com.quarkdown.stdlib/Primitives/image/#com.quarkdown.core.context.Context#kotlin.String#com.quarkdown.core.ast.InlineMarkdownContent#com.quarkdown.core.ast.InlineMarkdownContent?#com.quarkdown.core.document.size.Size?#com.quarkdown.core.document.size.Size?#kotlin.String?#kotlin.Boolean#kotlin.Boolean/PointingToDeclaration/quarkdown-stdlib/com.quarkdown.stdlib.module.Primitives/image.html
@@ -232,6 +237,7 @@ com.quarkdown.core.context.options
 com.quarkdown.core.context.subdocument
 com.quarkdown.core.context.toc
 com.quarkdown.core.document
+com.quarkdown.core.document.decorator
 com.quarkdown.core.document.layout
 com.quarkdown.core.document.layout.caption
 com.quarkdown.core.document.layout.font
@@ -296,7 +302,9 @@ com.quarkdown.core.parser.walker.funcall
 com.quarkdown.core.parser.walker.lambda
 com.quarkdown.core.permissions
 com.quarkdown.core.pipeline
+com.quarkdown.core.pipeline.analysis
 com.quarkdown.core.pipeline.error
+com.quarkdown.core.pipeline.guard
 com.quarkdown.core.pipeline.output
 com.quarkdown.core.pipeline.output.visitor
 com.quarkdown.core.pipeline.session
@@ -308,6 +316,7 @@ com.quarkdown.core.rendering
 com.quarkdown.core.rendering.representable
 com.quarkdown.core.rendering.tag
 com.quarkdown.core.rendering.textual
+com.quarkdown.core.source
 com.quarkdown.core.util
 com.quarkdown.core.util.node
 com.quarkdown.core.util.node.conversion.list
@@ -322,6 +331,7 @@ com.quarkdown.rendering.html.extension
 com.quarkdown.rendering.html.node
 com.quarkdown.rendering.html.post
 com.quarkdown.rendering.html.post.document
+com.quarkdown.rendering.html.post.document.body
 com.quarkdown.rendering.html.post.resources
 com.quarkdown.rendering.html.post.thirdparty
 com.quarkdown.rendering.html.search
@@ -338,12 +348,15 @@ module:quarkdown-locale-table-processor
 com.quarkdown.processor.locale
 module:quarkdown-lsp
 com.quarkdown.lsp
+com.quarkdown.lsp.analysis
 com.quarkdown.lsp.cache
+com.quarkdown.lsp.catalogue
 com.quarkdown.lsp.completion
 com.quarkdown.lsp.completion.function
 com.quarkdown.lsp.completion.function.name
 com.quarkdown.lsp.completion.function.parameter
 com.quarkdown.lsp.diagnostics
+com.quarkdown.lsp.diagnostics.analysis
 com.quarkdown.lsp.diagnostics.cause
 com.quarkdown.lsp.diagnostics.function
 com.quarkdown.lsp.documentation
@@ -421,6 +434,7 @@ com.quarkdown.stdlib.module.Dictionary
 com.quarkdown.stdlib.module.Document
 com.quarkdown.stdlib.module.Ecosystem
 com.quarkdown.stdlib.module.Emoji
+com.quarkdown.stdlib.module.Encoding
 com.quarkdown.stdlib.module.Flow
 com.quarkdown.stdlib.module.Html
 com.quarkdown.stdlib.module.Icon

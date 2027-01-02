@@ -40,7 +40,7 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">2.8.0
+        <div class="library-version" id="library-version">3.0.0
         </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
@@ -97,26 +97,47 @@
     <h1 class="cover"><span>Function</span><wbr><span>Parameter</span><wbr><span>Allowed</span><wbr><span>Values</span><wbr><span>Completion</span><wbr><span><span>Supplier</span></span></h1>
     <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
       <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">FunctionParameterAllowedValuesCompletionSupplier</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">docs<span class="token operator">: </span><a href="../../com.quarkdown.lsp.documentation/-docs-index-source/index.html">DocsIndexSource</a></span></span><span class="token punctuation">)</span> : <a href="../../com.quarkdown.lsp.completion.function/-abstract-function-completion-supplier/index.html">AbstractFunctionCompletionSupplier</a></div><p class="paragraph">Provides completion items for fixed allowed values for a function parameter, if applicable. For example, let <code class="lang-kotlin">|</code> be the cursor position in the text, <code class="lang-kotlin">.row alignment:{|</code> will provide allowed values for the <code class="lang-kotlin">alignment</code> parameter of the <code class="lang-kotlin">row</code> function.</p><p class="paragraph">This works for both named and positional arguments.</p></div>    </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">FunctionParameterAllowedValuesCompletionSupplier</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">catalogue<span class="token operator">: </span><a href="../../com.quarkdown.lsp.catalogue/-function-catalogue/index.html">FunctionCatalogue</a></span></span><span class="token punctuation">)</span> : <a href="../../com.quarkdown.lsp.completion/-completion-supplier/index.html">CompletionSupplier</a></div><p class="paragraph">Provides completion items for fixed allowed values for a function parameter, if applicable. For example, let <code class="lang-kotlin">|</code> be the cursor position in the text, <code class="lang-kotlin">.row alignment:{|</code> will provide allowed values for the <code class="lang-kotlin">alignment</code> parameter of the <code class="lang-kotlin">row</code> function.</p><p class="paragraph">Works for both named and positional arguments, in both closed (<code class="lang-kotlin">{...}</code>) and unclosed (<code class="lang-kotlin">{...</code>) inline arguments.</p></div>    </div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
     <div class="tabs-section-body">
       <div data-togglable="CONSTRUCTOR">
         <h2 class="tableheader">Constructors</h2>
-        <div class="table"><a data-name="1951274316%2FConstructors%2F-1063064807" anchor-label="FunctionParameterAllowedValuesCompletionSupplier" id="1951274316%2FConstructors%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
+        <div class="table"><a data-name="-1324745282%2FConstructors%2F-1063064807" anchor-label="FunctionParameterAllowedValuesCompletionSupplier" id="-1324745282%2FConstructors%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
           <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="-function-parameter-allowed-values-completion-supplier.html"><span>Function</span><wbr><span>Parameter</span><wbr><span>Allowed</span><wbr><span>Values</span><wbr><span>Completion</span><wbr><span><span>Supplier</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1951274316%2FConstructors%2F-1063064807"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1324745282%2FConstructors%2F-1063064807"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
                     <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">docs<span class="token operator">: </span><a href="../../com.quarkdown.lsp.documentation/-docs-index-source/index.html">DocsIndexSource</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">catalogue<span class="token operator">: </span><a href="../../com.quarkdown.lsp.catalogue/-function-catalogue/index.html">FunctionCatalogue</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-488921024%2FClasslikes%2F-1063064807" anchor-label="Companion" id="-488921024%2FClasslikes%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-488921024%2FClasslikes%2F-1063064807"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div>                  </div>
                 </div>
               </div>
             </div>
@@ -125,19 +146,19 @@
       </div>
       <div data-togglable="FUNCTION">
         <h2 class="tableheader">Functions</h2>
-        <div class="table"><a data-name="678947660%2FFunctions%2F-1063064807" anchor-label="getCompletionItems" id="678947660%2FFunctions%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
+        <div class="table"><a data-name="670922760%2FFunctions%2F-1063064807" anchor-label="getCompletionItems" id="670922760%2FFunctions%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
           <div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
-                  <div><a href="../../com.quarkdown.lsp.completion.function/-abstract-function-completion-supplier/get-completion-items.html"><span>get</span><wbr><span>Completion</span><wbr><span><span>Items</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="678947660%2FFunctions%2F-1063064807"></span>
+                  <div><a href="get-completion-items.html"><span>get</span><wbr><span>Completion</span><wbr><span><span>Items</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="670922760%2FFunctions%2F-1063064807"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
                     <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="../../com.quarkdown.lsp.completion.function/-abstract-function-completion-supplier/get-completion-items.html"><span class="token function">getCompletionItems</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">position<span class="token operator">: </span><a href="../../com.quarkdown.lsp.model/-cursor-position/index.html">CursorPosition</a><span class="token punctuation">, </span></span><span class="parameter ">document<span class="token operator">: </span><a href="../../com.quarkdown.lsp/-text-document/index.html">TextDocument</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../com.quarkdown.lsp.model/-completion/index.html">Completion</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Generates a list of completion items.</p></div></div>                  </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="get-completion-items.html"><span class="token function">getCompletionItems</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">position<span class="token operator">: </span><a href="../../com.quarkdown.lsp.model/-cursor-position/index.html">CursorPosition</a><span class="token punctuation">, </span></span><span class="parameter ">document<span class="token operator">: </span><a href="../../com.quarkdown.lsp/-text-document/index.html">TextDocument</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../com.quarkdown.lsp.model/-completion/index.html">Completion</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Generates a list of completion items.</p></div></div>                  </div>
                 </div>
               </div>
             </div>
@@ -156,7 +177,7 @@
                     <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
                         Dokka
                     </a>
-                    <div>© 2026 Quarkdown</div>
+                    <div>© 2027 Quarkdown</div>
                 </div>
             </div>
         </div>

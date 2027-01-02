@@ -40,7 +40,7 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">2.8.0
+        <div class="library-version" id="library-version">3.0.0
         </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
@@ -97,26 +97,26 @@
     <h1 class="cover"><span>Text</span><wbr><span><span>Document</span></span></h1>
     <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
       <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="index.html">TextDocument</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>cache<span class="token operator">: </span><a href="../../com.quarkdown.lsp.cache/-document-cache/index.html">DocumentCache</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>setActive<span class="token operator">: </span><a href="index.html">TextDocument</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator"> = </span>{}</span></span><span class="token punctuation">)</span></div><p class="paragraph">An immutable representation of a text document that the user is working on.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>text</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the content of the document</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>cache</span></span></u></div></span></div><div><div class="title"><p class="paragraph">precomputed cache for various attributes of the document, or <code class="lang-kotlin">null</code> if missing</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>set</span><wbr><span><span>Active</span></span></u></div></span></div><div><div class="title"><p class="paragraph">function to overwrite the active document with this instance for the same source URI</p></div></div></div></div></div></div>    </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">TextDocument</a></div><p class="paragraph">Immutable snapshot of an open text document at a point in time.</p><p class="paragraph">Derived state such as <a href="cache.html">cache</a> always matches <a href="text.html">text</a>, even when read concurrently after a newer snapshot replaces it.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>text</span></span></u></div></span></div><div><div class="title"><p class="paragraph">normalized document content</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>analysis</span></span></u></div></span></div><div><div class="title"><p class="paragraph">latest completed <a href="../../../quarkdown-core/com.quarkdown.core.pipeline.analysis/-document-analysis/index.html">DocumentAnalysis</a>, which may come from an older version of <a href="text.html">text</a></p></div></div></div></div></div></div>    </div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
     <div class="tabs-section-body">
       <div data-togglable="CONSTRUCTOR">
         <h2 class="tableheader">Constructors</h2>
-        <div class="table"><a data-name="1534367840%2FConstructors%2F-1063064807" anchor-label="TextDocument" id="1534367840%2FConstructors%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
+        <div class="table"><a data-name="693708188%2FConstructors%2F-1063064807" anchor-label="TextDocument" id="693708188%2FConstructors%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
           <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="-text-document.html"><span>Text</span><wbr><span><span>Document</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1534367840%2FConstructors%2F-1063064807"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="693708188%2FConstructors%2F-1063064807"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
                     <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">cache<span class="token operator">: </span><a href="../../com.quarkdown.lsp.cache/-document-cache/index.html">DocumentCache</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">setActive<span class="token operator">: </span><a href="index.html">TextDocument</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator"> = </span>{}</span></span><span class="token punctuation">)</span></div></div>                  </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">analysis<span class="token operator">: </span><a href="../../../quarkdown-core/com.quarkdown.core.pipeline.analysis/-document-analysis/index.html">DocumentAnalysis</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div></div>                  </div>
                 </div>
               </div>
             </div>
@@ -125,7 +125,24 @@
       </div>
       <div data-togglable="PROPERTY">
         <h2 class="tableheader">Properties</h2>
-        <div class="table"><a data-name="1976008153%2FProperties%2F-1063064807" anchor-label="cache" id="1976008153%2FProperties%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
+        <div class="table"><a data-name="-44595133%2FProperties%2F-1063064807" anchor-label="analysis" id="-44595133%2FProperties%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="analysis.html"><span><span>analysis</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-44595133%2FProperties%2F-1063064807"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="analysis.html">analysis</a><span class="token operator">: </span><a href="../../../quarkdown-core/com.quarkdown.core.pipeline.analysis/-document-analysis/index.html">DocumentAnalysis</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1976008153%2FProperties%2F-1063064807" anchor-label="cache" id="1976008153%2FProperties%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
           <div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
@@ -137,24 +154,24 @@
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
                     <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="cache.html">cache</a><span class="token operator">: </span><a href="../../com.quarkdown.lsp.cache/-document-cache/index.html">DocumentCache</a><span class="token operator">?</span></div></div>                  </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="cache.html">cache</a><span class="token operator">: </span><a href="../../com.quarkdown.lsp.cache/-document-cache/index.html">DocumentCache</a></div><div class="brief "><p class="paragraph">Precomputed attributes of <a href="text.html">text</a>, computed lazily on first access and reused across <a href="with-analysis.html">withAnalysis</a> updates.</p></div></div>                  </div>
                 </div>
               </div>
             </div>
           </div>
-<a data-name="1225719533%2FProperties%2F-1063064807" anchor-label="cacheOrCompute" id="1225719533%2FProperties%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
+<a data-name="1767541702%2FProperties%2F-1063064807" anchor-label="currentAnalysis" id="1767541702%2FProperties%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
           <div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
-                  <div><a href="cache-or-compute.html"><span>cache</span><wbr><span>Or</span><wbr><span><span>Compute</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1225719533%2FProperties%2F-1063064807"></span>
+                  <div><a href="current-analysis.html"><span>current</span><wbr><span><span>Analysis</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1767541702%2FProperties%2F-1063064807"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
                     <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="cache-or-compute.html">cacheOrCompute</a><span class="token operator">: </span><a href="../../com.quarkdown.lsp.cache/-document-cache/index.html">DocumentCache</a></div><div class="brief "><p class="paragraph">The pre-computed cache for the document if it exists; otherwise, computes and updates it invoking <a href="../../../quarkdown-lsp/com.quarkdown.lsp/-text-document/--root--.html">setActive</a>.</p></div></div>                  </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="current-analysis.html">currentAnalysis</a><span class="token operator">: </span><a href="../../../quarkdown-core/com.quarkdown.core.pipeline.analysis/-document-analysis/index.html">DocumentAnalysis</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph"><a href="analysis.html">analysis</a> if it was produced from this snapshot's exact <a href="text.html">text</a>, or <code class="lang-kotlin">null</code> if absent or stale.</p></div></div>                  </div>
                 </div>
               </div>
             </div>
@@ -171,24 +188,7 @@
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
                     <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html">TextDocument</a><span class="token punctuation">.</span><a href="../../com.quarkdown.lsp.cache/function-calls.html">functionCalls</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../com.quarkdown.lsp.tokenizer/-function-call/index.html">FunctionCall</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The list of function calls from a <a href="index.html">TextDocument</a>'s cache, computing and updating the cache if necessary.</p></div></div>                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="798997267%2FProperties%2F-1063064807" anchor-label="setActive" id="798997267%2FProperties%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
-          <div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="set-active.html"><span>set</span><wbr><span><span>Active</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="798997267%2FProperties%2F-1063064807"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
-                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="set-active.html">setActive</a><span class="token operator">: </span><a href="index.html">TextDocument</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></div></div>                  </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html">TextDocument</a><span class="token punctuation">.</span><a href="../../com.quarkdown.lsp.cache/function-calls.html">functionCalls</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../com.quarkdown.lsp.tokenizer/-function-call/index.html">FunctionCall</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The list of function calls from a <a href="index.html">TextDocument</a>'s cache.</p></div></div>                  </div>
                 </div>
               </div>
             </div>
@@ -214,36 +214,36 @@
       </div>
       <div data-togglable="FUNCTION">
         <h2 class="tableheader">Functions</h2>
-        <div class="table"><a data-name="1778549876%2FFunctions%2F-1063064807" anchor-label="invalidateCache" id="1778549876%2FFunctions%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
+        <div class="table"><a data-name="2118335420%2FFunctions%2F-1063064807" anchor-label="withAnalysis" id="2118335420%2FFunctions%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
           <div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
-                  <div><a href="invalidate-cache.html"><span>invalidate</span><wbr><span><span>Cache</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1778549876%2FFunctions%2F-1063064807"></span>
+                  <div><a href="with-analysis.html"><span>with</span><wbr><span><span>Analysis</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2118335420%2FFunctions%2F-1063064807"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
                     <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="invalidate-cache.html"><span class="token function">invalidateCache</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextDocument</a></div></div>                  </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="with-analysis.html"><span class="token function">withAnalysis</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">analysis<span class="token operator">: </span><a href="../../../quarkdown-core/com.quarkdown.core.pipeline.analysis/-document-analysis/index.html">DocumentAnalysis</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextDocument</a></div></div>                  </div>
                 </div>
               </div>
             </div>
           </div>
-<a data-name="613958829%2FFunctions%2F-1063064807" anchor-label="updateCache" id="613958829%2FFunctions%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
+<a data-name="508874904%2FFunctions%2F-1063064807" anchor-label="withText" id="508874904%2FFunctions%2F-1063064807" data-filterable-set=":quarkdown-lsp/commonMain"></a>
           <div class="table-row table-row_content" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
-                  <div><a href="update-cache.html"><span>update</span><wbr><span><span>Cache</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="613958829%2FFunctions%2F-1063064807"></span>
+                  <div><a href="with-text.html"><span>with</span><wbr><span><span>Text</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="508874904%2FFunctions%2F-1063064807"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
                     <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":quarkdown-lsp/commonMain" data-filterable-set=":quarkdown-lsp/commonMain" data-active="" data-toggle=":quarkdown-lsp/commonMain">common</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="update-cache.html"><span class="token function">updateCache</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">newCache<span class="token operator">: </span><a href="../../com.quarkdown.lsp.cache/-document-cache/index.html">DocumentCache</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextDocument</a></div></div>                  </div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":quarkdown-lsp/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="with-text.html"><span class="token function">withText</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">newText<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextDocument</a></div></div>                  </div>
                 </div>
               </div>
             </div>
@@ -262,7 +262,7 @@
                     <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
                         Dokka
                     </a>
-                    <div>© 2026 Quarkdown</div>
+                    <div>© 2027 Quarkdown</div>
                 </div>
             </div>
         </div>
